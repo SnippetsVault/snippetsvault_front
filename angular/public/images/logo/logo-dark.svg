@@ -11,15 +11,15 @@
         isolation: isolate;
       }
 
-      .cls-3 {
+      .cls-3, .cls-4 {
         fill: #fff;
       }
 
-      .cls-4 {
+      .cls-5 {
         letter-spacing: 0em;
       }
 
-      .cls-5 {
+      .cls-4 {
         font-family: Outfit-SemiBold, Outfit;
         font-size: 139.78px;
         font-variation-settings: 'wght' 600;
@@ -58,7 +58,7 @@
       <rect class="cls-6" width="240" height="240" rx="35.88" ry="35.88"/>
     </g>
     <g id="text">
-      <text class="cls-5" transform="translate(295.83 160.32)"><tspan x="0" y="0">Snipp</tspan><tspan class="cls-8" x="356.84" y="0">e</tspan><tspan class="cls-9" x="430.93" y="0">t</tspan><tspan class="cls-4" x="483.9" y="0">s</tspan><tspan class="cls-7" x="545.96" y="0">V</tspan><tspan x="631.5" y="0">ault</tspan></text>
+      <text class="cls-4" transform="translate(295.83 160.32)"><tspan x="0" y="0">Snipp</tspan><tspan class="cls-8" x="356.84" y="0">e</tspan><tspan class="cls-9" x="430.93" y="0">t</tspan><tspan class="cls-5" x="483.9" y="0">s</tspan><tspan class="cls-7" x="545.96" y="0">V</tspan><tspan x="631.5" y="0">ault</tspan></text>
     </g>
     <g id="Calque_3" data-name="Calque 3">
       <g>

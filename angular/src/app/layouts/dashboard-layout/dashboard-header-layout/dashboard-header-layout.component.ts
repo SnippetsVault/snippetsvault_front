@@ -1,0 +1,60 @@
+import {Component, ElementRef, ViewChild} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {RouterModule} from '@angular/router';
+import {SidebarService} from '../../../services/sidebar.service';
+import {ThemeToggleButtonComponent} from '../../../components/common/theme-toggle/theme-toggle-button.component';
+import {
+  DashboardNotificationDropdownLayoutComponent
+} from '../dashboard-notification-dropdown-layout/dashboard-notification-dropdown-layout.component';
+import {
+  DashboardUserDropdownLayoutComponent
+} from '../dashboard-user-dropdown-layout/dashboard-user-dropdown-layout.component';
+
+@Component({
+  selector: 'app-dashboard-header-layout',
+  imports: [
+    CommonModule,
+    RouterModule,
+    ThemeToggleButtonComponent,
+    DashboardNotificationDropdownLayoutComponent,
+    DashboardUserDropdownLayoutComponent,
+  ],
+  templateUrl: './dashboard-header-layout.component.html',
+})
+export class DashboardHeaderLayoutComponent {
+  isApplicationMenuOpen = false;
+  readonly isMobileOpen$;
+
+  @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
+
+  constructor(public sidebarService: SidebarService) {
+    this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
+  }
+
+  handleToggle() {
+    if (window.innerWidth >= 1280) {
+      this.sidebarService.toggleExpanded();
+    } else {
+      this.sidebarService.toggleMobileOpen();
+    }
+  }
+
+  toggleApplicationMenu() {
+    this.isApplicationMenuOpen = !this.isApplicationMenuOpen;
+  }
+
+  ngAfterViewInit() {
+    document.addEventListener('keydown', this.handleKeyDown);
+  }
+
+  ngOnDestroy() {
+    document.removeEventListener('keydown', this.handleKeyDown);
+  }
+
+  handleKeyDown = (event: KeyboardEvent) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+      event.preventDefault();
+      this.searchInput?.nativeElement.focus();
+    }
+  };
+}

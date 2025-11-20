@@ -1,0 +1,22 @@
+<div class="min-h-screen xl:flex">
+  <div>
+    <app-dashboard-sidebar-layout></app-dashboard-sidebar-layout>
+
+    @if (isMobileOpen$ | async) {
+      <div class="fixed inset-0 z-40 bg-gray-900/50 lg:hidden" (click)="closeSidebar()"></div>
+    }
+  </div>
+  <div
+    class="flex-1 transition-all duration-300 ease-in-out"
+    [ngClass]="{
+        'xl:ml-[290px]': (isExpanded$ | async) || (isHovered$ | async),
+        'xl:ml-[90px]': !(isExpanded$ | async) && !(isHovered$ | async),
+        'ml-0': (isMobileOpen$ | async)
+      }"
+  >
+    <app-dashboard-header-layout></app-dashboard-header-layout>
+    <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

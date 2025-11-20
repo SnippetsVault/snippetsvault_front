@@ -1,6 +1,6 @@
 import {Component} from '@angular/core';
-import {AuthLayoutComponent} from '../../../shared/layout/auth-layout/auth-layout.component';
-import {SigninFormComponent} from '../../../shared/components/auth/signin-form/signin-form.component';
+import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
+import {SigninFormComponent} from '../../../components/form/auth/signin-form/signin-form.component';
 
 @Component({
   selector: 'app-sign-in',

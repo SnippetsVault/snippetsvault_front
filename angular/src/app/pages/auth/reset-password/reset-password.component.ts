@@ -1,8 +1,8 @@
 import {Component} from '@angular/core';
-import {AuthLayoutComponent} from '../../../shared/layout/auth-layout/auth-layout.component';
+import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
 import {
   ResetPasswordFormComponent
-} from '../../../shared/components/auth/reset-password-form/reset-password-form.component';
+} from '../../../components/form/auth/reset-password-form/reset-password-form.component';
 
 @Component({
   selector: 'app-reset-password',
