@@ -1,6 +1,5 @@
 import {CommonModule} from '@angular/common';
 import {Component, HostBinding, Input} from '@angular/core';
-import {SafeHtmlPipe} from '../../pipe/safe-html.pipe';
 
 type BadgeVariant = 'light' | 'solid';
 type BadgeSize = 'sm' | 'md';
@@ -8,7 +7,7 @@ type BadgeColor = 'primary' | 'success' | 'error' | 'warning' | 'info' | 'light'
 
 @Component({
   selector: 'app-badge',
-  imports: [CommonModule, SafeHtmlPipe],
+  imports: [CommonModule],
   templateUrl: './badge.component.html',
 })
 export class BadgeComponent {

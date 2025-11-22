@@ -11,10 +11,14 @@
   (click)="onClick($event)"
 >
   @if (startIcon) {
-    <span class="flex items-center" [innerHTML]="startIcon | safeHtml"></span>
+    <span class="flex items-center">
+      <i class="mdi mdi-18px" [ngClass]="startIcon"></i>
+    </span>
   }
   <ng-content></ng-content>
   @if (endIcon) {
-    <span class="flex items-center" [innerHTML]="endIcon | safeHtml"></span>
+    <span class="flex items-center">
+      <i class="mdi mdi-18px" [ngClass]="endIcon"></i>
+    </span>
   }
 </button>

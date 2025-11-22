@@ -25,7 +25,7 @@ export const routes: Routes = [
   },
 
   {
-    path: 'dashboard',
+    path: '',
     component: DashboardLayoutComponent,
     children: [
       {path: '', component: DashboardComponent},

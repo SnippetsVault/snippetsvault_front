@@ -32,6 +32,8 @@ export class DashboardHeaderLayoutComponent {
   }
 
   handleToggle() {
+    this.isApplicationMenuOpen = false;
+
     if (window.innerWidth >= 1280) {
       this.sidebarService.toggleExpanded();
     } else {
@@ -40,7 +42,14 @@ export class DashboardHeaderLayoutComponent {
   }
 
   toggleApplicationMenu() {
-    this.isApplicationMenuOpen = !this.isApplicationMenuOpen;
+    const willOpen = !this.isApplicationMenuOpen;
+
+    this.isApplicationMenuOpen = willOpen;
+
+    if (willOpen) {
+      this.sidebarService.setExpanded(false);
+      this.sidebarService.setMobileOpen(false);
+    }
   }
 
   ngAfterViewInit() {
