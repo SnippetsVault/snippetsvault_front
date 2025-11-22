@@ -1,0 +1,121 @@
+import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {BehaviorSubject, Observable, catchError, forkJoin, map, of} from 'rxjs';
+
+export type LanguageCode = 'fr' | 'en';
+
+@Injectable({providedIn: 'root'})
+export class TranslationService {
+  private readonly storageKey = 'language';
+  private readonly translationFiles = ['general', 'sidebar', 'home', 'auth'];
+  private readonly translationsSubject = new BehaviorSubject<Record<string, string>>({});
+  readonly translations$ = this.translationsSubject.asObservable();
+
+  private readonly languageSubject = new BehaviorSubject<LanguageCode>('fr');
+  readonly language$ = this.languageSubject.asObservable();
+
+  constructor(private http: HttpClient) {
+    const savedLanguage = localStorage.getItem(this.storageKey) as LanguageCode | null;
+    const initialLanguage = savedLanguage || this.detectBrowserLanguage();
+
+    this.languageSubject.next(initialLanguage);
+    localStorage.setItem(this.storageKey, initialLanguage);
+    this.updateDocumentLanguage(initialLanguage);
+    this.loadLanguage(initialLanguage);
+  }
+
+  setLanguage(language: LanguageCode) {
+    if (language === this.languageSubject.value) {
+      return;
+    }
+
+    this.languageSubject.next(language);
+    localStorage.setItem(this.storageKey, language);
+    this.updateDocumentLanguage(language);
+    this.loadLanguage(language);
+  }
+
+  translate(key: string): string {
+    const translations = this.translationsSubject.value;
+    return translations[key] ?? key;
+  }
+
+  private loadLanguage(language: LanguageCode) {
+    const requests: Observable<Record<string, string>>[] = this.translationFiles.map((fileName) =>
+      this.http
+        .get(`/i18n/${language}/${fileName}.${language}.yaml`, {responseType: 'text'})
+        .pipe(
+          map((content) => this.parseYaml(content)),
+          catchError(() => of<Record<string, string>>({}))
+        )
+    );
+
+    forkJoin<Record<string, string>[]>(requests)
+      .pipe(
+        map((translationSets: Record<string, string>[]) =>
+          translationSets.reduce((all, current) => ({...all, ...current}), {} as Record<string, string>)
+        )
+      )
+      .subscribe((translations) => this.translationsSubject.next(translations));
+  }
+
+  private detectBrowserLanguage(): LanguageCode {
+    const browserLang =
+      (typeof navigator !== 'undefined' && (navigator.language || navigator.languages?.[0])) || '';
+    return browserLang.toLowerCase().startsWith('en') ? 'en' : 'fr';
+  }
+
+  private updateDocumentLanguage(language: LanguageCode) {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('lang', language);
+    }
+  }
+
+  // Minimal YAML parser supporting nested objects; flattens keys with dot notation.
+  private parseYaml(yaml: string): Record<string, string> {
+    const lines = yaml.split(/\r?\n/);
+    const result: Record<string, string> = {};
+    const stack: {indent: number; key: string}[] = [];
+
+    for (const rawLine of lines) {
+      if (!rawLine.trim() || rawLine.trim().startsWith('#')) {
+        continue;
+      }
+
+      const indentMatch = rawLine.match(/^(\s*)/);
+      const indent = indentMatch ? indentMatch[1].length : 0;
+      const trimmed = rawLine.trim();
+
+      // Remove parents when indentation decreases or stays the same.
+      while (stack.length && indent <= stack[stack.length - 1].indent) {
+        stack.pop();
+      }
+
+      if (!trimmed.includes(':')) {
+        continue;
+      }
+
+      const [keyPart, ...rest] = trimmed.split(':');
+      const key = keyPart.trim();
+      const valueRaw = rest.join(':').trim();
+      const pathParts = [...stack.map((s) => s.key), key];
+
+      if (!valueRaw) {
+        stack.push({indent, key});
+        continue;
+      }
+
+      let value = valueRaw;
+      if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))
+      ) {
+        value = value.substring(1, value.length - 1);
+      }
+
+      result[pathParts.join('.')] = value;
+    }
+
+    return result;
+  }
+}

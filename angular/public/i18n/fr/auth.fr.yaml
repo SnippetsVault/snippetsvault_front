@@ -1,0 +1,13 @@
+auth:
+  signin:
+    title: "Connexion"
+    subtitle: "Saisissez votre e-mail et votre mot de passe pour vous connecter."
+  signup:
+    title: "Créer un compte"
+    subtitle: "Créez votre compte pour démarrer."
+  resetPassword:
+    title: "Réinitialiser le mot de passe"
+    subtitle: "Choisissez un nouveau mot de passe pour votre compte."
+  twoStepVerification:
+    title: "Vérification en deux étapes"
+    subtitle: "Entrez le code de vérification pour sécuriser votre compte."

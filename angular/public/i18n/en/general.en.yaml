@@ -1,0 +1,11 @@
+header:
+  search:
+    placeholder: "Search or type a command..."
+  notifications:
+    title: "Notifications"
+    viewAll: "View all notifications"
+  language:
+    label: "Language"
+    select: "Choose a language"
+    fr: "French"
+    en: "English"

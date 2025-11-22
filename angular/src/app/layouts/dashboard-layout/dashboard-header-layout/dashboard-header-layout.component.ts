@@ -9,6 +9,10 @@ import {
 import {
   DashboardUserDropdownLayoutComponent
 } from '../dashboard-user-dropdown-layout/dashboard-user-dropdown-layout.component';
+import {
+  DashboardLanguageDropdownLayoutComponent
+} from '../dashboard-language-dropdown-layout/dashboard-language-dropdown-layout.component';
+import {TranslatePipe} from '../../../pipe/translate.pipe';
 
 @Component({
   selector: 'app-dashboard-header-layout',
@@ -18,6 +22,8 @@ import {
     ThemeToggleButtonComponent,
     DashboardNotificationDropdownLayoutComponent,
     DashboardUserDropdownLayoutComponent,
+    DashboardLanguageDropdownLayoutComponent,
+    TranslatePipe,
   ],
   templateUrl: './dashboard-header-layout.component.html',
 })

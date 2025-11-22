@@ -1,0 +1,13 @@
+auth:
+  signin:
+    title: "Sign In"
+    subtitle: "Enter your email and password to sign in."
+  signup:
+    title: "Sign Up"
+    subtitle: "Create your account to get started."
+  resetPassword:
+    title: "Reset Password"
+    subtitle: "Choose a new password for your account."
+  twoStepVerification:
+    title: "Two-Step Verification"
+    subtitle: "Enter the verification code to secure your account."
