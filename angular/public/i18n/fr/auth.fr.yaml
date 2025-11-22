@@ -15,13 +15,17 @@ auth:
   signin:
     title: "Connexion"
     subtitle: "Saisissez votre e-mail et votre mot de passe pour vous connecter."
-    ask: "Vous n'avez pas de compte ?"
-    cta: "Créer un compte"
+    ask:
+      label: "Vous n'avez pas de compte ?"
+      a: "Créer un compte"
+    cta: "Se connecter"
   signup:
     title: "Créer un compte"
     subtitle: "Créez votre compte pour démarrer."
-    ask: "Vous avez déjà un compte ?"
-    cta: "Se connecter"
+    ask:
+      label: "Vous avez déjà un compte ?"
+      a: "Se connecter"
+    cta: "Créer un compte"
     terms: "En créant un compte, vous acceptez les Conditions générales et la Politique de confidentialité."
   forgotPassword:
     title: "Réinitialiser le mot de passe"

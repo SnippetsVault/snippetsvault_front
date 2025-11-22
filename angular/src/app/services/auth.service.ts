@@ -60,6 +60,14 @@ export class AuthService {
     return this.http.post(`${environment.apiAuthUrl}/refresh`, {refresh_token});
   }
 
+  checkUserRole(): Observable<unknown> {
+    return this.http.get(`${environment.apiAuthUrl}/check-user`);
+  }
+
+  logout(refresh_token: string): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/logout`, {refresh_token});
+  }
+
   socialConnectUrl(provider: 'google' | 'github' | 'gitlab'): string {
     return `${environment.apiAuthUrl}/connect/${provider}`;
   }

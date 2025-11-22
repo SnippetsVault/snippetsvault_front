@@ -15,13 +15,17 @@ auth:
   signin:
     title: "Sign In"
     subtitle: "Enter your email and password to sign in."
-    ask: "Don't have an account?"
-    cta: "Sign Up"
+    ask:
+      label: "Don't have an account?"
+      a: "Sign Up"
+    cta: "Sign In"
   signup:
     title: "Sign Up"
     subtitle: "Create your account to get started."
-    ask: "Already have an account?"
-    cta: "Sign In"
+    ask:
+      label: "Already have an account?"
+      a: "Sign In"
+    cta: "Sign Up"
     terms: "By creating an account you agree to the Terms and Conditions and Privacy Policy."
   forgotPassword:
     title: "Reset Password"

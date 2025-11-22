@@ -71,7 +71,6 @@ export class TranslationService {
     }
   }
 
-  // Minimal YAML parser supporting nested objects; flattens keys with dot notation.
   private parseYaml(yaml: string): Record<string, string> {
     const lines = yaml.split(/\r?\n/);
     const result: Record<string, string> = {};
@@ -86,7 +85,6 @@ export class TranslationService {
       const indent = indentMatch ? indentMatch[1].length : 0;
       const trimmed = rawLine.trim();
 
-      // Remove parents when indentation decreases or stays the same.
       while (stack.length && indent <= stack[stack.length - 1].indent) {
         stack.pop();
       }

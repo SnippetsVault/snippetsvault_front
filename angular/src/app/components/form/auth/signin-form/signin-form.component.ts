@@ -7,9 +7,10 @@ import {InputFieldComponent} from '../../input/input-field.component';
 import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthService} from '../../../../services/auth.service';
-import {environment} from '../../../../../environments/environment';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {OtpFormComponent} from '../otp-form/otp-form.component';
+import {TokenStorageService} from '../../../../services/token-storage.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-signin-form',
@@ -31,16 +32,16 @@ export class SigninFormComponent {
 
   showPassword = false;
   form: FormGroup;
-  readonly socialLinks = {
-    google: `${environment.apiAuthUrl}/connect/google`,
-    github: `${environment.apiAuthUrl}/connect/github`,
-    gitlab: `${environment.apiAuthUrl}/connect/gitlab`,
-  };
   twoFactorRequired = false;
   twoFactorProvider = '';
   lastCredentials: {email: string; password: string} | null = null;
 
-  constructor(private fb: FormBuilder, private authService: AuthService) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private tokenStorage: TokenStorageService,
+    private router: Router,
+  ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
@@ -50,6 +51,14 @@ export class SigninFormComponent {
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
+  }
+
+  get socialLinks() {
+    return {
+      google: this.authService.socialConnectUrl('google'),
+      github: this.authService.socialConnectUrl('github'),
+      gitlab: this.authService.socialConnectUrl('gitlab'),
+    };
   }
 
   onSignIn() {
@@ -67,16 +76,39 @@ export class SigninFormComponent {
           this.lastCredentials = creds;
           return;
         }
-        console.log('Signed in', response);
+        this.handleAuthSuccess(response);
       },
       error: (err) => console.error('Sign in failed', err),
     });
   }
 
-  handleOtpVerified(response: unknown) {
-    console.log('2FA verified', response);
-    this.twoFactorRequired = false;
-    this.twoFactorProvider = '';
-    this.lastCredentials = null;
+  handleOtpVerified(response: any) {
+    this.handleAuthSuccess(response);
+  }
+
+  private handleAuthSuccess(response: any) {
+    const accessToken = response?.token || response?.access_token;
+    const refreshToken = response?.refresh_token;
+    const cameFromOtp = this.twoFactorRequired;
+
+    if (!accessToken || !refreshToken) {
+      console.error('Missing authentication tokens in response');
+      return;
+    }
+
+    this.tokenStorage.setTokens(accessToken, refreshToken);
+
+    if (!cameFromOtp) {
+      this.twoFactorRequired = false;
+      this.twoFactorProvider = '';
+      this.lastCredentials = null;
+    }
+
+    this.router.navigateByUrl('/dashboard').catch(() => {
+      if (!cameFromOtp) {
+        return;
+      }
+      this.twoFactorRequired = true;
+    });
   }
 }
