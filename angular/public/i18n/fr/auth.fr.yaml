@@ -5,7 +5,7 @@ auth:
   signup:
     title: "Créer un compte"
     subtitle: "Créez votre compte pour démarrer."
-  resetPassword:
+  forgotPassword:
     title: "Réinitialiser le mot de passe"
     subtitle: "Choisissez un nouveau mot de passe pour votre compte."
   twoStepVerification:
