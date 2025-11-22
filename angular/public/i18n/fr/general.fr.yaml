@@ -1,11 +1,2 @@
-header:
-  search:
-    placeholder: "Rechercher ou taper une commande..."
-  notifications:
-    title: "Notifications"
-    viewAll: "Voir toutes les notifications"
-  language:
-    label: "Langue"
-    select: "Choisir une langue"
-    fr: "Français"
-    en: "Anglais"
+app:
+  slogan: "Le coffre-fort pensé pour protéger vos idées et les garder toujours à portée de main."

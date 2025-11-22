@@ -1,13 +1,43 @@
 auth:
+  form:
+    or: "Ou"
+    home: "Retour à l'accueil"
+    email: "E-mail"
+    password: "Mot de passe"
+    keepLoggedIn: "Rester connecté"
+    placeholder:
+      password: "Entrez votre mot de passe"
+      confirmPassword: "Confirmez votre mot de passe"
+      email: "Entrez votre e-mail"
+      firstName: "Prénom"
+      lastName: "Nom"
+    forgotPasswordLink: "Mot de passe oublié ?"
   signin:
     title: "Connexion"
     subtitle: "Saisissez votre e-mail et votre mot de passe pour vous connecter."
+    ask: "Vous n'avez pas de compte ?"
+    cta: "Créer un compte"
   signup:
     title: "Créer un compte"
     subtitle: "Créez votre compte pour démarrer."
+    ask: "Vous avez déjà un compte ?"
+    cta: "Se connecter"
+    terms: "En créant un compte, vous acceptez les Conditions générales et la Politique de confidentialité."
   forgotPassword:
     title: "Réinitialiser le mot de passe"
     subtitle: "Choisissez un nouveau mot de passe pour votre compte."
+    ask:
+      label: "Je m’en souviens !"
+      a: "Cliquez ici"
+    cta: "Envoyer le lien de réinitialisation"
+  resetPassword:
+    remembered: "Vous vous souvenez de votre mot de passe ?"
+    backToSignin: "Retour à la connexion"
+    cta: "Réinitialiser le mot de passe"
   twoStepVerification:
     title: "Vérification en deux étapes"
     subtitle: "Entrez le code de vérification pour sécuriser votre compte."
+    codeLabel: "Saisissez votre code de sécurité à 6 chiffres"
+    verifyCta: "Vérifier mon compte"
+    missingCode: "Vous n'avez pas reçu le code ?"
+    resend: "Renvoyer"

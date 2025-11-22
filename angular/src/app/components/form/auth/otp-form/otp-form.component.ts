@@ -1,35 +1,64 @@
 import {CommonModule} from '@angular/common';
-import {Component} from '@angular/core';
-import {FormsModule} from '@angular/forms';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../label/label.component';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {AuthService} from '../../../../services/auth.service';
+import {TranslatePipe} from '../../../../pipe/translate.pipe';
 
 @Component({
   selector: 'app-otp-form',
   imports: [
     CommonModule,
     RouterModule,
-    FormsModule,
+    ReactiveFormsModule,
     LabelComponent,
-    NgOtpInputModule
+    NgOtpInputModule,
+    TranslatePipe
   ],
   templateUrl: './otp-form.component.html',
   styles: ``
 })
 export class OtpFormComponent {
+  @Input() email = '';
+  @Input() password = '';
+  @Input() provider = '';
+  @Output() verified = new EventEmitter<unknown>();
 
-  onOtpChange(event: string) {
-
-  }
+  form: FormGroup;
 
   config: NgOtpInputConfig = {
     length: 6,
-    inputClass: "dark:bg-dark-900 otp-input !h-11 !w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-center text-xl !font-semibold !text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800"
+    inputClass: "dark:bg-dark-900 otp-input !h-[60px] !w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-center text-xl !font-semibold text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/60 dark:focus:border-brand-800"
   };
 
+  constructor(private fb: FormBuilder, private authService: AuthService) {
+    this.form = this.fb.group({
+      code: ['', [Validators.required, Validators.minLength(6)]],
+    });
+  }
+
+  onOtpChange(event: string) {
+    this.form.get('code')?.setValue(event);
+  }
+
   handleSubmit() {
-    alert(`Submitted OTP:`);
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.authService.verifyTwoStep({
+      code: this.form.value.code,
+      email: this.email,
+      password: this.password,
+    }).subscribe({
+      next: (response) => {
+        this.verified.emit(response);
+      },
+      error: (err) => console.error('OTP verification failed', err),
+    });
   }
 
 }

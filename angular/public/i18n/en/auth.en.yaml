@@ -1,13 +1,44 @@
 auth:
+  form:
+    or: "Or"
+    home: "Back to home"
+    email: "Email"
+    password: "Password"
+    keepLoggedIn: "Keep me logged in"
+    placeholder:
+      password: "Enter your password"
+      confirmPassword: "Confirm your password"
+      email: "Enter your email"
+      firstName: "First name"
+      lastName: "Last name"
+    forgotPasswordLink: "Forgot password?"
   signin:
     title: "Sign In"
     subtitle: "Enter your email and password to sign in."
+    ask: "Don't have an account?"
+    cta: "Sign Up"
   signup:
     title: "Sign Up"
     subtitle: "Create your account to get started."
+    ask: "Already have an account?"
+    cta: "Sign In"
+    terms: "By creating an account you agree to the Terms and Conditions and Privacy Policy."
   forgotPassword:
     title: "Reset Password"
     subtitle: "Choose a new password for your account."
+    ask:
+      label: "I remember it!"
+      a: "Click here"
+    cta: "Send reset link"
+  resetPassword:
+    cta: "Reset Password"
+    remembered: "Remembered your password?"
+    backToSignin: "Back to sign in"
+  home: "Back to home"
   twoStepVerification:
     title: "Two-Step Verification"
     subtitle: "Enter the verification code to secure your account."
+    codeLabel: "Type your 6-digit security code"
+    verifyCta: "Verify My Account"
+    missingCode: "Didn't get the code?"
+    resend: "Resend"

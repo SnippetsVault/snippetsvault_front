@@ -1,0 +1,66 @@
+import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Observable} from 'rxjs';
+import {environment} from '../../environments/environment';
+
+export interface SignInPayload {
+  email: string;
+  password: string;
+  remember?: boolean;
+}
+
+export interface SignUpPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: {
+    first: string;
+    second: string;
+  };
+  acceptTerms?: boolean;
+}
+
+export interface ResetPasswordPayload {
+  password: string;
+}
+
+export interface TwoStepVerifyPayload {
+  code: string;
+  backup_code?: string;
+  email?: string;
+  password?: string;
+}
+
+@Injectable({providedIn: 'root'})
+export class AuthService {
+
+  constructor(private http: HttpClient) {}
+
+  signIn(payload: SignInPayload): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/login`, payload);
+  }
+
+  signUp(payload: SignUpPayload): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/register`, payload);
+  }
+
+  requestPasswordReset(email: string): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/forgot-password`, {email});
+  }
+
+  resetPassword(token: string, payload: ResetPasswordPayload): Observable<unknown> {
+    return this.http.put(`${environment.apiAuthUrl}/reset-password/${encodeURIComponent(token)}`, payload);
+  }
+
+  verifyTwoStep(payload: TwoStepVerifyPayload): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/login`, payload);
+  }
+
+  refresh(refresh_token: string): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/refresh`, {refresh_token});
+  }
+
+  socialConnectUrl(provider: 'google' | 'github' | 'gitlab'): string {
+    return `${environment.apiAuthUrl}/connect/${provider}`;
+  }
+}

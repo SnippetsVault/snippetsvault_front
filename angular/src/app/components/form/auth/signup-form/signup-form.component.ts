@@ -4,7 +4,10 @@ import {LabelComponent} from '../../label/label.component';
 import {CheckboxComponent} from '../../input/checkbox.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {RouterModule} from '@angular/router';
-import {FormsModule} from '@angular/forms';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {AuthService} from '../../../../services/auth.service';
+import {environment} from '../../../../../environments/environment';
+import {TranslatePipe} from '../../../../pipe/translate.pipe';
 
 
 @Component({
@@ -15,7 +18,8 @@ import {FormsModule} from '@angular/forms';
     CheckboxComponent,
     InputFieldComponent,
     RouterModule,
-    FormsModule,
+    ReactiveFormsModule,
+    TranslatePipe,
   ],
   templateUrl: './signup-form.component.html',
   styles: ``
@@ -23,22 +27,49 @@ import {FormsModule} from '@angular/forms';
 export class SignupFormComponent {
 
   showPassword = false;
-  isChecked = false;
+  form: FormGroup;
+  readonly socialLinks = {
+    google: `${environment.apiAuthUrl}/connect/google`,
+    github: `${environment.apiAuthUrl}/connect/github`,
+    gitlab: `${environment.apiAuthUrl}/connect/gitlab`,
+  };
 
-  fname = '';
-  lname = '';
-  email = '';
-  password = '';
+  constructor(private fb: FormBuilder, private authService: AuthService) {
+    this.form = this.fb.group({
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(6)]],
+      acceptTerms: [false, Validators.requiredTrue],
+    });
+  }
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
   }
 
   onSignIn() {
-    console.log('First Name:', this.fname);
-    console.log('Last Name:', this.lname);
-    console.log('Email:', this.email);
-    console.log('Password:', this.password);
-    console.log('Remember Me:', this.isChecked);
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const formValue = this.form.value;
+    const payload = {
+      firstName: formValue.firstName,
+      lastName: formValue.lastName,
+      email: formValue.email,
+      password: {
+        first: formValue.password,
+        second: formValue.confirmPassword,
+      },
+      acceptTerms: formValue.acceptTerms,
+    };
+
+    this.authService.signUp(payload).subscribe({
+      next: (response) => console.log('Signed up', response),
+      error: (err) => console.error('Sign up failed', err),
+    });
   }
 }

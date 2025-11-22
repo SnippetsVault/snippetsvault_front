@@ -7,7 +7,7 @@ export type LanguageCode = 'fr' | 'en';
 @Injectable({providedIn: 'root'})
 export class TranslationService {
   private readonly storageKey = 'language';
-  private readonly translationFiles = ['general', 'sidebar', 'home', 'auth'];
+  private readonly translationFiles = ['general', 'header', 'sidebar', 'home', 'auth'];
   private readonly translationsSubject = new BehaviorSubject<Record<string, string>>({});
   readonly translations$ = this.translationsSubject.asObservable();
 
@@ -75,7 +75,7 @@ export class TranslationService {
   private parseYaml(yaml: string): Record<string, string> {
     const lines = yaml.split(/\r?\n/);
     const result: Record<string, string> = {};
-    const stack: {indent: number; key: string}[] = [];
+    const stack: { indent: number; key: string }[] = [];
 
     for (const rawLine of lines) {
       if (!rawLine.trim() || rawLine.trim().startsWith('#')) {
