@@ -32,7 +32,7 @@ auth:
     subtitle: "Choisissez un nouveau mot de passe pour votre compte."
     ask:
       label: "Je m’en souviens !"
-      a: "Cliquez ici"
+      a: "Se connecter"
     cta: "Envoyer le lien de réinitialisation"
   resetPassword:
     remembered: "Vous vous souvenez de votre mot de passe ?"

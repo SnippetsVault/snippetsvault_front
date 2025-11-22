@@ -3,6 +3,7 @@ import {GridShapeComponent} from '../../components/common/grid-shape/grid-shape.
 import {RouterModule} from '@angular/router';
 import {ThemeToggleTwoComponent} from '../../components/common/theme-toggle-two/theme-toggle-two.component';
 import {TranslatePipe} from '../../pipe/translate.pipe';
+import {AuthLanguageModalLayoutComponent} from './auth-language-modal-layout/auth-language-modal-layout.component';
 
 @Component({
   selector: 'app-auth-layout',
@@ -11,6 +12,7 @@ import {TranslatePipe} from '../../pipe/translate.pipe';
     RouterModule,
     ThemeToggleTwoComponent,
     TranslatePipe,
+    AuthLanguageModalLayoutComponent,
   ],
   templateUrl: './auth-layout.component.html',
   styles: ``

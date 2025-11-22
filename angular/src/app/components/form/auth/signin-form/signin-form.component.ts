@@ -11,6 +11,8 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {OtpFormComponent} from '../otp-form/otp-form.component';
 import {TokenStorageService} from '../../../../services/token-storage.service';
 import {Router} from '@angular/router';
+import {ThemeToggleTwoComponent} from '../../../common/theme-toggle-two/theme-toggle-two.component';
+import {AuthLanguageModalLayoutComponent} from '../../../../layouts/auth-layout/auth-language-modal-layout/auth-language-modal-layout.component';
 
 @Component({
   selector: 'app-signin-form',
@@ -24,6 +26,8 @@ import {Router} from '@angular/router';
     ReactiveFormsModule,
     TranslatePipe,
     OtpFormComponent,
+    ThemeToggleTwoComponent,
+    AuthLanguageModalLayoutComponent,
   ],
   templateUrl: './signin-form.component.html',
   styles: ``

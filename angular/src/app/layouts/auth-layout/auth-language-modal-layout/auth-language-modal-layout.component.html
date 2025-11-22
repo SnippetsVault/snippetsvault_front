@@ -1,0 +1,58 @@
+@if (language$ | async; as currentLanguage) {
+  <button type="button" (click)="openModal()" class="inline-flex items-center justify-center rounded-full size-11 sm:size-14
+  text-gray-700 bg-gray-100 hover:bg-gray-100/80 border border-gray-200 transition-colors hover:bg-white/80">
+    <i class="mdi mdi-translate mdi-18px sm:mdi-20px"></i>
+    <span class="sr-only">{{ 'header.language.label' | translate }}</span>
+  </button>
+
+  <app-modal
+    [isOpen]="isOpen"
+    (close)="closeModal()"
+    className="max-w-lg w-full p-6 sm:p-7 mx-4"
+  >
+    <div class="flex items-start justify-between pb-4 border-b border-gray-200 dark:border-gray-800">
+      <div>
+        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+          {{ 'header.language.label' | translate }}
+        </p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          {{ 'header.language.select' | translate }}
+        </p>
+      </div>
+      <button
+        type="button"
+        (click)="closeModal()"
+        class="text-gray-500 transition hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+      >
+        <i class="mdi mdi-close mdi-18px"></i>
+      </button>
+    </div>
+
+    <div class="mt-5 space-y-3">
+      @for (lang of languages; track lang.code) {
+        <button
+          type="button"
+          (click)="selectLanguage(lang.code)"
+          class="flex items-center justify-between w-full px-4 py-3 text-sm font-medium transition-colors border rounded-xl"
+          [ngClass]="{
+            'border-brand-400 bg-brand-50 text-gray-800 dark:border-brand-600 dark:bg-brand-900/30 dark:text-white':
+              lang.code === currentLanguage,
+            'border-gray-200 text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-white/5':
+              lang.code !== currentLanguage
+          }"
+        >
+          <span class="flex items-center gap-3">
+            <span
+              class="flex items-center justify-center w-8 h-8 text-xs font-semibold text-gray-800 bg-gray-100 rounded-full dark:bg-gray-800 dark:text-gray-200">
+              {{ lang.code | uppercase }}
+            </span>
+            <span class="text-base">{{ lang.labelKey | translate }}</span>
+          </span>
+          @if (lang.code === currentLanguage) {
+            <i class="mdi mdi-check-circle mdi-18px text-brand-500"></i>
+          }
+        </button>
+      }
+    </div>
+  </app-modal>
+}
