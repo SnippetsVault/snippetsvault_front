@@ -6,6 +6,8 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {AuthService} from '../../../../services/auth.service';
 import {CommonModule} from '@angular/common';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
+import {NotificationService} from '../../../../services/notification.service';
+import {TranslationService} from '../../../../services/translation.service';
 
 @Component({
   selector: 'app-forgot-password-form',
@@ -24,7 +26,12 @@ export class ForgotPasswordFormComponent {
 
   form: FormGroup;
 
-  constructor(private fb: FormBuilder, private authService: AuthService) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private notificationService: NotificationService,
+    private translationService: TranslationService,
+  ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
     });
@@ -37,8 +44,28 @@ export class ForgotPasswordFormComponent {
     }
 
     this.authService.requestPasswordReset(this.form.value.email).subscribe({
-      next: (response) => console.log('Reset link sent', response),
-      error: (err) => console.error('Reset request failed', err),
+      next: () => {
+        this.notificationService.success(
+          this.t('notification.passwordResetRequest.successTitle'),
+          this.t('notification.passwordResetRequest.successDescription')
+        );
+        this.form.reset({email: ''});
+      },
+      error: (err) => {
+        const message = this.getErrorMessage(err, this.t('notification.passwordResetRequest.failedFallback'));
+        this.notificationService.error(this.t('notification.passwordResetRequest.failedTitle'), message);
+      },
     });
+  }
+
+  private getErrorMessage(err: unknown, fallback: string): string {
+    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
+      return (err as any).error.message;
+    }
+    return fallback;
+  }
+
+  private t(key: string): string {
+    return this.translationService.translate(key);
   }
 }

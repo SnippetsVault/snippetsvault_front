@@ -7,6 +7,8 @@ import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthService, SocialProvider} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
+import {NotificationService} from '../../../../services/notification.service';
+import {TranslationService} from '../../../../services/translation.service';
 
 
 @Component({
@@ -35,7 +37,12 @@ export class SignupFormComponent {
     };
   }
 
-  constructor(private fb: FormBuilder, private authService: AuthService) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private notificationService: NotificationService,
+    private translationService: TranslationService,
+  ) {
     this.form = this.fb.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
@@ -69,8 +76,25 @@ export class SignupFormComponent {
     };
 
     this.authService.signUp(payload).subscribe({
-      next: (response) => console.log('Signed up', response),
-      error: (err) => console.error('Sign up failed', err),
+      next: () => {
+        this.notificationService.success(
+          this.t('notification.signup.successTitle'),
+          this.t('notification.signup.successDescription')
+        );
+        this.form.reset({
+          firstName: '',
+          lastName: '',
+          email: '',
+          password: '',
+          confirmPassword: '',
+          acceptTerms: false,
+        });
+        this.showPassword = false;
+      },
+      error: (err) => {
+        const message = this.getErrorMessage(err, this.t('notification.signup.failedFallback'));
+        this.notificationService.error(this.t('notification.signup.failedTitle'), message);
+      },
     });
   }
 
@@ -79,5 +103,16 @@ export class SignupFormComponent {
     const basePath = origin || '';
 
     return `${basePath}/oauth/callback/${provider}`;
+  }
+
+  private getErrorMessage(err: unknown, fallback: string): string {
+    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
+      return (err as any).error.message;
+    }
+    return fallback;
+  }
+
+  private t(key: string): string {
+    return this.translationService.translate(key);
   }
 }

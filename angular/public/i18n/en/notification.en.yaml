@@ -1,0 +1,28 @@
+notification:
+  otp:
+    verifiedTitle: "Code verified"
+    verifyFailedTitle: "Invalid 2FA code"
+    verifyFailedFallback: "Check the security code and try again."
+  passwordResetRequest:
+    successTitle: "Reset link sent"
+    successDescription: "If an account exists for this email, a reset link was sent."
+    failedTitle: "Couldn't send reset link"
+    failedFallback: "Check the email or try again later."
+  signin:
+    twoFactorTitle: "Verification required"
+    twoFactorDescription: "Enter the received 2FA code."
+    failedTitle: "Sign-in failed"
+    failedFallback: "Invalid credentials or inactive account."
+    missingTokensTitle: "Sign-in interrupted"
+    missingTokensDescription: "The server did not return a token."
+    successTitle: "Signed in successfully"
+  signup:
+    successTitle: "Account created"
+    successDescription: "You can now sign in."
+    failedTitle: "Signup failed"
+    failedFallback: "Check the fields and try again."
+  resetPassword:
+    successTitle: "Password updated"
+    successDescription: "You can now sign in."
+    failedTitle: "Reset failed"
+    failedFallback: "Link invalid or expired, or password too short."

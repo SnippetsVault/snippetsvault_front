@@ -11,6 +11,8 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {OtpFormComponent} from '../otp-form/otp-form.component';
 import {TokenStorageService} from '../../../../services/token-storage.service';
 import {Router} from '@angular/router';
+import {NotificationService} from '../../../../services/notification.service';
+import {TranslationService} from '../../../../services/translation.service';
 
 @Component({
   selector: 'app-signin-form',
@@ -41,6 +43,8 @@ export class SigninFormComponent {
     private authService: AuthService,
     private tokenStorage: TokenStorageService,
     private router: Router,
+    private notificationService: NotificationService,
+    private translationService: TranslationService,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -74,11 +78,19 @@ export class SigninFormComponent {
           this.twoFactorRequired = true;
           this.twoFactorProvider = response.provider || '';
           this.lastCredentials = creds;
+          this.notificationService.info(
+            this.t('notification.signin.twoFactorTitle'),
+            this.t('notification.signin.twoFactorDescription')
+          );
+          this.resetFormFields();
           return;
         }
         this.handleAuthSuccess(response);
       },
-      error: (err) => console.error('Sign in failed', err),
+      error: (err) => {
+        const message = this.getErrorMessage(err, this.t('notification.signin.failedFallback'));
+        this.notificationService.error(this.t('notification.signin.failedTitle'), message);
+      },
     });
   }
 
@@ -99,11 +111,16 @@ export class SigninFormComponent {
     const cameFromOtp = this.twoFactorRequired;
 
     if (!accessToken || !refreshToken) {
-      console.error('Missing authentication tokens in response');
+      this.notificationService.error(
+        this.t('notification.signin.missingTokensTitle'),
+        this.t('notification.signin.missingTokensDescription')
+      );
       return;
     }
 
     this.tokenStorage.setTokens(accessToken, refreshToken);
+    this.notificationService.success(this.t('notification.signin.successTitle'));
+    this.resetFormFields();
 
     if (!cameFromOtp) {
       this.twoFactorRequired = false;
@@ -117,5 +134,25 @@ export class SigninFormComponent {
       }
       this.twoFactorRequired = true;
     });
+  }
+
+  private resetFormFields() {
+    this.form.reset({
+      email: '',
+      password: '',
+      remember: false,
+    });
+    this.showPassword = false;
+  }
+
+  private getErrorMessage(err: unknown, fallback: string): string {
+    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
+      return (err as any).error.message;
+    }
+    return fallback;
+  }
+
+  private t(key: string): string {
+    return this.translationService.translate(key);
   }
 }

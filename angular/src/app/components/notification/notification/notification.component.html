@@ -1,9 +1,9 @@
 @if (isVisible) {
   <div
-    class="flex items-center justify-between gap-3 w-full sm:max-w-[340px] rounded-md border-b-4 p-3 shadow-theme-sm dark:bg-[#1E2634] {{ borderColor }}"
+    class="flex items-center justify-between gap-3 w-full sm:max-w-[340px] rounded-md border-b-4 p-3 shadow-theme-sm bg-white dark:bg-[#1E2634] {{ borderColor }} animate-slide-in-right"
   >
     <div class="flex items-center gap-4">
-      <div class="flex items-center justify-center w-10 h-10 rounded-lg" [ngClass]="iconBg">
+      <div class="flex items-center justify-center w-10 h-10 rounded-lg shrink-0" [ngClass]="iconBg">
         <i class="mdi mdi-18px size-5" [ngClass]="icon"></i>
       </div>
       <div>
@@ -22,7 +22,7 @@
       class="text-gray-400 hover:text-gray-800 dark:hover:text-white/90"
       type="button"
     >
-      <i class="mdi mdi-close mdi-18px size-6"></i>
+      <i class="mdi mdi-close size-6"></i>
     </button>
   </div>
 }

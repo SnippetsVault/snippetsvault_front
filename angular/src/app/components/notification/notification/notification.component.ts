@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 
 @Component({
   selector: 'app-notification',
@@ -7,16 +7,33 @@ import {Component, Input} from '@angular/core';
     CommonModule,
   ],
   templateUrl: './notification.component.html',
-  styles: ``
+  styles: `
+    @keyframes slide-in-right {
+      from {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-slide-in-right {
+      animation: slide-in-right 280ms ease-out;
+    }
+  `
 })
-export class NotificationComponent {
+export class NotificationComponent implements OnInit, OnDestroy {
 
   @Input() variant: 'success' | 'info' | 'warning' | 'error' = 'info';
   @Input() title!: string;
   @Input() description?: string;
   @Input() hideDuration = 3000;
+  @Output() closed = new EventEmitter<void>();
 
   isVisible = true;
+  private hideTimeout?: ReturnType<typeof setTimeout>;
 
   get borderColor(): string {
     return {
@@ -51,10 +68,21 @@ export class NotificationComponent {
     }
   }
 
+  ngOnInit() {
+    this.hideTimeout = setTimeout(() => this.handleClose(), this.hideDuration);
+  }
+
+  ngOnDestroy() {
+    if (this.hideTimeout) {
+      clearTimeout(this.hideTimeout);
+    }
+  }
+
   handleClose() {
+    if (!this.isVisible) {
+      return;
+    }
     this.isVisible = false;
-    setTimeout(() => {
-      this.isVisible = true;
-    }, this.hideDuration);
+    this.closed.emit();
   }
 }
