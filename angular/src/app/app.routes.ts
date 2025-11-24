@@ -5,6 +5,7 @@ import {ForgotPasswordComponent} from './pages/auth/forgot-password/forgot-passw
 import {ResetPasswordComponent} from './pages/auth/reset-password/reset-password.component';
 import {DashboardComponent} from './pages/dashboard/dashboard.component';
 import {DashboardLayoutComponent} from './layouts/dashboard-layout/dashboard-layout.component';
+import {SocialCallbackComponent} from './pages/auth/social-callback/social-callback.component';
 import {authGuard} from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -23,6 +24,10 @@ export const routes: Routes = [
   {
     path: 'reset-password/:token',
     component: ResetPasswordComponent,
+  },
+  {
+    path: 'oauth/callback/:provider',
+    component: SocialCallbackComponent,
   },
 
   {

@@ -3,11 +3,13 @@ import {inject} from '@angular/core';
 import {catchError, map, of} from 'rxjs';
 import {AuthService} from '../services/auth.service';
 import {TokenStorageService} from '../services/token-storage.service';
+import {UserService} from '../services/user.service';
 
 export const authGuard: CanActivateFn = () => {
   const tokenService = inject(TokenStorageService);
   const authService = inject(AuthService);
   const router = inject(Router);
+  const userService = inject(UserService);
 
   const token = tokenService.getAccessToken();
   if (!token) {
@@ -15,10 +17,11 @@ export const authGuard: CanActivateFn = () => {
     return of(false);
   }
 
-  return authService.checkUserRole().pipe(
+  return userService.getOrLoadUser(() => authService.checkUserRole() as any).pipe(
     map(() => true),
     catchError(() => {
       tokenService.clearTokens();
+      userService.setUser(null);
       router.navigate(['/signin']);
       return of(false);
     }),

@@ -31,6 +31,8 @@ export interface TwoStepVerifyPayload {
   password?: string;
 }
 
+export type SocialProvider = 'google' | 'github' | 'gitlab';
+
 @Injectable({providedIn: 'root'})
 export class AuthService {
 
@@ -61,14 +63,20 @@ export class AuthService {
   }
 
   checkUserRole(): Observable<unknown> {
-    return this.http.get(`${environment.apiAuthUrl}/check-user`);
+    return this.http.get(`${environment.apiUserUrl}/check-user`);
   }
 
   logout(refresh_token: string): Observable<unknown> {
     return this.http.post(`${environment.apiAuthUrl}/logout`, {refresh_token});
   }
 
-  socialConnectUrl(provider: 'google' | 'github' | 'gitlab'): string {
-    return `${environment.apiAuthUrl}/connect/${provider}`;
+  socialConnectUrl(provider: SocialProvider, targetPath?: string): string {
+    const baseUrl = `${environment.apiAuthUrl}/connect/${provider}`;
+
+    if (!targetPath) {
+      return baseUrl;
+    }
+
+    return `${baseUrl}?_target_path=${encodeURIComponent(targetPath)}`;
   }
 }

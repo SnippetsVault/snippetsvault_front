@@ -1,6 +1,10 @@
-export const environment = {
-    production: false,
+const backendBaseUrl = 'http://localhost:8000';
 
-    apiUrl: 'http://localhost:8000/v1',
-    apiAuthUrl: 'http://localhost:8000/v1/auth',
+export const environment = {
+  production: false,
+
+  backendBaseUrl,
+  apiUrl: `${backendBaseUrl}/v1`,
+  apiAuthUrl: `${backendBaseUrl}/v1/auth`,
+  apiUserUrl: `${backendBaseUrl}/v1/user`,
 };

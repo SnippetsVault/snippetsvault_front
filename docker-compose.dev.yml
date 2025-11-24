@@ -5,7 +5,7 @@ services:
       dockerfile: .docker/dev/Dockerfile
     container_name: snippetsvault_front
     ports:
-      - "4200:4200"
+      - "1234:4200"
     volumes:
       - ./angular/:/var/www/html/snippetsvault_front
     tty: true

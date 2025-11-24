@@ -6,7 +6,7 @@ import {ButtonComponent} from '../../../button/button.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {AuthService} from '../../../../services/auth.service';
+import {AuthService, SocialProvider} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {OtpFormComponent} from '../otp-form/otp-form.component';
 import {TokenStorageService} from '../../../../services/token-storage.service';
@@ -55,9 +55,9 @@ export class SigninFormComponent {
 
   get socialLinks() {
     return {
-      google: this.authService.socialConnectUrl('google'),
-      github: this.authService.socialConnectUrl('github'),
-      gitlab: this.authService.socialConnectUrl('gitlab'),
+      google: this.authService.socialConnectUrl('google', this.getCallbackUrl('google')),
+      github: this.authService.socialConnectUrl('github', this.getCallbackUrl('github')),
+      gitlab: this.authService.socialConnectUrl('gitlab', this.getCallbackUrl('gitlab')),
     };
   }
 
@@ -84,6 +84,13 @@ export class SigninFormComponent {
 
   handleOtpVerified(response: any) {
     this.handleAuthSuccess(response);
+  }
+
+  private getCallbackUrl(provider: SocialProvider): string {
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const basePath = origin || '';
+
+    return `${basePath}/oauth/callback/${provider}`;
   }
 
   private handleAuthSuccess(response: any) {

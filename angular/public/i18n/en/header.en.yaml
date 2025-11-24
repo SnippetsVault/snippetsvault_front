@@ -9,3 +9,11 @@ header:
     select: "Choose a language"
     fr: "French"
     en: "English"
+  user:
+    editProfile: "Edit profile"
+    accountSettings: "Account settings"
+    support: "Support"
+    signOut: "Sign out"
+    signOutConfirm: "Are you sure you want to sign out?"
+    cancel: "Cancel"
+    confirm: "Confirm"

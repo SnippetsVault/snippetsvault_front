@@ -5,8 +5,7 @@ import {CheckboxComponent} from '../../input/checkbox.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {AuthService} from '../../../../services/auth.service';
-import {environment} from '../../../../../environments/environment';
+import {AuthService, SocialProvider} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 
 
@@ -28,11 +27,13 @@ export class SignupFormComponent {
 
   showPassword = false;
   form: FormGroup;
-  readonly socialLinks = {
-    google: `${environment.apiAuthUrl}/connect/google`,
-    github: `${environment.apiAuthUrl}/connect/github`,
-    gitlab: `${environment.apiAuthUrl}/connect/gitlab`,
-  };
+  get socialLinks() {
+    return {
+      google: this.authService.socialConnectUrl('google', this.getCallbackUrl('google')),
+      github: this.authService.socialConnectUrl('github', this.getCallbackUrl('github')),
+      gitlab: this.authService.socialConnectUrl('gitlab', this.getCallbackUrl('gitlab')),
+    };
+  }
 
   constructor(private fb: FormBuilder, private authService: AuthService) {
     this.form = this.fb.group({
@@ -71,5 +72,12 @@ export class SignupFormComponent {
       next: (response) => console.log('Signed up', response),
       error: (err) => console.error('Sign up failed', err),
     });
+  }
+
+  private getCallbackUrl(provider: SocialProvider): string {
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const basePath = origin || '';
+
+    return `${basePath}/oauth/callback/${provider}`;
   }
 }

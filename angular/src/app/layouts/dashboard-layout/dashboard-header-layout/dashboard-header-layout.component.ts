@@ -1,4 +1,4 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {RouterModule} from '@angular/router';
 import {SidebarService} from '../../../services/sidebar.service';
@@ -13,6 +13,7 @@ import {
   DashboardLanguageDropdownLayoutComponent
 } from '../dashboard-language-dropdown-layout/dashboard-language-dropdown-layout.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
+import {UserProfile} from '../../../models/user-profile.model';
 
 @Component({
   selector: 'app-dashboard-header-layout',
@@ -28,6 +29,7 @@ import {TranslatePipe} from '../../../pipe/translate.pipe';
   templateUrl: './dashboard-header-layout.component.html',
 })
 export class DashboardHeaderLayoutComponent {
+  @Input() user: UserProfile | null = null;
   isApplicationMenuOpen = false;
   readonly isMobileOpen$;
 

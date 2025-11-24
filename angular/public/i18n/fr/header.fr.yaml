@@ -9,3 +9,11 @@ header:
     select: "Choisir une langue"
     fr: "Français"
     en: "Anglais"
+  user:
+    editProfile: "Modifier le profil"
+    accountSettings: "Paramètres du compte"
+    support: "Support"
+    signOut: "Se déconnecter"
+    signOutConfirm: "Voulez-vous vraiment vous déconnecter ?"
+    cancel: "Annuler"
+    confirm: "Confirmer"

@@ -14,7 +14,7 @@
         'ml-0': (isMobileOpen$ | async)
       }"
   >
-    <app-dashboard-header-layout></app-dashboard-header-layout>
+    <app-dashboard-header-layout [user]="user$ | async"></app-dashboard-header-layout>
     <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
       <router-outlet></router-outlet>
     </div>
