@@ -8,6 +8,7 @@ import {AuthService} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
+import {FormErrorService} from '../../../../services/form-error.service';
 
 @Component({
   selector: 'app-reset-password-form',
@@ -34,11 +35,12 @@ export class ResetPasswordFormComponent {
     private authService: AuthService,
     private notificationService: NotificationService,
     private translationService: TranslationService,
+    private formErrorService: FormErrorService,
   ) {
     this.form = this.fb.group({
-      password: ['', [Validators.required, Validators.minLength(8)]],
-      confirmPassword: ['', [Validators.required]],
-    });
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(6)]],
+    }, {validators: this.formErrorService.matchFields('password', 'confirmPassword')});
   }
 
   togglePasswordVisibility() {
@@ -55,7 +57,7 @@ export class ResetPasswordFormComponent {
       return;
     }
 
-    if (this.form.invalid || this.form.value.password !== this.form.value.confirmPassword) {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
@@ -94,5 +96,13 @@ export class ResetPasswordFormComponent {
 
   private t(key: string): string {
     return this.translationService.translate(key);
+  }
+
+  hasError(controlName: string): boolean {
+    return this.formErrorService.shouldShowError(this.form.get(controlName));
+  }
+
+  errorFor(controlName: string): string | undefined {
+    return this.formErrorService.firstError(this.form.get(controlName));
   }
 }

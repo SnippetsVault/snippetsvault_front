@@ -9,6 +9,7 @@ import {AuthService, SocialProvider} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
+import {FormErrorService} from '../../../../services/form-error.service';
 
 
 @Component({
@@ -42,15 +43,16 @@ export class SignupFormComponent {
     private authService: AuthService,
     private notificationService: NotificationService,
     private translationService: TranslationService,
+    private formErrorService: FormErrorService,
   ) {
     this.form = this.fb.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
+      firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
+      lastName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', [Validators.required, Validators.minLength(6)]],
       acceptTerms: [false, Validators.requiredTrue],
-    });
+    }, {validators: this.formErrorService.matchFields('password', 'confirmPassword')});
   }
 
   togglePasswordVisibility() {
@@ -114,5 +116,13 @@ export class SignupFormComponent {
 
   private t(key: string): string {
     return this.translationService.translate(key);
+  }
+
+  hasError(controlName: string): boolean {
+    return this.formErrorService.shouldShowError(this.form.get(controlName));
+  }
+
+  errorFor(controlName: string): string | undefined {
+    return this.formErrorService.firstError(this.form.get(controlName));
   }
 }

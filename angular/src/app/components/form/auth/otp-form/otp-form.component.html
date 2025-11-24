@@ -12,10 +12,15 @@
     <div class="space-y-5">
       <div>
         <app-label>{{ 'auth.twoStepVerification.codeLabel' | translate }}</app-label>
-        <div class="flex gap-2 sm:gap-4" id="otp-container">
+        <div class="flex gap-2 sm:gap-4" id="otp-container"
+          [ngClass]="{
+            'ring-2 ring-error-200 ring-offset-2 ring-offset-white dark:ring-offset-gray-900': hasError('code')
+          }">
           <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="config"></ng-otp-input>
-
         </div>
+        @if (hasError('code')) {
+          <p class="mt-2 text-xs text-error-600">{{ errorFor('code') }}</p>
+        }
       </div>
 
       <div>

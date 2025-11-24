@@ -8,6 +8,7 @@ import {AuthService} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
+import {FormErrorService} from '../../../../services/form-error.service';
 
 @Component({
   selector: 'app-otp-form',
@@ -40,6 +41,7 @@ export class OtpFormComponent {
     private authService: AuthService,
     private notificationService: NotificationService,
     private translationService: TranslationService,
+    private formErrorService: FormErrorService,
   ) {
     this.form = this.fb.group({
       code: ['', [Validators.required, Validators.minLength(6)]],
@@ -48,6 +50,14 @@ export class OtpFormComponent {
 
   onOtpChange(event: string) {
     this.form.get('code')?.setValue(event);
+  }
+
+  hasError(controlName: string): boolean {
+    return this.formErrorService.shouldShowError(this.form.get(controlName));
+  }
+
+  errorFor(controlName: string): string | undefined {
+    return this.formErrorService.firstError(this.form.get(controlName));
   }
 
   handleSubmit() {

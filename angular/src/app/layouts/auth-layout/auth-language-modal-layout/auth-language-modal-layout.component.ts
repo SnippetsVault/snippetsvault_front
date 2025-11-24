@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {Component} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {ModalComponent} from '../../../components/modal/modal.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {LanguageCode, TranslationService} from '../../../services/translation.service';
@@ -11,6 +11,7 @@ import {LanguageCode, TranslationService} from '../../../services/translation.se
   templateUrl: './auth-language-modal-layout.component.html',
 })
 export class AuthLanguageModalLayoutComponent {
+  @Input() buttonClass = '';
   isOpen = false;
   readonly language$;
 

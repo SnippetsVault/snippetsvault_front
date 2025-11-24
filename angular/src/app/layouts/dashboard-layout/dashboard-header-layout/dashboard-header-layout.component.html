@@ -45,7 +45,7 @@
            class="bg-white dark:bg-gray-900 items-center justify-between w-full gap-2 2xsm:gap-3 px-5 py-4 xl:flex border-b border-gray-200 dark:border-gray-800 xl:justify-end xl:px-0 xl:border-none">
         <div class="flex items-center gap-2 2xsm:gap-3">
           <app-dashboard-language-dropdown-layout></app-dashboard-language-dropdown-layout>
-          <app-theme-toggle-button></app-theme-toggle-button>
+          <app-theme-toggle-button className="h-11 w-11 relative flex items-center justify-center text-gray-500 transition-colors bg-white border border-gray-200 rounded-full hover:text-dark-900 hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"></app-theme-toggle-button>
           <app-dashboard-notification-dropdown-layout></app-dashboard-notification-dropdown-layout>
         </div>
         <app-dashboard-user-dropdown-layout [user]="user"></app-dashboard-user-dropdown-layout>
@@ -53,4 +53,3 @@
     </div>
   </header>
 }
-

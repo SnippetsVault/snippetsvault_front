@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {ThemeService} from '../../../services/theme.service';
 
@@ -8,6 +8,8 @@ import {ThemeService} from '../../../services/theme.service';
   imports: [CommonModule]
 })
 export class ThemeToggleButtonComponent {
+
+  @Input() className = '';
 
   theme$;
 

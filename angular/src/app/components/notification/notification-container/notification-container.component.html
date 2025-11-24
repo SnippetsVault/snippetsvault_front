@@ -1,13 +1,15 @@
 @if (notifications.length) {
-  <div class="fixed z-50 flex flex-col items-end gap-3 top-4 right-4 sm:top-6 sm:right-6">
+  <div class="fixed z-[2147483647] flex flex-col items-end gap-3 top-4 right-4 sm:top-6 sm:right-6 pointer-events-none">
     @for (notification of notifications; track trackById($index, notification)) {
-      <app-notification
-        [variant]="notification.variant"
-        [title]="notification.title"
-        [description]="notification.description"
-        [hideDuration]="notification.hideDuration ?? 3000"
-        (closed)="onNotificationClose(notification.id)"
-      />
+      <div class="pointer-events-auto">
+        <app-notification
+          [variant]="notification.variant"
+          [title]="notification.title"
+          [description]="notification.description"
+          [hideDuration]="notification.hideDuration ?? 3000"
+          (closed)="onNotificationClose(notification.id)"
+        />
+      </div>
     }
   </div>
 }

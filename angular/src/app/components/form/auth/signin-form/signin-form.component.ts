@@ -13,6 +13,7 @@ import {TokenStorageService} from '../../../../services/token-storage.service';
 import {Router} from '@angular/router';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
+import {FormErrorService} from '../../../../services/form-error.service';
 
 @Component({
   selector: 'app-signin-form',
@@ -45,6 +46,7 @@ export class SigninFormComponent {
     private router: Router,
     private notificationService: NotificationService,
     private translationService: TranslationService,
+    private formErrorService: FormErrorService,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -119,7 +121,6 @@ export class SigninFormComponent {
     }
 
     this.tokenStorage.setTokens(accessToken, refreshToken);
-    this.notificationService.success(this.t('notification.signin.successTitle'));
     this.resetFormFields();
 
     if (!cameFromOtp) {
@@ -154,5 +155,13 @@ export class SigninFormComponent {
 
   private t(key: string): string {
     return this.translationService.translate(key);
+  }
+
+  hasError(controlName: string): boolean {
+    return this.formErrorService.shouldShowError(this.form.get(controlName));
+  }
+
+  errorFor(controlName: string): string | undefined {
+    return this.formErrorService.firstError(this.form.get(controlName));
   }
 }

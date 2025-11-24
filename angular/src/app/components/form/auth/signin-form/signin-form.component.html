@@ -66,6 +66,8 @@
             (valueChange)="form.get('email')?.setValue($event)"
             name="email"
             class="form-input"
+            [error]="hasError('email')"
+            [hint]="errorFor('email')"
           />
         </div>
 
@@ -79,6 +81,7 @@
               (valueChange)="form.get('password')?.setValue($event)"
               name="password"
               class="form-input"
+              [error]="hasError('password')"
             />
             <span
               (click)="togglePasswordVisibility()"
@@ -91,6 +94,9 @@
                 }
               </span>
           </div>
+          @if (errorFor('password')) {
+            <p class="mt-2 text-xs text-error-600">{{ errorFor('password') }}</p>
+          }
         </div>
 
         <div class="flex items-center justify-between">

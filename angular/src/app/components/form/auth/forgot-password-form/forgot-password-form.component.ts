@@ -8,6 +8,7 @@ import {CommonModule} from '@angular/common';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
+import {FormErrorService} from '../../../../services/form-error.service';
 
 @Component({
   selector: 'app-forgot-password-form',
@@ -31,6 +32,7 @@ export class ForgotPasswordFormComponent {
     private authService: AuthService,
     private notificationService: NotificationService,
     private translationService: TranslationService,
+    private formErrorService: FormErrorService,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -67,5 +69,13 @@ export class ForgotPasswordFormComponent {
 
   private t(key: string): string {
     return this.translationService.translate(key);
+  }
+
+  hasError(controlName: string): boolean {
+    return this.formErrorService.shouldShowError(this.form.get(controlName));
+  }
+
+  errorFor(controlName: string): string | undefined {
+    return this.formErrorService.firstError(this.form.get(controlName));
   }
 }

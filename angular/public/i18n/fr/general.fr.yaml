@@ -1,2 +1,12 @@
 app:
   slogan: "Le coffre-fort pensé pour protéger vos idées et les garder toujours à portée de main."
+
+formErrors:
+  required: "Ce champ est obligatoire."
+  email: "Adresse e-mail invalide."
+  minlength: "Minimum {min} caractères."
+  maxlength: "Maximum {max} caractères."
+  pattern: "Format invalide."
+  requiredTrue: "Vous devez accepter les conditions."
+  mismatch: "Les mots de passe ne correspondent pas."
+  generic: "Champ invalide."

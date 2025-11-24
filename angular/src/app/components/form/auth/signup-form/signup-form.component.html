@@ -68,7 +68,10 @@
               (valueChange)="form.get('firstName')?.setValue($event)"
               id="fname"
               name="fname"
-              [placeholder]="'auth.form.placeholder.firstName' | translate"/>
+              [placeholder]="'auth.form.placeholder.firstName' | translate"
+              [error]="hasError('firstName')"
+              [hint]="errorFor('firstName')"
+            />
           </div>
           <div class="sm:col-span-1">
             <app-label>
@@ -80,7 +83,10 @@
               (valueChange)="form.get('lastName')?.setValue($event)"
               id="lname"
               name="lname"
-              [placeholder]="'auth.form.placeholder.lastName' | translate"/>
+              [placeholder]="'auth.form.placeholder.lastName' | translate"
+              [error]="hasError('lastName')"
+              [hint]="errorFor('lastName')"
+            />
           </div>
         </div>
         <div>
@@ -93,7 +99,10 @@
             (valueChange)="form.get('email')?.setValue($event)"
             id="email"
             name="email"
-            [placeholder]="'auth.form.placeholder.email' | translate"/>
+            [placeholder]="'auth.form.placeholder.email' | translate"
+            [error]="hasError('email')"
+            [hint]="errorFor('email')"
+          />
         </div>
         <div>
           <app-label>{{ 'auth.form.password' | translate }} <span class="text-error-500">*</span></app-label>
@@ -101,7 +110,8 @@
             <app-input-field [type]="showPassword ? 'text' : 'password'" [placeholder]="'auth.form.placeholder.password' | translate"
                              [value]="form.get('password')?.value"
                              (valueChange)="form.get('password')?.setValue($event)" name="password" class="form-input"
-                             />
+                             [error]="hasError('password')"
+            />
             <span (click)="togglePasswordVisibility()"
                   class="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2">
               @if (showPassword) {
@@ -111,6 +121,9 @@
               }
             </span>
           </div>
+          @if (errorFor('password')) {
+            <p class="mt-2 text-xs text-error-600">{{ errorFor('password') }}</p>
+          }
         </div>
         <div>
           <app-label>{{ 'auth.form.placeholder.confirmPassword' | translate }} <span class="text-error-500">*</span></app-label>
@@ -118,17 +131,27 @@
             <app-input-field [type]="showPassword ? 'text' : 'password'" [placeholder]="'auth.form.placeholder.confirmPassword' | translate"
                              [value]="form.get('confirmPassword')?.value"
                              (valueChange)="form.get('confirmPassword')?.setValue($event)" name="confirmPassword"
-                             class="form-input"/>
+                             class="form-input"
+                             [error]="hasError('confirmPassword')"
+            />
           </div>
+          @if (errorFor('confirmPassword')) {
+            <p class="mt-2 text-xs text-error-600">{{ errorFor('confirmPassword') }}</p>
+          }
         </div>
         <div class="flex items-center gap-3">
           <app-checkbox className="w-5 h-5"
                         [checked]="form.get('acceptTerms')?.value"
-                        (checkedChange)="form.get('acceptTerms')?.setValue($event)"/>
+                        (checkedChange)="form.get('acceptTerms')?.setValue($event)"
+                        [className]="hasError('acceptTerms') ? 'border-error-500 ring-2 ring-error-100' : ''"/>
           <p class="inline-block font-normal text-sm text-gray-500 dark:text-gray-400">
             {{ 'auth.signup.terms' | translate }}
           </p>
         </div>
+
+        @if (hasError('acceptTerms')) {
+          <p class="-mt-2 text-xs text-error-600">{{ errorFor('acceptTerms') }}</p>
+        }
         <div>
           <button
             class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
