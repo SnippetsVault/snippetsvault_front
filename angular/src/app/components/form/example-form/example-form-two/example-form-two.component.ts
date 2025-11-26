@@ -1,5 +1,4 @@
 import {Component} from '@angular/core';
-import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 import {LabelComponent} from '../../label/label.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {SelectComponent} from '../../select/select.component';
@@ -12,7 +11,6 @@ import {FormsModule} from '@angular/forms';
   selector: 'app-example-form-two',
   imports: [
     FormsModule,
-    ComponentCardComponent,
     LabelComponent,
     InputFieldComponent,
     SelectComponent,

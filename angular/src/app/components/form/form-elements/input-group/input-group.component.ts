@@ -3,7 +3,6 @@ import {Component} from '@angular/core';
 import {LabelComponent} from '../../label/label.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {PhoneInputComponent} from '../../group-input/phone-input/phone-input.component';
-import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 
 @Component({
@@ -13,7 +12,6 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
     LabelComponent,
     InputFieldComponent,
     PhoneInputComponent,
-    ComponentCardComponent,
     TranslatePipe,
   ],
   templateUrl: './input-group.component.html',

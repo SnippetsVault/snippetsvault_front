@@ -2,7 +2,6 @@ import {Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {ButtonComponent} from '../../../button/button.component';
-import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 
 @Component({
   selector: 'app-basic-form',
@@ -10,7 +9,6 @@ import {ComponentCardComponent} from '../../../common/component-card/component-c
     FormsModule,
     InputFieldComponent,
     ButtonComponent,
-    ComponentCardComponent,
   ],
   templateUrl: './basic-form.component.html',
   styles: ``

@@ -1,6 +1,5 @@
 import {CommonModule} from '@angular/common';
 import {Component} from '@angular/core';
-import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 import {LabelComponent} from '../../label/label.component';
 import {FileInputComponent} from '../../input/file-input.component';
 
@@ -8,17 +7,14 @@ import {FileInputComponent} from '../../input/file-input.component';
   selector: 'app-file-input-example',
   imports: [
     CommonModule,
-    ComponentCardComponent,
     LabelComponent,
     FileInputComponent
   ],
   template: `
-    <app-component-card title="File Input">
-      <div>
-        <app-label>Upload file</app-label>
-        <app-file-input (change)="handleFileChange($event)" className="custom-class"></app-file-input>
-      </div>
-    </app-component-card>
+    <div>
+      <app-label>Upload file</app-label>
+      <app-file-input (change)="handleFileChange($event)" className="custom-class"></app-file-input>
+    </div>
   `,
 })
 export class FileInputExampleComponent {

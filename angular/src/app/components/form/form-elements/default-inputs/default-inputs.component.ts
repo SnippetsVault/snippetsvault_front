@@ -4,7 +4,6 @@ import {LabelComponent} from '../../label/label.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {SelectComponent} from '../../select/select.component';
 import {DatePickerComponent} from '../../date-picker/date-picker.component';
-import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 import {TimePickerComponent} from '../../time-picker/time-picker.component';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 
@@ -12,7 +11,6 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
   selector: 'app-default-inputs',
   imports: [
     CommonModule,
-    ComponentCardComponent,
     LabelComponent,
     InputFieldComponent,
     SelectComponent,

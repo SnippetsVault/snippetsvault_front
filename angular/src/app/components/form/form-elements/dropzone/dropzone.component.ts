@@ -1,13 +1,11 @@
 import {CommonModule} from '@angular/common';
 import {Component, EventEmitter, HostListener, Output} from '@angular/core';
-import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 
 
 @Component({
   selector: 'app-dropzone',
   imports: [
     CommonModule,
-    ComponentCardComponent,
   ],
   templateUrl: './dropzone.component.html',
   styles: ``

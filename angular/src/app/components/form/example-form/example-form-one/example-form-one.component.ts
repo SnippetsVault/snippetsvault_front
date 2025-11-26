@@ -6,7 +6,6 @@ import {SelectComponent} from '../../select/select.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {TextAreaComponent} from '../../input/text-area.component';
 import {ButtonComponent} from '../../../button/button.component';
-import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 
 @Component({
   selector: 'app-example-form-one',
@@ -18,7 +17,6 @@ import {ComponentCardComponent} from '../../../common/component-card/component-c
     InputFieldComponent,
     TextAreaComponent,
     ButtonComponent,
-    ComponentCardComponent,
   ],
   templateUrl: './example-form-one.component.html',
   styles: ``
