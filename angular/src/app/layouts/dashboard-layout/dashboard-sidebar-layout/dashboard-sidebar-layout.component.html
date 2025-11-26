@@ -3,7 +3,7 @@
   [ngClass]="{
     'w-[290px]':
       (isExpanded$ | async) || (isMobileOpen$ | async) || (isHovered$ | async),
-    'w-[90px]': !(
+    'w-[calc(44px+2rem)]': !(
       (isExpanded$ | async) ||
       (isMobileOpen$ | async) ||
       (isHovered$ | async)
@@ -21,14 +21,18 @@
       'justify-start': (isExpanded$ | async) || (isHovered$ | async)
     }"
   >
-    <a routerLink="/">
-      @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
-        <img class="dark:hidden" src="/images/logo/logo.svg" alt="Logo" width="150" height="40"/>
-        <img class="hidden dark:block" src="/images/logo/logo-dark.svg" alt="Logo" width="150" height="40"/>
-      } @else {
-        <img src="/images/logo/logo-icon.svg" alt="Logo" width="32" height="32"/>
-      }
-    </a>
+    @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
+      <div class="flex items-center gap-4">
+        <a routerLink="/" class="h-10 lg:h-11 w-full">
+          <img class="h-full w-full object-contain object-left" src="/images/logo/logo-icon.svg" alt="Logo"/>
+        </a>
+        <h1 class="text-xl font-semibold text-gray-900 dark:text-white">SnippetsVault</h1>
+      </div>
+    } @else {
+      <a routerLink="/" class="w-10 h-10 lg:h-11 lg:w-11">
+        <img src="/images/logo/logo-icon.svg" alt="Logo"/>
+      </a>
+    }
   </div>
 
   <div class="flex flex-col flex-1 min-h-0 overflow-y-auto duration-300 ease-linear no-scrollbar">

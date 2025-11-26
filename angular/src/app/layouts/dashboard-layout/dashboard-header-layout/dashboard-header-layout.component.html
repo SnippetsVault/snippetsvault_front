@@ -1,7 +1,7 @@
 @if (user) {
   <header
     class="sticky top-0 flex w-full bg-white border-gray-200 z-99999 dark:border-gray-800 dark:bg-gray-900 xl:border-b h-[65px] xl:h-[80px]">
-    <div class="flex flex-col items-center justify-between grow xl:flex-row xl:px-6">
+    <div class="flex flex-col items-center justify-between grow xl:flex-row xl:px-4">
       <div
         class="flex items-center justify-between w-full gap-2 px-3 py-3 border-b border-gray-200 dark:border-gray-800 sm:gap-4 xl:justify-normal xl:border-b-0 xl:px-0 lg:py-4 h-full">
         <button
@@ -16,9 +16,9 @@
             <i class="mdi mdi-menu mdi-18px"></i>
           }
         </button>
-        <a routerLink="/" class="xl:hidden">
-          <img class="dark:hidden" src="/images/logo/logo.svg" width="150" height="40" alt="Logo"/>
-          <img class="hidden dark:block" src="/images/logo/logo-dark.svg" width="150" height="40" alt="Logo"/>
+        <a routerLink="/" class="xl:hidden flex items-center gap-2 h-full">
+          <img class="h-[35px]" src="/images/logo/logo-icon.svg" alt="Logo"/>
+          <h1 class="text-md font-semibold text-gray-900 dark:text-white">SnippetsVault</h1>
         </a>
         <button (click)="toggleApplicationMenu()"
                 class="flex items-center justify-center w-10 h-10 text-gray-700 rounded-lg z-99999 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 xl:hidden">
@@ -45,7 +45,8 @@
            class="bg-white dark:bg-gray-900 items-center justify-between w-full gap-2 2xsm:gap-3 px-5 py-4 xl:flex border-b border-gray-200 dark:border-gray-800 xl:justify-end xl:px-0 xl:border-none">
         <div class="flex items-center gap-2 2xsm:gap-3">
           <app-dashboard-language-dropdown-layout></app-dashboard-language-dropdown-layout>
-          <app-theme-toggle-button className="h-11 w-11 relative flex items-center justify-center text-gray-500 transition-colors bg-white border border-gray-200 rounded-full hover:text-dark-900 hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"></app-theme-toggle-button>
+          <app-theme-toggle-button
+            className="h-11 w-11 relative flex items-center justify-center text-gray-500 transition-colors bg-white border border-gray-200 rounded-full hover:text-dark-900 hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"></app-theme-toggle-button>
           <app-dashboard-notification-dropdown-layout></app-dashboard-notification-dropdown-layout>
         </div>
         <app-dashboard-user-dropdown-layout [user]="user"></app-dashboard-user-dropdown-layout>

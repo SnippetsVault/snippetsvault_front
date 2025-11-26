@@ -42,5 +42,7 @@ export const routes: Routes = [
     children: [
       {path: '', component: DashboardComponent},
     ],
-  }
+  },
+
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full'}
 ];
