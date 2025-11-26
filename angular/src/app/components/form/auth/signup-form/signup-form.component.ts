@@ -10,6 +10,7 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
+import {RecaptchaService} from '../../../../services/recaptcha.service';
 
 
 @Component({
@@ -46,6 +47,7 @@ export class SignupFormComponent {
     private notificationService: NotificationService,
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
+    private recaptchaService: RecaptchaService,
   ) {
     this.form = this.fb.group({
       firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
@@ -61,9 +63,15 @@ export class SignupFormComponent {
     this.showPassword = !this.showPassword;
   }
 
-  onSignIn() {
+  async onSignIn() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      return;
+    }
+
+    const captchaToken = await this.recaptchaService.execute('signup').catch(() => null);
+    if (!captchaToken) {
+      this.notificationService.error(this.t('notification.signup.failedTitle'), this.t('notification.signup.captchaError'));
       return;
     }
 
@@ -78,6 +86,7 @@ export class SignupFormComponent {
       },
       language: this.translationService.getCurrentLanguage(),
       acceptTerms: formValue.acceptTerms,
+      recaptchaToken: captchaToken,
     };
 
     this.authService.signUp(payload).subscribe({

@@ -7,6 +7,7 @@ export interface SignInPayload {
   email: string;
   password: string;
   remember?: boolean;
+  recaptchaToken?: string | null;
 }
 
 export interface SignUpPayload {
@@ -19,10 +20,13 @@ export interface SignUpPayload {
   };
   language?: string;
   acceptTerms?: boolean;
+  recaptchaToken?: string | null;
 }
 
 export interface ResetPasswordPayload {
   password: string;
+  passwordConfirmation?: string;
+  recaptchaToken?: string | null;
 }
 
 export interface TwoStepVerifyPayload {
@@ -47,8 +51,8 @@ export class AuthService {
     return this.http.post(`${environment.apiAuthUrl}/register`, payload);
   }
 
-  requestPasswordReset(email: string): Observable<unknown> {
-    return this.http.post(`${environment.apiAuthUrl}/forgot-password`, {email});
+  requestPasswordReset(email: string, recaptchaToken?: string | null): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/forgot-password`, {email, recaptchaToken});
   }
 
   resetPassword(token: string, payload: ResetPasswordPayload): Observable<unknown> {

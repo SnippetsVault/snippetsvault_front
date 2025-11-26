@@ -9,6 +9,7 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
+import {RecaptchaService} from '../../../../services/recaptcha.service';
 
 @Component({
   selector: 'app-reset-password-form',
@@ -36,6 +37,7 @@ export class ResetPasswordFormComponent {
     private notificationService: NotificationService,
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
+    private recaptchaService: RecaptchaService,
   ) {
     this.form = this.fb.group({
       password: ['', [Validators.required, Validators.minLength(6)]],
@@ -51,7 +53,7 @@ export class ResetPasswordFormComponent {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
-  onSubmit() {
+  async onSubmit() {
     if (!this.token) {
       console.error('Reset token is missing');
       return;
@@ -62,9 +64,16 @@ export class ResetPasswordFormComponent {
       return;
     }
 
+    const captchaToken = await this.recaptchaService.execute('reset_password').catch(() => null);
+    if (!captchaToken) {
+      this.notificationService.error(this.t('notification.resetPassword.failedTitle'), this.t('auth.form.captchaError'));
+      return;
+    }
+
     const payload = {
       password: this.form.value.password,
       passwordConfirmation: this.form.value.confirmPassword,
+      recaptchaToken: captchaToken,
     };
 
     this.authService.resetPassword(this.token, payload).subscribe({

@@ -62,7 +62,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
       </div>
       @if (label) {
         <span
-          class="text-sm font-medium text-gray-800 dark:text-gray-200"
+          class="inline-block text-left font-normal text-sm text-gray-500 dark:text-gray-400"
         >
       {{ label }}
   </span>

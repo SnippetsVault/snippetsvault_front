@@ -28,6 +28,7 @@ auth:
       a: "Se connecter"
     cta: "Créer un compte"
     terms: "En créant un compte, vous acceptez les Conditions générales et la Politique de confidentialité."
+    captchaError: "Impossible de vérifier le reCAPTCHA. Veuillez réessayer."
     emailSent:
       title: "Vérifiez votre boîte mail"
       descriptionPrefix: "Un lien de confirmation vient d'être envoyé à l'adresse email"
@@ -51,6 +52,8 @@ auth:
     verifyCta: "Vérifier mon compte"
     missingCode: "Vous n'avez pas reçu le code ?"
     resend: "Renvoyer"
+  form:
+    captchaError: "Impossible de vérifier le reCAPTCHA. Veuillez réessayer."
   confirmEmail:
     title: "Confirmation d'email"
     loading: "Vérification de votre compte..."

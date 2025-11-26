@@ -14,6 +14,7 @@ import {Router} from '@angular/router';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
+import {RecaptchaService} from '../../../../services/recaptcha.service';
 
 @Component({
   selector: 'app-signin-form',
@@ -47,6 +48,7 @@ export class SigninFormComponent {
     private notificationService: NotificationService,
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
+    private recaptchaService: RecaptchaService,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -67,14 +69,20 @@ export class SigninFormComponent {
     };
   }
 
-  onSignIn() {
+  async onSignIn() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
+    const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
+    if (!captchaToken) {
+      this.notificationService.error(this.t('notification.signin.failedTitle'), this.t('auth.form.captchaError'));
+      return;
+    }
+
     const creds = {email: this.form.value.email, password: this.form.value.password};
-    this.authService.signIn({...creds, remember: this.form.value.remember}).subscribe({
+    this.authService.signIn({...creds, remember: this.form.value.remember, recaptchaToken: captchaToken}).subscribe({
       next: (response: any) => {
         if (response?.two_factor_required) {
           this.twoFactorRequired = true;

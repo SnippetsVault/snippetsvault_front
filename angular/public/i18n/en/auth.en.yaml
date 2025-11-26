@@ -28,6 +28,7 @@ auth:
       a: "Sign in"
     cta: "Create account"
     terms: "By creating an account, you agree to the Terms and Conditions and Privacy Policy."
+    captchaError: "We couldn't verify the reCAPTCHA. Please try again."
     emailSent:
       title: "Check your inbox"
       descriptionPrefix: "We’ve just sent a confirmation link to"
@@ -51,6 +52,8 @@ auth:
     verifyCta: "Verify my account"
     missingCode: "Didn't receive the code?"
     resend: "Resend"
+  form:
+    captchaError: "We couldn't verify the reCAPTCHA. Please try again."
   confirmEmail:
     title: "Email confirmation"
     loading: "Verifying your account..."

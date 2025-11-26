@@ -9,6 +9,7 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
+import {RecaptchaService} from '../../../../services/recaptcha.service';
 
 @Component({
   selector: 'app-forgot-password-form',
@@ -33,19 +34,26 @@ export class ForgotPasswordFormComponent {
     private notificationService: NotificationService,
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
+    private recaptchaService: RecaptchaService,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
     });
   }
 
-  onSubmit() {
+  async onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    this.authService.requestPasswordReset(this.form.value.email).subscribe({
+    const captchaToken = await this.recaptchaService.execute('forgot_password').catch(() => null);
+    if (!captchaToken) {
+      this.notificationService.error(this.t('notification.passwordResetRequest.failedTitle'), this.t('auth.form.captchaError'));
+      return;
+    }
+
+    this.authService.requestPasswordReset(this.form.value.email, captchaToken).subscribe({
       next: () => {
         this.notificationService.success(
           this.t('notification.passwordResetRequest.successTitle'),
