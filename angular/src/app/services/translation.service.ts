@@ -40,6 +40,10 @@ export class TranslationService {
     return translations[key] ?? key;
   }
 
+  getCurrentLanguage(): LanguageCode {
+    return this.languageSubject.value;
+  }
+
   private loadLanguage(language: LanguageCode) {
     const requests: Observable<Record<string, string>>[] = this.translationFiles.map((fileName) =>
       this.http

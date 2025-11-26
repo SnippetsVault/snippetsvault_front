@@ -1,0 +1,44 @@
+<app-auth-layout>
+  <div class="flex flex-col justify-center flex-1 w-full max-w-md mx-auto py-10">
+    <div class="flex flex-col items-center gap-4 text-center">
+      @if (state === 'loading') {
+        <div class="w-14 h-14 rounded-full border-4 border-brand-100 border-t-brand-500 animate-spin"></div>
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          {{ 'auth.confirmEmail.loading' | translate }}
+        </p>
+      } @else if (state === 'success') {
+        <div class="flex items-center justify-center w-14 h-14 rounded-full bg-success-50 text-success-600 dark:bg-success-500/10">
+          <i class="mdi mdi-check-bold mdi-24px"></i>
+        </div>
+        <div class="space-y-2">
+          <h1 class="font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
+            {{ 'auth.confirmEmail.title' | translate }}
+          </h1>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            {{ 'auth.confirmEmail.success' | translate }}
+          </p>
+        </div>
+        <a routerLink="/signin"
+           class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+          {{ 'auth.confirmEmail.cta' | translate }}
+        </a>
+      } @else {
+        <div class="flex items-center justify-center w-14 h-14 rounded-full bg-error-50 text-error-500 dark:bg-error-500/10">
+          <i class="mdi mdi-alert-outline mdi-24px"></i>
+        </div>
+        <div class="space-y-2">
+          <h1 class="font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
+            {{ 'auth.confirmEmail.title' | translate }}
+          </h1>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            {{ message | translate }}
+          </p>
+        </div>
+        <a routerLink="/signup"
+           class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+          {{ 'auth.confirmEmail.retry' | translate }}
+        </a>
+      }
+    </div>
+  </div>
+</app-auth-layout>

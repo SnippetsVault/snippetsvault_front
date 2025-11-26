@@ -29,6 +29,8 @@ import {FormErrorService} from '../../../../services/form-error.service';
 export class SignupFormComponent {
 
   showPassword = false;
+  emailSent = false;
+  submittedEmail = '';
   form: FormGroup;
   get socialLinks() {
     return {
@@ -74,6 +76,7 @@ export class SignupFormComponent {
         first: formValue.password,
         second: formValue.confirmPassword,
       },
+      language: this.translationService.getCurrentLanguage(),
       acceptTerms: formValue.acceptTerms,
     };
 
@@ -83,6 +86,8 @@ export class SignupFormComponent {
           this.t('notification.signup.successTitle'),
           this.t('notification.signup.successDescription')
         );
+        this.submittedEmail = formValue.email;
+        this.emailSent = true;
         this.form.reset({
           firstName: '',
           lastName: '',
@@ -124,5 +129,11 @@ export class SignupFormComponent {
 
   errorFor(controlName: string): string | undefined {
     return this.formErrorService.firstError(this.form.get(controlName));
+  }
+
+  toggleAcceptTerms() {
+    const control = this.form.get('acceptTerms');
+    if (!control) return;
+    control.setValue(!control.value);
   }
 }

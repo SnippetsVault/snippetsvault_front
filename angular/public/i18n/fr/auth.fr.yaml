@@ -9,6 +9,7 @@ auth:
       password: "Entrez votre mot de passe"
       confirmPassword: "Confirmez votre mot de passe"
       email: "Entrez votre e-mail"
+      emailExample: "email@exemple.com"
       firstName: "Prénom"
       lastName: "Nom"
     forgotPasswordLink: "Mot de passe oublié ?"
@@ -27,6 +28,11 @@ auth:
       a: "Se connecter"
     cta: "Créer un compte"
     terms: "En créant un compte, vous acceptez les Conditions générales et la Politique de confidentialité."
+    emailSent:
+      title: "Vérifiez votre boîte mail"
+      descriptionPrefix: "Un lien de confirmation vient d'être envoyé à l'adresse email"
+      descriptionSuffix: ", consultez vos emails (et vos spams) puis cliquez sur le lien pour finaliser votre inscription."
+      cta: "Retour à la connexion"
   forgotPassword:
     title: "Réinitialiser le mot de passe"
     subtitle: "Choisissez un nouveau mot de passe pour votre compte."
@@ -45,3 +51,10 @@ auth:
     verifyCta: "Vérifier mon compte"
     missingCode: "Vous n'avez pas reçu le code ?"
     resend: "Renvoyer"
+  confirmEmail:
+    title: "Confirmation d'email"
+    loading: "Vérification de votre compte..."
+    success: "Votre email est confirmé. Vous pouvez maintenant vous connecter."
+    error: "Le lien de confirmation est invalide ou expiré."
+    cta: "Aller à la connexion"
+    retry: "Créer un compte"

@@ -9,6 +9,7 @@ auth:
       password: "Enter your password"
       confirmPassword: "Confirm your password"
       email: "Enter your email"
+      emailExample: "email@example.com"
       firstName: "First name"
       lastName: "Last name"
     forgotPasswordLink: "Forgot password?"
@@ -27,6 +28,11 @@ auth:
       a: "Sign in"
     cta: "Create account"
     terms: "By creating an account, you agree to the Terms and Conditions and Privacy Policy."
+    emailSent:
+      title: "Check your inbox"
+      descriptionPrefix: "We’ve just sent a confirmation link to"
+      descriptionSuffix: ". Open the email (check spam too) and click the link to finish signing up."
+      cta: "Back to sign in"
   forgotPassword:
     title: "Reset password"
     subtitle: "Choose a new password for your account."
@@ -45,3 +51,10 @@ auth:
     verifyCta: "Verify my account"
     missingCode: "Didn't receive the code?"
     resend: "Resend"
+  confirmEmail:
+    title: "Email confirmation"
+    loading: "Verifying your account..."
+    success: "Your email is confirmed. You can now sign in."
+    error: "The confirmation link is invalid or has expired."
+    cta: "Go to sign in"
+    retry: "Create an account"

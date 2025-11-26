@@ -6,6 +6,7 @@ import {SelectComponent} from '../../select/select.component';
 import {DatePickerComponent} from '../../date-picker/date-picker.component';
 import {ComponentCardComponent} from '../../../common/component-card/component-card.component';
 import {TimePickerComponent} from '../../time-picker/time-picker.component';
+import {TranslatePipe} from '../../../../pipe/translate.pipe';
 
 @Component({
   selector: 'app-default-inputs',
@@ -17,6 +18,7 @@ import {TimePickerComponent} from '../../time-picker/time-picker.component';
     SelectComponent,
     DatePickerComponent,
     TimePickerComponent,
+    TranslatePipe,
   ],
   templateUrl: './default-inputs.component.html',
   styles: ``

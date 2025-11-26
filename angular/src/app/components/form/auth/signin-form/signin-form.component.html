@@ -61,7 +61,7 @@
           <app-label>{{ 'auth.form.email' | translate }} <span class="text-error-500">*</span></app-label>
           <app-input-field
             type="email"
-            placeholder="info@gmail.com"
+            [placeholder]="'auth.form.placeholder.emailExample' | translate"
             [value]="form.get('email')?.value"
             (valueChange)="form.get('email')?.setValue($event)"
             name="email"

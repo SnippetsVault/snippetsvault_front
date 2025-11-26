@@ -17,6 +17,7 @@ export interface SignUpPayload {
     first: string;
     second: string;
   };
+  language?: string;
   acceptTerms?: boolean;
 }
 
@@ -60,6 +61,10 @@ export class AuthService {
 
   refresh(refresh_token: string): Observable<unknown> {
     return this.http.post(`${environment.apiAuthUrl}/refresh`, {refresh_token});
+  }
+
+  verifyAccount(token: string): Observable<unknown> {
+    return this.http.get(`${environment.apiAuthUrl}/confirm-email/${token}`);
   }
 
   checkUserRole(): Observable<unknown> {
