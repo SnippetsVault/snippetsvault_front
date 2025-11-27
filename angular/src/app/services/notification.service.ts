@@ -21,7 +21,7 @@ export class NotificationService {
   private counter = 0;
 
   show(notification: Omit<NotificationMessage, 'id'>): number {
-    const hideDuration = notification.hideDuration ?? 3000;
+    const hideDuration = notification.hideDuration ?? 5000;
     const entry: NotificationMessage = {
       ...notification,
       id: ++this.counter,

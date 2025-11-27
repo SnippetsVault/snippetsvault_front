@@ -10,6 +10,7 @@ import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
+import {LoadingService} from '../../../../services/loading.service';
 
 @Component({
   selector: 'app-reset-password-form',
@@ -38,6 +39,7 @@ export class ResetPasswordFormComponent {
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
+    private loadingService: LoadingService,
   ) {
     this.form = this.fb.group({
       password: ['', [Validators.required, Validators.minLength(6)]],
@@ -64,9 +66,11 @@ export class ResetPasswordFormComponent {
       return;
     }
 
+    this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('reset_password').catch(() => null);
     if (!captchaToken) {
       this.notificationService.error(this.t('notification.resetPassword.failedTitle'), this.t('auth.form.captchaError'));
+      this.loadingService.stop();
       return;
     }
 
@@ -76,7 +80,7 @@ export class ResetPasswordFormComponent {
       recaptchaToken: captchaToken,
     };
 
-    this.authService.resetPassword(this.token, payload).subscribe({
+    const sub = this.authService.resetPassword(this.token, payload).subscribe({
       next: () => {
         this.notificationService.success(
           this.t('notification.resetPassword.successTitle'),
@@ -93,6 +97,10 @@ export class ResetPasswordFormComponent {
         const message = this.getErrorMessage(err, this.t('notification.resetPassword.failedFallback'));
         this.notificationService.error(this.t('notification.resetPassword.failedTitle'), message);
       },
+    });
+
+    sub.add(() => {
+      this.loadingService.stop();
     });
   }
 

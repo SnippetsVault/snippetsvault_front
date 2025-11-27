@@ -10,6 +10,7 @@ import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
+import {LoadingService} from '../../../../services/loading.service';
 
 @Component({
   selector: 'app-forgot-password-form',
@@ -35,6 +36,7 @@ export class ForgotPasswordFormComponent {
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
+    private loadingService: LoadingService,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -47,13 +49,15 @@ export class ForgotPasswordFormComponent {
       return;
     }
 
+    this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('forgot_password').catch(() => null);
     if (!captchaToken) {
       this.notificationService.error(this.t('notification.passwordResetRequest.failedTitle'), this.t('auth.form.captchaError'));
+      this.loadingService.stop();
       return;
     }
 
-    this.authService.requestPasswordReset(this.form.value.email, captchaToken).subscribe({
+    const sub = this.authService.requestPasswordReset(this.form.value.email, captchaToken).subscribe({
       next: () => {
         this.notificationService.success(
           this.t('notification.passwordResetRequest.successTitle'),
@@ -65,6 +69,10 @@ export class ForgotPasswordFormComponent {
         const message = this.getErrorMessage(err, this.t('notification.passwordResetRequest.failedFallback'));
         this.notificationService.error(this.t('notification.passwordResetRequest.failedTitle'), message);
       },
+    });
+
+    sub.add(() => {
+      this.loadingService.stop();
     });
   }
 

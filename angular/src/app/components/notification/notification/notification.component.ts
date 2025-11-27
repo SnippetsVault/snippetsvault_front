@@ -29,7 +29,7 @@ export class NotificationComponent implements OnInit, OnDestroy {
   @Input() variant: 'success' | 'info' | 'warning' | 'error' = 'info';
   @Input() title!: string;
   @Input() description?: string;
-  @Input() hideDuration = 3000;
+  @Input() hideDuration = 5000;
   @Output() closed = new EventEmitter<void>();
 
   isVisible = true;

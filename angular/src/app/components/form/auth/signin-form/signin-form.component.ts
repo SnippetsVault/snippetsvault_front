@@ -15,6 +15,7 @@ import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
+import {LoadingService} from '../../../../services/loading.service';
 
 @Component({
   selector: 'app-signin-form',
@@ -49,6 +50,7 @@ export class SigninFormComponent {
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
+    private loadingService: LoadingService,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -75,14 +77,16 @@ export class SigninFormComponent {
       return;
     }
 
+    this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
     if (!captchaToken) {
       this.notificationService.error(this.t('notification.signin.failedTitle'), this.t('auth.form.captchaError'));
+      this.loadingService.stop();
       return;
     }
 
     const creds = {email: this.form.value.email, password: this.form.value.password};
-    this.authService.signIn({...creds, remember: this.form.value.remember, recaptchaToken: captchaToken}).subscribe({
+    const sub = this.authService.signIn({...creds, remember: this.form.value.remember, recaptchaToken: captchaToken}).subscribe({
       next: (response: any) => {
         if (response?.two_factor_required) {
           this.twoFactorRequired = true;
@@ -101,6 +105,10 @@ export class SigninFormComponent {
         const message = this.getErrorMessage(err, this.t('notification.signin.failedFallback'));
         this.notificationService.error(this.t('notification.signin.failedTitle'), message);
       },
+    });
+
+    sub.add(() => {
+      this.loadingService.stop();
     });
   }
 

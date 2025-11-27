@@ -11,6 +11,7 @@ import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
+import {LoadingService} from '../../../../services/loading.service';
 
 
 @Component({
@@ -48,6 +49,7 @@ export class SignupFormComponent {
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
+    private loadingService: LoadingService,
   ) {
     this.form = this.fb.group({
       firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
@@ -69,9 +71,11 @@ export class SignupFormComponent {
       return;
     }
 
+    this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('signup').catch(() => null);
     if (!captchaToken) {
       this.notificationService.error(this.t('notification.signup.failedTitle'), this.t('notification.signup.captchaError'));
+      this.loadingService.stop();
       return;
     }
 
@@ -89,7 +93,7 @@ export class SignupFormComponent {
       recaptchaToken: captchaToken,
     };
 
-    this.authService.signUp(payload).subscribe({
+    const sub = this.authService.signUp(payload).subscribe({
       next: () => {
         this.notificationService.success(
           this.t('notification.signup.successTitle'),
@@ -111,6 +115,10 @@ export class SignupFormComponent {
         const message = this.getErrorMessage(err, this.t('notification.signup.failedFallback'));
         this.notificationService.error(this.t('notification.signup.failedTitle'), message);
       },
+    });
+
+    sub.add(() => {
+      this.loadingService.stop();
     });
   }
 

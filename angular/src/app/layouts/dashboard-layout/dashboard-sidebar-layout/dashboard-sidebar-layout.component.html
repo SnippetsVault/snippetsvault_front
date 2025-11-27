@@ -3,7 +3,7 @@
   [ngClass]="{
     'w-[290px]':
       (isExpanded$ | async) || (isMobileOpen$ | async) || (isHovered$ | async),
-    'w-[calc(44px+2rem)]': !(
+    'w-[calc(44px+2rem)] !px-0': !(
       (isExpanded$ | async) ||
       (isMobileOpen$ | async) ||
       (isHovered$ | async)
@@ -48,14 +48,14 @@
             @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
               Menu
             } @else {
-              <i class="mdi mdi-dots-horizontal mdi-18px"></i>
+              <i class="mdi mdi-dots-horizontal text-[20px]"></i>
             }
           </h2>
           <ul class="flex flex-col gap-1">
             @for (nav of navItems; track $index; let i = $index) {
               <li>
                 @if (nav.subItems) {
-                  <button class="menu-item group cursor-pointer"
+                  <button class="menu-item group px-4 py-3 cursor-pointer"
                           (click)="toggleSubmenu('main',i)"
                           [class.menu-item-active]="openSubmenu === 'main-' + i"
                           [class.menu-item-inactive]="openSubmenu !== 'main-' + i"
@@ -71,7 +71,7 @@
                             left: '50%',
                             transform: 'translate(-50%, -50%)'
                           } : {}">
-                      <i class="mdi mdi-18px" [ngClass]="nav.icon"></i>
+                      <i class="mdi text-[20px]" [ngClass]="nav.icon"></i>
                     </span>
 
                     @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
@@ -88,7 +88,7 @@
                       </span>
                     }
                     @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
-                      <i class="mdi mdi-chevron-down mdi-18px ml-auto w-5 h-5 transition-transform duration-200"
+                    <i class="mdi mdi-chevron-down mdi-18px ml-auto w-5 h-5 transition-transform duration-200"
                          [ngClass]="{'rotate-180 text-brand-500': openSubmenu === 'main-' + i}"></i>
                     }
                   </button>
@@ -137,7 +137,7 @@
                 } @else {
                   @if (nav.path) {
                     <a routerLinkActive="menu-item-active"
-                       class="menu-item group"
+                       class="menu-item group px-4 py-3"
                        [routerLink]="nav.path"
                        [ngClass]="{ 'menu-item-inactive': !isActive(nav.path) }"
                        (click)="onSingleMenuClick()"
@@ -153,7 +153,7 @@
                               left: '50%',
                               transform: 'translate(-50%, -50%)'
                             } : {}">
-                        <i class="mdi mdi-18px" [ngClass]="nav.icon"></i>
+                        <i class="mdi text-[20px]" [ngClass]="nav.icon"></i>
                       </span>
                       <span class="menu-item-text">
                         @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
