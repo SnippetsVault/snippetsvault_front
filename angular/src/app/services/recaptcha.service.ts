@@ -32,8 +32,14 @@ export class RecaptchaService {
       window.grecaptcha.ready(() => {
         window.grecaptcha
           .execute(environment.recaptchaSiteKey, {action})
-          .then((token: string) => resolve(token))
-          .catch(() => resolve(null));
+          .then((token: string) => {
+            this.hideBadge();
+            resolve(token);
+          })
+          .catch(() => {
+            this.hideBadge();
+            resolve(null);
+          });
       });
     });
   }
@@ -58,5 +64,12 @@ export class RecaptchaService {
     });
 
     return this.scriptLoadingPromise;
+  }
+
+  private hideBadge() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const badge = this.document.querySelector('.grecaptcha-badge') as HTMLElement | null;
+    if (badge) badge.style.display = 'none';
   }
 }
