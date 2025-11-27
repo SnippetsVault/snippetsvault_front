@@ -6,6 +6,7 @@ import {ResetPasswordComponent} from './pages/auth/reset-password/reset-password
 import {DashboardComponent} from './pages/dashboard/dashboard.component';
 import {DashboardLayoutComponent} from './layouts/dashboard-layout/dashboard-layout.component';
 import {SocialCallbackComponent} from './pages/auth/social-callback/social-callback.component';
+import {SocialConnectComponent} from './pages/auth/social-connect/social-connect.component';
 import {ConfirmEmailComponent} from './pages/auth/confirm-email/confirm-email.component';
 import {authGuard} from './guards/auth.guard';
 
@@ -33,6 +34,10 @@ export const routes: Routes = [
   {
     path: 'oauth/callback/:provider',
     component: SocialCallbackComponent,
+  },
+  {
+    path: 'oauth/connect/:provider',
+    component: SocialConnectComponent,
   },
 
   {

@@ -36,9 +36,9 @@ export class SignupFormComponent {
   form: FormGroup;
   get socialLinks() {
     return {
-      google: this.authService.socialConnectUrl('google', this.getCallbackUrl('google')),
-      github: this.authService.socialConnectUrl('github', this.getCallbackUrl('github')),
-      gitlab: this.authService.socialConnectUrl('gitlab', this.getCallbackUrl('gitlab')),
+      google: this.getSocialRoute('google'),
+      github: this.getSocialRoute('github'),
+      gitlab: this.getSocialRoute('gitlab'),
     };
   }
 
@@ -122,11 +122,8 @@ export class SignupFormComponent {
     });
   }
 
-  private getCallbackUrl(provider: SocialProvider): string {
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const basePath = origin || '';
-
-    return `${basePath}/oauth/callback/${provider}`;
+  private getSocialRoute(provider: SocialProvider): string {
+    return `/oauth/connect/${provider}`;
   }
 
   private getErrorMessage(err: unknown, fallback: string): string {

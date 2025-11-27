@@ -1,0 +1,32 @@
+<app-auth-layout>
+  <div class="flex flex-col items-center justify-center flex-1 gap-4 py-10 text-center">
+    <div class="flex flex-col gap-2">
+      <h1 class="text-lg font-semibold text-gray-800 dark:text-white/90">
+        Redirection en cours
+      </h1>
+      @if (status === 'working') {
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          Nous préparons la connexion {{ provider ? 'avec ' + provider : '' }}...
+        </p>
+      }
+      @if (status === 'error') {
+        <p class="text-sm text-error-500">
+          Impossible de lancer la connexion. Veuillez réessayer depuis la page de connexion.
+        </p>
+      }
+    </div>
+    @if (status === 'working') {
+      <div class="flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <span class="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
+        <span>Veuillez patienter</span>
+      </div>
+    } @else {
+      <a
+        routerLink="/signin"
+        class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
+      >
+        Retour à la connexion
+      </a>
+    }
+  </div>
+</app-auth-layout>
