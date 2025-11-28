@@ -7,7 +7,6 @@ import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthService, SocialProvider} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
-import {NotificationService} from '../../../../services/notification.service';
 import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
@@ -45,7 +44,6 @@ export class SignupFormComponent {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private notificationService: NotificationService,
     private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
@@ -106,7 +104,7 @@ export class SignupFormComponent {
         });
         this.showPassword = false;
       },
-      error: (err) => {},
+      error: () => {},
     });
 
     sub.add(() => {

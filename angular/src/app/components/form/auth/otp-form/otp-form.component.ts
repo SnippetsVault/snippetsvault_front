@@ -6,8 +6,6 @@ import {LabelComponent} from '../../label/label.component';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthService} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
-import {NotificationService} from '../../../../services/notification.service';
-import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 
 @Component({
@@ -39,8 +37,6 @@ export class OtpFormComponent {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private notificationService: NotificationService,
-    private translationService: TranslationService,
     private formErrorService: FormErrorService,
   ) {
     this.form = this.fb.group({
@@ -75,8 +71,7 @@ export class OtpFormComponent {
         this.form.reset({code: ''});
         this.verified.emit(response);
       },
-      error: (err) => {
-      },
+      error: () => {},
     });
   }
 }

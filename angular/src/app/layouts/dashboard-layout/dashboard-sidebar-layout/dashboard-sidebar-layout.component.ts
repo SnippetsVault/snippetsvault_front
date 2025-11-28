@@ -4,9 +4,11 @@ import {NavigationEnd, Router, RouterModule} from '@angular/router';
 import {combineLatest, Subscription, Observable} from 'rxjs';
 import {SidebarService} from '../../../services/sidebar.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
+import {TranslationService} from '../../../services/translation.service';
 
 type NavItem = {
   name: string;
+  fallback: string;
   icon: string;
   path?: string;
   new?: boolean;
@@ -28,6 +30,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     {
       icon: 'mdi-view-grid-outline',
       name: "sidebar.menu.dashboard",
+      fallback: "Dashboard",
       path: "/dashboard"
     },
   ];
@@ -44,11 +47,17 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   constructor(
     public sidebarService: SidebarService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private translationService: TranslationService,
   ) {
     this.isExpanded$ = this.sidebarService.isExpanded$;
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
     this.isHovered$ = this.sidebarService.isHovered$;
+  }
+
+  t(key: string, fallback: string): string {
+    const translated = this.translationService.translate(key);
+    return translated === key ? fallback : translated;
   }
 
   ngOnInit() {

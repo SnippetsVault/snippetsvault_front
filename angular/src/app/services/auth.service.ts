@@ -59,6 +59,10 @@ export class AuthService {
     return this.http.put(`${environment.apiAuthUrl}/reset-password/${encodeURIComponent(token)}`, payload);
   }
 
+  createPassword(token: string, payload: ResetPasswordPayload): Observable<unknown> {
+    return this.http.put(`${environment.apiAuthUrl}/create-password/${encodeURIComponent(token)}`, payload);
+  }
+
   verifyTwoStep(payload: TwoStepVerifyPayload): Observable<unknown> {
     return this.http.post(`${environment.apiAuthUrl}/login`, payload);
   }

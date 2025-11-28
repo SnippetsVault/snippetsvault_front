@@ -164,7 +164,7 @@
                       </span>
                       <span class="menu-item-text">
                         @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
-                          {{ nav.name }}
+                          {{ t(nav.name, nav.fallback) }}
                         }
                       </span>
                     </a>

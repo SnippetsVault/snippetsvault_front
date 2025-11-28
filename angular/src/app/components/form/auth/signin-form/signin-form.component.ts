@@ -11,8 +11,6 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {OtpFormComponent} from '../otp-form/otp-form.component';
 import {TokenStorageService} from '../../../../services/token-storage.service';
 import {Router} from '@angular/router';
-import {NotificationService} from '../../../../services/notification.service';
-import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
@@ -46,8 +44,6 @@ export class SigninFormComponent {
     private authService: AuthService,
     private tokenStorage: TokenStorageService,
     private router: Router,
-    private notificationService: NotificationService,
-    private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
@@ -96,8 +92,7 @@ export class SigninFormComponent {
         }
         this.handleAuthSuccess(response);
       },
-      error: (err) => {
-      },
+      error: () => {},
     });
 
     sub.add(() => {

@@ -1,0 +1,106 @@
+import {CommonModule} from '@angular/common';
+import {Component, Input} from '@angular/core';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {RouterModule} from '@angular/router';
+import {LabelComponent} from '../../label/label.component';
+import {InputFieldComponent} from '../../input/input-field.component';
+import {AuthService} from '../../../../services/auth.service';
+import {TranslatePipe} from '../../../../pipe/translate.pipe';
+import {NotificationService} from '../../../../services/notification.service';
+import {TranslationService} from '../../../../services/translation.service';
+import {FormErrorService} from '../../../../services/form-error.service';
+import {RecaptchaService} from '../../../../services/recaptcha.service';
+import {LoadingService} from '../../../../services/loading.service';
+
+@Component({
+  selector: 'app-create-password-form',
+  imports: [
+    CommonModule,
+    RouterModule,
+    ReactiveFormsModule,
+    LabelComponent,
+    InputFieldComponent,
+    TranslatePipe,
+  ],
+  templateUrl: './create-password-form.component.html',
+  styles: ``
+})
+export class CreatePasswordFormComponent {
+  @Input() token: string | null = null;
+
+  showPassword = false;
+  showConfirmPassword = false;
+  form: FormGroup;
+
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private notificationService: NotificationService,
+    private translationService: TranslationService,
+    private formErrorService: FormErrorService,
+    private recaptchaService: RecaptchaService,
+    private loadingService: LoadingService,
+  ) {
+    this.form = this.fb.group({
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(6)]],
+    }, {validators: this.formErrorService.matchFields('password', 'confirmPassword')});
+  }
+
+  togglePasswordVisibility() {
+    this.showPassword = !this.showPassword;
+  }
+
+  toggleConfirmPasswordVisibility() {
+    this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  async onSubmit() {
+    if (!this.token) {
+      console.error('Create token is missing');
+      return;
+    }
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.loadingService.start();
+    const captchaToken = await this.recaptchaService.execute('create_password').catch(() => null);
+    if (!captchaToken) {
+      this.loadingService.stop();
+      return;
+    }
+
+    const payload = {
+      password: this.form.value.password,
+      passwordConfirmation: this.form.value.confirmPassword,
+      recaptchaToken: captchaToken,
+    };
+
+    const sub = this.authService.createPassword(this.token, payload).subscribe({
+      next: () => {
+        this.form.reset({
+          password: '',
+          confirmPassword: '',
+        });
+        this.showPassword = false;
+        this.showConfirmPassword = false;
+      },
+      error: () => {},
+    });
+
+    sub.add(() => {
+      this.loadingService.stop();
+    });
+  }
+
+  hasError(controlName: string): boolean {
+    return this.formErrorService.shouldShowError(this.form.get(controlName));
+  }
+
+  errorFor(controlName: string): string | undefined {
+    return this.formErrorService.firstError(this.form.get(controlName));
+  }
+}

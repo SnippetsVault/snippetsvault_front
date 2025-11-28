@@ -6,8 +6,6 @@ import {LabelComponent} from '../../label/label.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {AuthService} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
-import {NotificationService} from '../../../../services/notification.service';
-import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
@@ -35,8 +33,6 @@ export class ResetPasswordFormComponent {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private notificationService: NotificationService,
-    private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
@@ -88,8 +84,7 @@ export class ResetPasswordFormComponent {
         this.showPassword = false;
         this.showConfirmPassword = false;
       },
-      error: (err) => {
-      },
+      error: () => {},
     });
 
     sub.add(() => {

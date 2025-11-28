@@ -48,6 +48,11 @@ auth:
     remembered: "Remember your password?"
     backToSignin: "Back to sign in"
     cta: "Reset password"
+  createPassword:
+    title: "Create your password"
+    subtitle: "Set your password to secure your account."
+    cta: "Create password"
+    remembered: "Already have a password?"
   twoStepVerification:
     title: "Two-step verification"
     subtitle: "Enter the verification code to secure your account."

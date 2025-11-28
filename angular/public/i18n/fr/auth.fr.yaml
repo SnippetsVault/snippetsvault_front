@@ -48,6 +48,11 @@ auth:
     remembered: "Vous vous souvenez de votre mot de passe ?"
     backToSignin: "Retour à la connexion"
     cta: "Réinitialiser le mot de passe"
+  createPassword:
+    title: "Créer votre mot de passe"
+    subtitle: "Définissez votre mot de passe pour sécuriser votre compte."
+    cta: "Créer le mot de passe"
+    remembered: "Vous avez déjà un mot de passe ?"
   twoStepVerification:
     title: "Vérification en deux étapes"
     subtitle: "Entrez le code de vérification pour sécuriser votre compte."

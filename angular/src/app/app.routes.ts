@@ -9,6 +9,7 @@ import {SocialCallbackComponent} from './pages/auth/social-callback/social-callb
 import {SocialConnectComponent} from './pages/auth/social-connect/social-connect.component';
 import {ConfirmEmailComponent} from './pages/auth/confirm-email/confirm-email.component';
 import {AccountComponent} from './pages/dashboard/account/account.component';
+import {CreatePasswordComponent} from './pages/auth/create-password/create-password.component';
 import {authGuard} from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -27,6 +28,10 @@ export const routes: Routes = [
   {
     path: 'reset-password/:token',
     component: ResetPasswordComponent,
+  },
+  {
+    path: 'create-password/:token',
+    component: CreatePasswordComponent,
   },
   {
     path: 'confirm-email/:token',
