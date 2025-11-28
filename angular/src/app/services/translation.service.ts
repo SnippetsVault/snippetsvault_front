@@ -20,6 +20,7 @@ export class TranslationService {
 
     this.languageSubject.next(initialLanguage);
     localStorage.setItem(this.storageKey, initialLanguage);
+
     this.updateDocumentLanguage(initialLanguage);
     this.loadLanguage(initialLanguage);
   }

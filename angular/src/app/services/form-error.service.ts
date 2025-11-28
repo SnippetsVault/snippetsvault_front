@@ -22,19 +22,6 @@ export class FormErrorService {
     return this.translateError(key, value);
   }
 
-  formErrors(form: FormGroup): string[] {
-    const messages = new Set<string>();
-
-    Object.values(form.controls).forEach((control) => {
-      const message = this.firstError(control);
-      if (message) {
-        messages.add(message);
-      }
-    });
-
-    return Array.from(messages);
-  }
-
   matchFields(primary: string, confirmation: string): ValidatorFn {
     return (group: AbstractControl): ValidationErrors | null => {
       if (!(group instanceof FormGroup)) return null;
@@ -60,25 +47,25 @@ export class FormErrorService {
   private translateError(key: string, value: unknown): string {
     switch (key) {
       case 'required':
-        return this.translationService.translate('formErrors.required');
+        return this.translationService.translate('general.formErrors.required');
       case 'email':
-        return this.translationService.translate('formErrors.email');
+        return this.translationService.translate('general.formErrors.email');
       case 'minlength': {
         const min = (value as {requiredLength?: number})?.requiredLength ?? '';
-        return this.format(this.translationService.translate('formErrors.minlength'), {min});
+        return this.format(this.translationService.translate('general.formErrors.minlength'), {min});
       }
       case 'maxlength': {
         const max = (value as {requiredLength?: number})?.requiredLength ?? '';
-        return this.format(this.translationService.translate('formErrors.maxlength'), {max});
+        return this.format(this.translationService.translate('general.formErrors.maxlength'), {max});
       }
       case 'pattern':
-        return this.translationService.translate('formErrors.pattern');
+        return this.translationService.translate('general.formErrors.pattern');
       case 'requiredTrue':
-        return this.translationService.translate('formErrors.requiredTrue');
+        return this.translationService.translate('general.formErrors.requiredTrue');
       case 'mismatch':
-        return this.translationService.translate('formErrors.mismatch');
+        return this.translationService.translate('general.formErrors.mismatch');
       default:
-        return this.translationService.translate('formErrors.generic');
+        return this.translationService.translate('general.formErrors.generic');
     }
   }
 

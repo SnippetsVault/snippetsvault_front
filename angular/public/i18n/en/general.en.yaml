@@ -1,21 +1,17 @@
-app:
-  slogan: "The vault built to protect your ideas and keep them always within reach."
-
-formErrors:
-  required: "This field is required."
-  email: "Invalid email address."
-  minlength: "Minimum {min} characters."
-  maxlength: "Maximum {max} characters."
-  pattern: "Invalid format."
-  requiredTrue: "You must accept the terms."
-  mismatch: "Passwords do not match."
-  generic: "Invalid field."
-
-sidebar:
-  menu:
-    dashboard: "Dashboard"
-
 general:
+  app:
+    slogan: "The vault built to protect your ideas and keep them always within reach."
+
+  formErrors:
+    required: "This field is required."
+    email: "Invalid email address."
+    minlength: "Minimum {min} characters."
+    maxlength: "Maximum {max} characters."
+    pattern: "Invalid format."
+    requiredTrue: "You must accept the terms."
+    mismatch: "Passwords do not match."
+    generic: "Invalid field."
+
   notifications:
     titles:
       success: "Success"
