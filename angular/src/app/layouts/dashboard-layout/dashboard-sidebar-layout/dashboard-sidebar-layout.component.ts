@@ -3,6 +3,7 @@ import {Component, ChangeDetectorRef, OnInit, OnDestroy} from '@angular/core';
 import {NavigationEnd, Router, RouterModule} from '@angular/router';
 import {combineLatest, Subscription, Observable} from 'rxjs';
 import {SidebarService} from '../../../services/sidebar.service';
+import {TranslatePipe} from '../../../pipe/translate.pipe';
 
 type NavItem = {
   name: string;
@@ -17,6 +18,7 @@ type NavItem = {
   imports: [
     CommonModule,
     RouterModule,
+    TranslatePipe,
   ],
   templateUrl: './dashboard-sidebar-layout.component.html',
 })
@@ -25,8 +27,8 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   navItems: NavItem[] = [
     {
       icon: 'mdi-view-grid-outline',
-      name: "Dashboard",
-      path: "/analytics"
+      name: "sidebar.menu.dashboard",
+      path: "/dashboard"
     },
   ];
 
@@ -75,7 +77,11 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     this.subscription.unsubscribe();
   }
 
-  isActive(path: string): boolean {
+  isActive(path?: string): boolean {
+    if (!path) {
+      return false;
+    }
+
     return this.router.url === path;
   }
 

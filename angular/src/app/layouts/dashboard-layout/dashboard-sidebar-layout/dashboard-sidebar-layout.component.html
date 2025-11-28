@@ -22,8 +22,8 @@
     }"
   >
     @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
-      <div class="flex items-center gap-4">
-        <a routerLink="/" class="h-10 lg:h-11 w-full">
+      <div class="flex items-center justify-start gap-4">
+        <a routerLink="/" class="h-10 lg:h-11 w-10 lg:w-11">
           <img class="h-full w-full object-contain object-left" src="/images/logo/logo-icon.svg" alt="Logo"/>
         </a>
         <h1 class="text-xl font-semibold text-gray-900 dark:text-white">SnippetsVault</h1>
@@ -76,7 +76,7 @@
 
                     @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
                       <span class="menu-item-text">
-                      {{ nav.name }}
+                      {{ nav.name | translate }}
                     </span>
                     }
                     @if (nav.new && ((isExpanded$ | async) || (isHovered$ |
@@ -103,6 +103,7 @@
                           <a routerLinkActive=""
                              class="menu-dropdown-item"
                              [routerLink]="subItem.path"
+                             [routerLinkActiveOptions]="{ exact: true }"
                              (click)="onSubmenuClick()"
                              [ngClass]="{
                               'menu-dropdown-item-inactive': !isActive(subItem.path),
@@ -139,6 +140,7 @@
                     <a routerLinkActive="menu-item-active"
                        class="menu-item group px-4 py-3"
                        [routerLink]="nav.path"
+                       [routerLinkActiveOptions]="{ exact: true }"
                        [ngClass]="{ 'menu-item-inactive': !isActive(nav.path) }"
                        (click)="onSingleMenuClick()"
                     >
@@ -153,7 +155,12 @@
                               left: '50%',
                               transform: 'translate(-50%, -50%)'
                             } : {}">
-                        <i class="mdi text-[20px]" [ngClass]="nav.icon"></i>
+                        <i class="mdi {{ nav.icon }} text-[20px]"
+                          [ngClass]="{
+                            'menu-item-icon-active': isActive(nav.path),
+                            'menu-item-icon-inactive': !isActive(nav.path)
+                          }"
+                        ></i>
                       </span>
                       <span class="menu-item-text">
                         @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
@@ -170,18 +177,18 @@
       </div>
     </nav>
     @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
-      <div class="mx-auto mb-5 mx-0 w-full rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-white/[0.03] flex-0">
-        <h3 class="mb-2 font-semibold text-gray-900 dark:text-white">
-          #1 Tailwind CSS Dashboard
-        </h3>
-        <p class="mb-4 text-gray-500 text-theme-sm dark:text-gray-400">
-          Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.
-        </p>
-        <a href="/" target="_blank" rel="nofollow" class="flex items-center justify-center p-3 font-medium
-        text-white rounded-lg bg-brand-500 text-theme-sm hover:bg-brand-600">
-          Purchase Plan
-        </a>
-      </div>
+<!--      <div class="mx-auto mb-5 mx-0 w-full rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-white/[0.03] flex-0">-->
+<!--        <h3 class="mb-2 font-semibold text-gray-900 dark:text-white">-->
+<!--          #1 Tailwind CSS Dashboard-->
+<!--        </h3>-->
+<!--        <p class="mb-4 text-gray-500 text-theme-sm dark:text-gray-400">-->
+<!--          Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.-->
+<!--        </p>-->
+<!--        <a href="/" target="_blank" rel="nofollow" class="flex items-center justify-center p-3 font-medium-->
+<!--        text-white rounded-lg bg-brand-500 text-theme-sm hover:bg-brand-600">-->
+<!--          Purchase Plan-->
+<!--        </a>-->
+<!--      </div>-->
     }
   </div>
 </aside>

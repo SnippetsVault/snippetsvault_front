@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div class="space-y-4 md:space-y-6">
   @if (account$ | async; as account) {
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
@@ -14,7 +14,7 @@
         </div>
       </div>
     </div>
-    <div class="grid gap-4 lg:grid-cols-3">
+    <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
       <div
         class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 lg:col-span-2">
         <div class="flex items-center justify-between mb-4">
@@ -151,7 +151,7 @@
       }
     </div>
   } @else {
-    <div class="space-y-6 animate-pulse">
+    <div class="space-y-4 md:space-y-6 animate-pulse">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="space-y-2">
           <div class="h-7 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
@@ -166,7 +166,7 @@
         </div>
       </div>
 
-      <div class="grid gap-4 lg:grid-cols-3">
+      <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
         <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 lg:col-span-2 space-y-4">
           <div class="flex items-center justify-between">
             <div class="h-6 w-36 bg-gray-100 rounded-lg dark:bg-gray-800"></div>

@@ -10,3 +10,7 @@ formErrors:
   requiredTrue: "You must accept the terms."
   mismatch: "Passwords do not match."
   generic: "Invalid field."
+
+sidebar:
+  menu:
+    dashboard: "Dashboard"

@@ -1,4 +1,3 @@
 sidebar:
-  title: "Tableau de bord"
-  home: "Accueil"
-  notifications: "Notifications"
+  menu:
+    dashboard: "Tableau de bord"

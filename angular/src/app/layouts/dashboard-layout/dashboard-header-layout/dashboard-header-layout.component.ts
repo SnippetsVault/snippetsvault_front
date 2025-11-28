@@ -4,9 +4,6 @@ import {RouterModule} from '@angular/router';
 import {SidebarService} from '../../../services/sidebar.service';
 import {ThemeToggleButtonComponent} from '../../../components/common/theme-toggle/theme-toggle-button.component';
 import {
-  DashboardNotificationDropdownLayoutComponent
-} from '../dashboard-notification-dropdown-layout/dashboard-notification-dropdown-layout.component';
-import {
   DashboardUserDropdownLayoutComponent
 } from '../dashboard-user-dropdown-layout/dashboard-user-dropdown-layout.component';
 import {
@@ -21,7 +18,6 @@ import {UserAccount} from '../../../models/user-account.model';
     CommonModule,
     RouterModule,
     ThemeToggleButtonComponent,
-    DashboardNotificationDropdownLayoutComponent,
     DashboardUserDropdownLayoutComponent,
     DashboardLanguageDropdownLayoutComponent,
     TranslatePipe,
