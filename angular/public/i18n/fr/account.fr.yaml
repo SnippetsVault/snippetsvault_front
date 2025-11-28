@@ -1,0 +1,34 @@
+account:
+  title: "Compte"
+  subtitle: "Vos informations de compte et vos connexions récentes."
+  info:
+    title: "Informations du compte"
+    fullName: "Nom complet"
+    email: "Email"
+    providers: "Fournisseurs liés"
+    providers.none: "Aucun fournisseur lié"
+    language: "Langue"
+  auth:
+    title: "Authentification"
+    global: "Double authentification"
+    global.desc: "Statut global"
+    email: "Email"
+    email.desc: "Code par email"
+    google: "Google Authenticator"
+    google.desc: "TOTP"
+  connections:
+    title: "Connexions récentes"
+    subtitle: "Jusqu'à 50 dernières connexions."
+    headers:
+      client: "Client"
+      platform: "Plateforme"
+      ip: "IP"
+      location: "Lieu"
+      lastAccess: "Dernier accès"
+      status: "Etat"
+    empty: "Aucune connexion enregistrée pour le moment."
+  status:
+    active: "Active"
+    inactive: "Inactive"
+    current: "Session courante"
+    revoked: "Révoquée"

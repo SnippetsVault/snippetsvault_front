@@ -10,8 +10,7 @@ header:
     fr: "Français"
     en: "Anglais"
   user:
-    editProfile: "Modifier le profil"
-    accountSettings: "Paramètres du compte"
+    manageAccount: "Gérer le compte"
     support: "Support"
     signOut: "Se déconnecter"
     signOutConfirm: "Voulez-vous vraiment vous déconnecter ?"

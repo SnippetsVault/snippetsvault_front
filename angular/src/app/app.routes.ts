@@ -8,6 +8,7 @@ import {DashboardLayoutComponent} from './layouts/dashboard-layout/dashboard-lay
 import {SocialCallbackComponent} from './pages/auth/social-callback/social-callback.component';
 import {SocialConnectComponent} from './pages/auth/social-connect/social-connect.component';
 import {ConfirmEmailComponent} from './pages/auth/confirm-email/confirm-email.component';
+import {AccountComponent} from './pages/dashboard/account/account.component';
 import {authGuard} from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -46,6 +47,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       {path: '', component: DashboardComponent},
+      {path: 'account', component: AccountComponent},
     ],
   },
 

@@ -1,0 +1,34 @@
+account:
+  title: "Account"
+  subtitle: "Your account information and recent sign-ins."
+  info:
+    title: "Account information"
+    fullName: "Full name"
+    email: "Email"
+    providers: "Linked providers"
+    providers.none: "No linked provider"
+    language: "Language"
+  auth:
+    title: "Authentication"
+    global: "Two-factor authentication"
+    global.desc: "Overall status"
+    email: "Email"
+    email.desc: "Email code"
+    google: "Google Authenticator"
+    google.desc: "TOTP"
+  connections:
+    title: "Recent sign-ins"
+    subtitle: "Up to the last 50 sign-ins."
+    headers:
+      client: "Client"
+      platform: "Platform"
+      ip: "IP"
+      location: "Location"
+      lastAccess: "Last access"
+      status: "Status"
+    empty: "No connection recorded yet."
+  status:
+    active: "Active"
+    inactive: "Inactive"
+    current: "Current session"
+    revoked: "Revoked"

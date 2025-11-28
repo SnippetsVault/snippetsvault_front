@@ -1,22 +1,22 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject, Observable, of, finalize, shareReplay, tap} from 'rxjs';
-import {UserProfile} from '../models/user-profile.model';
+import {UserAccount} from '../models/user-account.model';
 
 @Injectable({providedIn: 'root'})
 export class UserService {
-  private readonly userSubject = new BehaviorSubject<UserProfile | null>(null);
+  private readonly userSubject = new BehaviorSubject<UserAccount | null>(null);
   readonly user$ = this.userSubject.asObservable();
-  private loading$?: Observable<UserProfile>;
+  private loading$?: Observable<UserAccount>;
 
-  setUser(user: UserProfile | null) {
+  setUser(user: UserAccount | null) {
     this.userSubject.next(user);
   }
 
-  get currentUser(): UserProfile | null {
+  get currentUser(): UserAccount | null {
     return this.userSubject.value;
   }
 
-  getOrLoadUser(loader: () => Observable<UserProfile>): Observable<UserProfile> {
+  getOrLoadUser(loader: () => Observable<UserAccount>): Observable<UserAccount> {
     const cached = this.userSubject.value;
     if (cached) {
       return of(cached);

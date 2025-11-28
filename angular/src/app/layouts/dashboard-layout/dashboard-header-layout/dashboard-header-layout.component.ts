@@ -13,7 +13,7 @@ import {
   DashboardLanguageDropdownLayoutComponent
 } from '../dashboard-language-dropdown-layout/dashboard-language-dropdown-layout.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
-import {UserProfile} from '../../../models/user-profile.model';
+import {UserAccount} from '../../../models/user-account.model';
 
 @Component({
   selector: 'app-dashboard-header-layout',
@@ -29,7 +29,7 @@ import {UserProfile} from '../../../models/user-profile.model';
   templateUrl: './dashboard-header-layout.component.html',
 })
 export class DashboardHeaderLayoutComponent {
-  @Input() user: UserProfile | null = null;
+  @Input() user: UserAccount | null = null;
   isApplicationMenuOpen = false;
   readonly isMobileOpen$;
 

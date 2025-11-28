@@ -1,0 +1,238 @@
+<div class="space-y-6">
+  @if (account$ | async; as account) {
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold text-gray-800 dark:text-white">{{ 'account.title' | translate }}</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.subtitle' | translate }}</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <img [src]="avatarUrl(account)" alt="Avatar utilisateur"
+             class="h-12 w-12 rounded-full border border-gray-200 dark:border-gray-700 object-cover">
+        <div class="text-sm text-gray-700 dark:text-gray-200">
+          <div class="font-semibold">{{ account.firstName }} {{ account.lastName }}</div>
+          <div class="text-gray-500 dark:text-gray-400">{{ account.email }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid gap-4 lg:grid-cols-3">
+      <div
+        class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.info.title' | translate }}</h2>
+          <button type="button" class="h-9 w-9 inline-flex items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:bg-white/5">
+            <i class="mdi mdi-pencil-outline mdi-18px"></i>
+          </button>
+        </div>
+        <dl class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.fullName' | translate }}</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
+              {{ account.firstName }} {{ account.lastName }}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.email' | translate }}</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
+              {{ account.email }}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.providers' | translate }}</dt>
+            <dd class="mt-2 flex flex-wrap gap-2">
+              @for (provider of account.providers ?? []; track provider) {
+                <span
+                  class="px-3 py-1 text-xs font-medium rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">
+                  {{ providerLabel(provider) }}
+                </span>
+              }
+              @if (!(account.providers?.length)) {
+                <span class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.info.providers.none' | translate }}</span>
+              }
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.language' | translate }}</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
+              {{ account.language || '—' }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.title' | translate }}</h2>
+          <button type="button" class="h-9 w-9 inline-flex items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:bg-white/5">
+            <i class="mdi mdi-pencil-outline mdi-18px"></i>
+          </button>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-800 dark:text-gray-100">{{ 'account.auth.global' | translate }}</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.global.desc' | translate }}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
+                  [ngClass]="badgeClass(account.twoFactor?.enabled)">
+              {{ account.twoFactor?.enabled ? ('account.status.active' | translate) : ('account.status.inactive' | translate) }}
+            </span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-800 dark:text-gray-100">{{ 'account.auth.email' | translate }}</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.email.desc' | translate }}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
+                  [ngClass]="badgeClass(account.twoFactor?.email)">
+              {{ account.twoFactor?.email ? ('account.status.active' | translate) : ('account.status.inactive' | translate) }}
+            </span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-800 dark:text-gray-100">{{ 'account.auth.google' | translate }}</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.google.desc' | translate }}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
+                  [ngClass]="badgeClass(account.twoFactor?.google)">
+              {{ account.twoFactor?.google ? ('account.status.active' | translate) : ('account.status.inactive' | translate) }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.connections.title' | translate }}</h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.connections.subtitle' | translate }}</p>
+        </div>
+      </div>
+
+      @if (account.connections?.length) {
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm text-left">
+            <thead>
+            <tr class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+              <th class="px-3 py-2">{{ 'account.connections.headers.client' | translate }}</th>
+              <th class="px-3 py-2">{{ 'account.connections.headers.platform' | translate }}</th>
+              <th class="px-3 py-2">{{ 'account.connections.headers.ip' | translate }}</th>
+              <th class="px-3 py-2">{{ 'account.connections.headers.location' | translate }}</th>
+              <th class="px-3 py-2">{{ 'account.connections.headers.lastAccess' | translate }}</th>
+              <th class="px-3 py-2">{{ 'account.connections.headers.status' | translate }}</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+            @for (connection of account.connections ?? []; track connection.id ?? $index) {
+              <tr
+                [ngClass]="{
+                  'bg-emerald-50/70 dark:bg-emerald-500/10': connection.isCurrent,
+                  'opacity-70': connection.revoked
+                }">
+                <td class="px-3 py-2 text-gray-800 dark:text-gray-100">{{ connection.client || '—' }}</td>
+                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.platform || '—' }}</td>
+                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.ipAddress || '—' }}</td>
+                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.location || '—' }}</td>
+                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">
+                  {{ connection.lastAccessAt | date:'short':undefined:(account.language || 'fr') }}
+                </td>
+                <td class="px-3 py-2">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
+                        [ngClass]="badgeClass(!connection.revoked)">
+                    {{ connection.isCurrent ? ('account.status.current' | translate) : (connection.revoked ? ('account.status.revoked' | translate) : ('account.status.active' | translate)) }}
+                  </span>
+                </td>
+              </tr>
+            }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.connections.empty' | translate }}</p>
+      }
+    </div>
+  } @else {
+    <div class="space-y-6 animate-pulse">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-2">
+          <div class="h-7 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          <div class="h-4 w-72 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="h-12 w-12 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+          <div class="space-y-2">
+            <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-3 w-44 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 lg:col-span-2 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="h-6 w-36 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-9 w-9 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-2">
+              <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 w-20 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              <div class="h-4 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              <div class="h-5 w-48 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              <div class="h-4 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="h-6 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-9 w-9 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="space-y-1">
+                <div class="h-4 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+                <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              </div>
+              <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="space-y-1">
+                <div class="h-4 w-20 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+                <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              </div>
+              <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="space-y-1">
+                <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+                <div class="h-3 w-20 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              </div>
+              <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 space-y-4">
+        <div class="h-6 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+        <div class="overflow-x-auto">
+          <div class="flex flex-col gap-3">
+            <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

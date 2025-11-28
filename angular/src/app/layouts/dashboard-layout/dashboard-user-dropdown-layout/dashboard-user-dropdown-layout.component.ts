@@ -9,7 +9,7 @@ import {AuthService} from '../../../services/auth.service';
 import {TokenStorageService} from '../../../services/token-storage.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {ModalComponent} from '../../../components/modal/modal.component';
-import {UserProfile} from '../../../models/user-profile.model';
+import {UserAccount} from '../../../models/user-account.model';
 import {environment} from '../../../../environments/environment';
 
 @Component({
@@ -20,7 +20,7 @@ import {environment} from '../../../../environments/environment';
 export class DashboardUserDropdownLayoutComponent implements OnDestroy {
   isOpen = false;
   private dropdownSub?: Subscription;
-  @Input() user: UserProfile | null = null;
+  @Input() user: UserAccount | null = null;
   showLogoutModal = false;
 
   constructor(
