@@ -69,7 +69,6 @@ export class ResetPasswordFormComponent {
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('reset_password').catch(() => null);
     if (!captchaToken) {
-      this.notificationService.error(this.t('notification.resetPassword.failedTitle'), this.t('auth.form.captchaError'));
       this.loadingService.stop();
       return;
     }
@@ -82,10 +81,6 @@ export class ResetPasswordFormComponent {
 
     const sub = this.authService.resetPassword(this.token, payload).subscribe({
       next: () => {
-        this.notificationService.success(
-          this.t('notification.resetPassword.successTitle'),
-          this.t('notification.resetPassword.successDescription')
-        );
         this.form.reset({
           password: '',
           confirmPassword: '',
@@ -94,25 +89,12 @@ export class ResetPasswordFormComponent {
         this.showConfirmPassword = false;
       },
       error: (err) => {
-        const message = this.getErrorMessage(err, this.t('notification.resetPassword.failedFallback'));
-        this.notificationService.error(this.t('notification.resetPassword.failedTitle'), message);
       },
     });
 
     sub.add(() => {
       this.loadingService.stop();
     });
-  }
-
-  private getErrorMessage(err: unknown, fallback: string): string {
-    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
-      return (err as any).error.message;
-    }
-    return fallback;
-  }
-
-  private t(key: string): string {
-    return this.translationService.translate(key);
   }
 
   hasError(controlName: string): boolean {

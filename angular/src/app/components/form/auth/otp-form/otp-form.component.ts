@@ -72,25 +72,11 @@ export class OtpFormComponent {
       password: this.password,
     }).subscribe({
       next: (response) => {
-        this.notificationService.success(this.t('notification.otp.verifiedTitle'));
         this.form.reset({code: ''});
         this.verified.emit(response);
       },
       error: (err) => {
-        const message = this.getErrorMessage(err, this.t('notification.otp.verifyFailedFallback'));
-        this.notificationService.error(this.t('notification.otp.verifyFailedTitle'), message);
       },
     });
-  }
-
-  private getErrorMessage(err: unknown, fallback: string): string {
-    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
-      return (err as any).error.message;
-    }
-    return fallback;
-  }
-
-  private t(key: string): string {
-    return this.translationService.translate(key);
   }
 }

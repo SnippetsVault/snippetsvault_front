@@ -5,6 +5,8 @@ auth:
     email: "Email"
     password: "Password"
     keepLoggedIn: "Stay signed in"
+    twoFactorRequired: "A verification code is required to continue."
+    missingTokens: "We couldn't retrieve the tokens. Please try again."
     placeholder:
       password: "Enter your password"
       confirmPassword: "Confirm your password"
@@ -13,6 +15,7 @@ auth:
       firstName: "First name"
       lastName: "Last name"
     forgotPasswordLink: "Forgot password?"
+    captchaError: "We couldn't verify the reCAPTCHA. Please try again."
   signin:
     title: "Sign in"
     subtitle: "Enter your email and password to sign in."
@@ -52,8 +55,6 @@ auth:
     verifyCta: "Verify my account"
     missingCode: "Didn't receive the code?"
     resend: "Resend"
-  form:
-    captchaError: "We couldn't verify the reCAPTCHA. Please try again."
   confirmEmail:
     title: "Email confirmation"
     loading: "Verifying your account..."

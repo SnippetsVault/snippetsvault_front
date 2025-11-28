@@ -21,47 +21,21 @@ export class ConfirmEmailComponent implements OnInit {
 
   private route = inject(ActivatedRoute);
   private authService = inject(AuthService);
-  private notificationService = inject(NotificationService);
-  private translationService = inject(TranslationService);
 
   ngOnInit(): void {
     const token = this.route.snapshot.paramMap.get('token');
     if (!token) {
       this.state = 'error';
-      this.message = 'auth.confirmEmail.error';
       return;
     }
 
     this.authService.verifyAccount(token).subscribe({
       next: () => {
         this.state = 'success';
-        this.message = 'auth.confirmEmail.success';
       },
       error: (err) => {
         this.state = 'error';
-        const apiMessage = this.extractError(err);
-        this.message = apiMessage ?? 'auth.confirmEmail.error';
-        if (apiMessage) {
-          this.notificationService.error(this.t('notification.signup.failedTitle'), apiMessage);
-        }
       },
     });
-  }
-
-  private extractError(err: unknown): string | null {
-    if (typeof err === 'object' && err && 'error' in err) {
-      const payload = (err as any).error;
-      if (typeof payload?.error === 'string') {
-        return payload.error;
-      }
-      if (typeof payload?.message === 'string') {
-        return payload.message;
-      }
-    }
-    return null;
-  }
-
-  private t(key: string): string {
-    return this.translationService.translate(key);
   }
 }

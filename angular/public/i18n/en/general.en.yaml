@@ -14,3 +14,16 @@ formErrors:
 sidebar:
   menu:
     dashboard: "Dashboard"
+
+general:
+  notifications:
+    titles:
+      success: "Success"
+      error: "Error"
+      info: "Info"
+      warning: "Warning"
+    defaults:
+      success: "Action completed successfully."
+      error: "Something went wrong. Please try again."
+      info: "Heads up."
+      warning: "Please review this information."

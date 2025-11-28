@@ -14,3 +14,16 @@ formErrors:
 sidebar:
   menu:
     dashboard: "Tableau de bord"
+
+general:
+  notifications:
+    titles:
+      success: "Succès"
+      error: "Erreur"
+      info: "Information"
+      warning: "Attention"
+    defaults:
+      success: "Action réalisée avec succès."
+      error: "Une erreur est survenue. Merci de réessayer."
+      info: "Information."
+      warning: "Veuillez vérifier ces informations."

@@ -1,0 +1,271 @@
+auth:
+  login:
+    recaptcha:
+      failed: "Recaptcha validation failed."
+    invalid:
+      credentials: "Invalid credentials."
+    oauth:
+      account:
+        reset:
+          sent: "This account uses an external provider. A password creation email has been sent."
+    inactive:
+      confirmation:
+        sent: "Account inactive. A confirmation email has been sent."
+    backup:
+      invalid: "Backup code is invalid."
+      used: "Backup code has already been used."
+    two:
+      factor:
+        google:
+          required: "Google Authenticator code required."
+        code:
+          invalid: "Invalid two-factor code."
+        email:
+          code:
+            sent: "A two-factor code has been sent by email."
+    success: "Login successful."
+  register:
+    recaptcha:
+      failed: "Recaptcha validation failed."
+    validation:
+      failed: "Validation failed."
+    success: "User registered successfully."
+  forgot:
+    recaptcha:
+      failed: "Recaptcha validation failed."
+    validation:
+      failed: "Validation failed."
+    reset:
+      link:
+        sent: "If an account exists for this email, a reset link has been sent."
+  reset:
+    recaptcha:
+      failed: "Recaptcha validation failed."
+    token:
+      invalid: "Reset token is invalid."
+      expired: "Reset token has expired."
+    password:
+      too:
+        short: "Password must be at least 6 characters."
+    success: "Password has been reset successfully."
+  confirm:
+    token:
+      invalid: "Confirmation token is invalid."
+    success: "Email confirmed, you can now log in."
+  2fa:
+    email:
+      already:
+        enabled: "Two-factor authentication is already enabled."
+      code:
+        sent: "A two-factor code has been sent by email."
+        invalid: "Invalid two-factor code."
+      enable:
+        failed: "Unable to enable email two-factor authentication."
+      enabled: "Email two-factor authentication enabled."
+    google:
+      secret:
+        generated: "Google Authenticator secret generated."
+      code:
+        invalid: "Invalid Google Authenticator code."
+      enable:
+        failed: "Unable to enable Google Authenticator."
+      enabled: "Google Authenticator enabled."
+    backup:
+      codes:
+        renew:
+          failed: "Unable to renew backup codes."
+          success: "New backup codes generated."
+    disable:
+      not:
+        enabled: "Two-factor authentication is not enabled."
+      invalid:
+        password: "Invalid password."
+      email:
+        failed: "Unable to send the disable code by email."
+        code:
+          sent: "A disable code has been sent by email."
+      google:
+        required: "Google Authenticator code required to disable two-factor authentication."
+      code:
+        invalid: "Invalid two-factor code."
+      disabled: "Two-factor authentication disabled."
+  logout:
+    refresh:
+      missing: "Refresh token is missing."
+    success: "Logout successful."
+  oauth:
+    authentication_required: "Authentication required."
+    failed: "Authentication failed."
+team:
+  show:
+    not:
+      found: "Team not found or access denied."
+  update:
+    not:
+      found: "Team not found or access denied."
+    access:
+      denied: "Access denied."
+  delete:
+    not:
+      found: "Team not found."
+    access:
+      denied: "Access denied."
+    success: "Team deleted successfully."
+  invite:
+    not:
+      found: "Team not found or access denied."
+    invalid:
+      emails: "emails must be an array of email strings."
+    access:
+      denied: "Access denied."
+    success: "Invitations processed."
+    emails:
+      required: "At least one valid email is required."
+  archive:
+    not:
+      found: "Team not found."
+    access:
+      denied: "Access denied."
+    success: "Team archived successfully."
+  restore:
+    not:
+      found: "Team not found or access denied."
+    access:
+      denied: "Access denied."
+    success: "Team restored successfully."
+  invitation:
+    accept:
+      token:
+        invalid: "Invalid or expired token."
+      auth:
+        required: "Authentication required."
+      user_mismatch: "This invitation does not belong to the authenticated user."
+      success: "Invitation accepted. You now have access to the team."
+item:
+  show:
+    not:
+      found: "Item not found or access denied."
+  update:
+    not:
+      found: "Item not found or access denied."
+    access:
+      denied: "Access denied."
+  delete:
+    not:
+      found: "Item not found."
+    access:
+      denied: "Access denied."
+    success: "Item deleted successfully."
+  archive:
+    not:
+      found: "Item not found or access denied."
+    access:
+      denied: "Access denied."
+    success: "Item archived successfully."
+  restore:
+    not:
+      found: "Item not found or access denied."
+    access:
+      denied: "Access denied."
+    success: "Item restored successfully."
+  create:
+    vault:
+      not:
+        found: "Vault not found or access denied."
+    access:
+      denied: "Access denied."
+    success: "Item created successfully."
+vault:
+  show:
+    not:
+      found: "Vault not found or access denied."
+  create:
+    validation:
+      failed: "Validation failed."
+    team:
+      not:
+        found: "Team not found."
+    access:
+      denied: "Access denied."
+    success: "Vault created successfully."
+  update:
+    not:
+      found: "Vault not found or access denied."
+    access:
+      denied: "Access denied."
+    default:
+      denied: "Default vault cannot be updated."
+    success: "Vault updated successfully."
+  delete:
+    not:
+      found: "Vault not found."
+    access:
+      denied: "Access denied."
+    default:
+      denied: "Default vault cannot be deleted."
+    success: "Vault deleted successfully."
+  archive:
+    not:
+      found: "Vault not found or access denied."
+    access:
+      denied: "Access denied."
+    default:
+      denied: "Default vault cannot be archived."
+    success: "Vault archived successfully."
+  restore:
+    not:
+      found: "Vault not found or access denied."
+    access:
+      denied: "Access denied."
+    success: "Vault restored successfully."
+form:
+  forgot:
+    email:
+      blank: "Please enter an email."
+      invalid: "Please enter a valid email."
+  item:
+    name:
+      required: "The item name is required."
+      min_length: "The name must be at least 2 characters long."
+    type:
+      required: "The item type is required."
+    vault_id:
+      required: "The vaultId is required."
+      invalid: "The vaultId must be a valid UUID."
+    tag:
+      name:
+        required: "Each tag name is required."
+        min_length: "Each tag name must be at least 2 characters long."
+  user:
+    first_name:
+      required: "Please enter a first name."
+      max_length: "First name cannot be longer than {{ limit }} characters."
+    last_name:
+      required: "Please enter a last name."
+      max_length: "Last name cannot be longer than {{ limit }} characters."
+    email:
+      required: "Please enter an email."
+      invalid: "Please enter a valid email."
+    password:
+      mismatch: "The password fields must match."
+      required: "Please enter a password."
+      min_length: "Your password should be at least {{ limit }} characters."
+    terms:
+      required: "You must accept the terms."
+  team:
+    name:
+      required: "The team name is required."
+      min_length: "The name must be at least 3 characters long."
+  tag:
+    name:
+      required: "The tag name is required."
+      min_length: "The name must be at least 2 characters long."
+    vault_id:
+      required: "The vaultId is required."
+      invalid: "The vaultId must be a valid UUID."
+  vault:
+    name:
+      required: "The vault name is required."
+      min_length: "The name must be at least 3 characters long."
+    team_id:
+      invalid: "The teamId must be a valid UUID."

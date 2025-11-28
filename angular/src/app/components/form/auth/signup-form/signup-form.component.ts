@@ -74,7 +74,6 @@ export class SignupFormComponent {
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('signup').catch(() => null);
     if (!captchaToken) {
-      this.notificationService.error(this.t('notification.signup.failedTitle'), this.t('notification.signup.captchaError'));
       this.loadingService.stop();
       return;
     }
@@ -95,10 +94,6 @@ export class SignupFormComponent {
 
     const sub = this.authService.signUp(payload).subscribe({
       next: () => {
-        this.notificationService.success(
-          this.t('notification.signup.successTitle'),
-          this.t('notification.signup.successDescription')
-        );
         this.submittedEmail = formValue.email;
         this.emailSent = true;
         this.form.reset({
@@ -111,10 +106,7 @@ export class SignupFormComponent {
         });
         this.showPassword = false;
       },
-      error: (err) => {
-        const message = this.getErrorMessage(err, this.t('notification.signup.failedFallback'));
-        this.notificationService.error(this.t('notification.signup.failedTitle'), message);
-      },
+      error: (err) => {},
     });
 
     sub.add(() => {
@@ -124,17 +116,6 @@ export class SignupFormComponent {
 
   private getSocialRoute(provider: SocialProvider): string {
     return `/oauth/connect/${provider}`;
-  }
-
-  private getErrorMessage(err: unknown, fallback: string): string {
-    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
-      return (err as any).error.message;
-    }
-    return fallback;
-  }
-
-  private t(key: string): string {
-    return this.translationService.translate(key);
   }
 
   hasError(controlName: string): boolean {

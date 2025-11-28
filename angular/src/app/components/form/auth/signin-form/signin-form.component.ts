@@ -80,7 +80,6 @@ export class SigninFormComponent {
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
     if (!captchaToken) {
-      this.notificationService.error(this.t('notification.signin.failedTitle'), this.t('auth.form.captchaError'));
       this.loadingService.stop();
       return;
     }
@@ -92,18 +91,12 @@ export class SigninFormComponent {
           this.twoFactorRequired = true;
           this.twoFactorProvider = response.provider || '';
           this.lastCredentials = creds;
-          this.notificationService.info(
-            this.t('notification.signin.twoFactorTitle'),
-            this.t('notification.signin.twoFactorDescription')
-          );
           this.resetFormFields();
           return;
         }
         this.handleAuthSuccess(response);
       },
       error: (err) => {
-        const message = this.getErrorMessage(err, this.t('notification.signin.failedFallback'));
-        this.notificationService.error(this.t('notification.signin.failedTitle'), message);
       },
     });
 
@@ -121,13 +114,7 @@ export class SigninFormComponent {
     const refreshToken = response?.refresh_token;
     const cameFromOtp = this.twoFactorRequired;
 
-    if (!accessToken || !refreshToken) {
-      this.notificationService.error(
-        this.t('notification.signin.missingTokensTitle'),
-        this.t('notification.signin.missingTokensDescription')
-      );
-      return;
-    }
+    if (!accessToken || !refreshToken) return
 
     this.tokenStorage.setTokens(accessToken, refreshToken);
     this.resetFormFields();
@@ -139,9 +126,7 @@ export class SigninFormComponent {
     }
 
     this.router.navigateByUrl('/dashboard').catch(() => {
-      if (!cameFromOtp) {
-        return;
-      }
+      if (!cameFromOtp) return;
       this.twoFactorRequired = true;
     });
   }
@@ -155,19 +140,8 @@ export class SigninFormComponent {
     this.showPassword = false;
   }
 
-  private getErrorMessage(err: unknown, fallback: string): string {
-    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
-      return (err as any).error.message;
-    }
-    return fallback;
-  }
-
   private getSocialRoute(provider: SocialProvider): string {
     return `/oauth/connect/${provider}`;
-  }
-
-  private t(key: string): string {
-    return this.translationService.translate(key);
   }
 
   hasError(controlName: string): boolean {

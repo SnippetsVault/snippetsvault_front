@@ -7,7 +7,7 @@ export type LanguageCode = 'fr' | 'en';
 @Injectable({providedIn: 'root'})
 export class TranslationService {
   private readonly storageKey = 'language';
-  private readonly translationFiles = ['general', 'header', 'sidebar', 'home', 'auth', 'notification', 'account'];
+  private readonly translationFiles = ['general', 'header', 'sidebar', 'home', 'auth', 'account', 'response'];
   private readonly translationsSubject = new BehaviorSubject<Record<string, string>>({});
   readonly translations$ = this.translationsSubject.asObservable();
 

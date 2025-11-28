@@ -52,39 +52,21 @@ export class ForgotPasswordFormComponent {
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('forgot_password').catch(() => null);
     if (!captchaToken) {
-      this.notificationService.error(this.t('notification.passwordResetRequest.failedTitle'), this.t('auth.form.captchaError'));
       this.loadingService.stop();
       return;
     }
 
     const sub = this.authService.requestPasswordReset(this.form.value.email, captchaToken).subscribe({
       next: () => {
-        this.notificationService.success(
-          this.t('notification.passwordResetRequest.successTitle'),
-          this.t('notification.passwordResetRequest.successDescription')
-        );
         this.form.reset({email: ''});
       },
       error: (err) => {
-        const message = this.getErrorMessage(err, this.t('notification.passwordResetRequest.failedFallback'));
-        this.notificationService.error(this.t('notification.passwordResetRequest.failedTitle'), message);
       },
     });
 
     sub.add(() => {
       this.loadingService.stop();
     });
-  }
-
-  private getErrorMessage(err: unknown, fallback: string): string {
-    if (typeof err === 'object' && err && 'error' in err && (err as any).error?.message) {
-      return (err as any).error.message;
-    }
-    return fallback;
-  }
-
-  private t(key: string): string {
-    return this.translationService.translate(key);
   }
 
   hasError(controlName: string): boolean {

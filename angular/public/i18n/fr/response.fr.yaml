@@ -1,0 +1,271 @@
+auth:
+  login:
+    recaptcha:
+      failed: "Validation du recaptcha échouée."
+    invalid:
+      credentials: "Identifiants invalides."
+    oauth:
+      account:
+        reset:
+          sent: "Ce compte utilise un fournisseur externe. Un email de création de mot de passe a été envoyé."
+    inactive:
+      confirmation:
+        sent: "Compte inactif. Un email de confirmation a été envoyé."
+    backup:
+      invalid: "Code de secours invalide."
+      used: "Code de secours déjà utilisé."
+    two:
+      factor:
+        google:
+          required: "Code Google Authenticator requis."
+        code:
+          invalid: "Code A2F invalide."
+        email:
+          code:
+            sent: "Un code A2F a été envoyé par email."
+    success: "Connexion réussie."
+  register:
+    recaptcha:
+      failed: "Validation du recaptcha échouée."
+    validation:
+      failed: "La validation a échoué."
+    success: "Utilisateur créé avec succès."
+  forgot:
+    recaptcha:
+      failed: "Validation du recaptcha échouée."
+    validation:
+      failed: "La validation a échoué."
+    reset:
+      link:
+        sent: "Si un compte existe pour cet email, un lien de réinitialisation a été envoyé."
+  reset:
+    recaptcha:
+      failed: "Validation du recaptcha échouée."
+    token:
+      invalid: "Jeton de réinitialisation invalide."
+      expired: "Le jeton de réinitialisation a expiré."
+    password:
+      too:
+        short: "Le mot de passe doit contenir au moins 6 caractères."
+    success: "Mot de passe réinitialisé avec succès."
+  confirm:
+    token:
+      invalid: "Jeton de confirmation invalide."
+    success: "Email confirmé, vous pouvez maintenant vous connecter."
+  2fa:
+    email:
+      already:
+        enabled: "Une authentification à deux facteurs est déjà activée."
+      code:
+        sent: "Un code A2F a été envoyé par email."
+        invalid: "Code A2F invalide."
+      enable:
+        failed: "Impossible d'activer l'A2F par email."
+      enabled: "Authentification à deux facteurs par email activée."
+    google:
+      secret:
+        generated: "Secret Google Authenticator généré."
+      code:
+        invalid: "Code Google Authenticator invalide."
+      enable:
+        failed: "Impossible d'activer Google Authenticator."
+      enabled: "Google Authenticator activé."
+    backup:
+      codes:
+        renew:
+          failed: "Impossible de régénérer les codes de secours."
+          success: "Nouveaux codes de secours générés."
+    disable:
+      not:
+        enabled: "Aucune authentification à deux facteurs active."
+      invalid:
+        password: "Mot de passe invalide."
+      email:
+        failed: "Impossible d'envoyer le code de désactivation par email."
+        code:
+          sent: "Un code de désactivation a été envoyé par email."
+      google:
+        required: "Code Google Authenticator requis pour désactiver l'A2F."
+      code:
+        invalid: "Code A2F invalide."
+      disabled: "Authentification à deux facteurs désactivée."
+  logout:
+    refresh:
+      missing: "Refresh token manquant."
+    success: "Déconnexion réussie."
+  oauth:
+    authentication_required: "Authentification requise."
+    failed: "Échec d'authentification."
+team:
+  show:
+    not:
+      found: "Équipe introuvable ou accès refusé."
+  update:
+    not:
+      found: "Équipe introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+  delete:
+    not:
+      found: "Équipe introuvable."
+    access:
+      denied: "Accès refusé."
+    success: "Équipe supprimée avec succès."
+  invite:
+    not:
+      found: "Équipe introuvable ou accès refusé."
+    invalid:
+      emails: "emails doit être un tableau d'adresses email."
+    access:
+      denied: "Accès refusé."
+    success: "Invitations traitées."
+    emails:
+      required: "Au moins une adresse email valide est requise."
+  archive:
+    not:
+      found: "Équipe introuvable."
+    access:
+      denied: "Accès refusé."
+    success: "Équipe archivée avec succès."
+  restore:
+    not:
+      found: "Équipe introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+    success: "Équipe restaurée avec succès."
+  invitation:
+    accept:
+      token:
+        invalid: "Jeton invalide ou expiré."
+      auth:
+        required: "Authentification requise."
+      user_mismatch: "Cette invitation n'appartient pas à l'utilisateur authentifié."
+      success: "Invitation acceptée. Vous avez maintenant accès à l'équipe."
+item:
+  show:
+    not:
+      found: "Élément introuvable ou accès refusé."
+  update:
+    not:
+      found: "Élément introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+  delete:
+    not:
+      found: "Élément introuvable."
+    access:
+      denied: "Accès refusé."
+    success: "Élément supprimé avec succès."
+  archive:
+    not:
+      found: "Élément introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+    success: "Élément archivé avec succès."
+  restore:
+    not:
+      found: "Élément introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+    success: "Élément restauré avec succès."
+  create:
+    vault:
+      not:
+        found: "Coffre introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+    success: "Élément créé avec succès."
+vault:
+  show:
+    not:
+      found: "Coffre introuvable ou accès refusé."
+  create:
+    validation:
+      failed: "La validation a échoué."
+    team:
+      not:
+        found: "Équipe introuvable."
+    access:
+      denied: "Accès refusé."
+    success: "Coffre créé avec succès."
+  update:
+    not:
+      found: "Coffre introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+    default:
+      denied: "Le coffre par défaut ne peut pas être modifié."
+    success: "Coffre mis à jour avec succès."
+  delete:
+    not:
+      found: "Coffre introuvable."
+    access:
+      denied: "Accès refusé."
+    default:
+      denied: "Le coffre par défaut ne peut pas être supprimé."
+    success: "Coffre supprimé avec succès."
+  archive:
+    not:
+      found: "Coffre introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+    default:
+      denied: "Le coffre par défaut ne peut pas être archivé."
+    success: "Coffre archivé avec succès."
+  restore:
+    not:
+      found: "Coffre introuvable ou accès refusé."
+    access:
+      denied: "Accès refusé."
+    success: "Coffre restauré avec succès."
+form:
+  forgot:
+    email:
+      blank: "Veuillez saisir une adresse email."
+      invalid: "Veuillez saisir une adresse email valide."
+  item:
+    name:
+      required: "Le nom de l'élément est requis."
+      min_length: "Le nom doit contenir au moins 2 caractères."
+    type:
+      required: "Le type de l'élément est requis."
+    vault_id:
+      required: "Le vaultId est requis."
+      invalid: "Le vaultId doit être un UUID valide."
+    tag:
+      name:
+        required: "Chaque nom de tag est requis."
+        min_length: "Chaque nom de tag doit contenir au moins 2 caractères."
+  user:
+    first_name:
+      required: "Veuillez saisir un prénom."
+      max_length: "Le prénom ne peut pas dépasser {{ limit }} caractères."
+    last_name:
+      required: "Veuillez saisir un nom de famille."
+      max_length: "Le nom de famille ne peut pas dépasser {{ limit }} caractères."
+    email:
+      required: "Veuillez saisir une adresse email."
+      invalid: "Veuillez saisir une adresse email valide."
+    password:
+      mismatch: "Les champs de mot de passe doivent correspondre."
+      required: "Veuillez saisir un mot de passe."
+      min_length: "Votre mot de passe doit contenir au moins {{ limit }} caractères."
+    terms:
+      required: "Vous devez accepter les conditions."
+  team:
+    name:
+      required: "Le nom de l'équipe est requis."
+      min_length: "Le nom doit contenir au moins 3 caractères."
+  tag:
+    name:
+      required: "Le nom du tag est requis."
+      min_length: "Le nom doit contenir au moins 2 caractères."
+    vault_id:
+      required: "Le vaultId est requis."
+      invalid: "Le vaultId doit être un UUID valide."
+  vault:
+    name:
+      required: "Le nom du coffre est requis."
+      min_length: "Le nom doit contenir au moins 3 caractères."
+    team_id:
+      invalid: "Le teamId doit être un UUID valide."

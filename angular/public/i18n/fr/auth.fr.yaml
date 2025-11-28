@@ -5,6 +5,8 @@ auth:
     email: "E-mail"
     password: "Mot de passe"
     keepLoggedIn: "Rester connecté"
+    twoFactorRequired: "Un code de vérification est requis pour continuer."
+    missingTokens: "Impossible de récupérer les jetons. Merci de réessayer."
     placeholder:
       password: "Entrez votre mot de passe"
       confirmPassword: "Confirmez votre mot de passe"
@@ -13,6 +15,7 @@ auth:
       firstName: "Prénom"
       lastName: "Nom"
     forgotPasswordLink: "Mot de passe oublié ?"
+    captchaError: "Impossible de vérifier le reCAPTCHA. Veuillez réessayer."
   signin:
     title: "Connexion"
     subtitle: "Saisissez votre e-mail et votre mot de passe pour vous connecter."
@@ -52,8 +55,6 @@ auth:
     verifyCta: "Vérifier mon compte"
     missingCode: "Vous n'avez pas reçu le code ?"
     resend: "Renvoyer"
-  form:
-    captchaError: "Impossible de vérifier le reCAPTCHA. Veuillez réessayer."
   confirmEmail:
     title: "Confirmation d'email"
     loading: "Vérification de votre compte..."
