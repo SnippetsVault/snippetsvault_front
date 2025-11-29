@@ -1,4 +1,4 @@
-const backendBaseUrl = 'https://api.staging.snippetsvault.com';
+const backendBaseUrl = 'https://staging.api.snippetsvault.com';
 
 export const environment = {
   production: true,
