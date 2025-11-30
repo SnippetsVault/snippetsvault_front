@@ -1,10 +1,10 @@
-import {CommonModule} from '@angular/common';
+
 import {Component} from '@angular/core';
 
 @Component({
   selector: 'app-block-loading',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './block-loading.component.html',
   styleUrls: ['./block-loading.component.css'],
 })

@@ -61,7 +61,7 @@ response:
           sent: "Un code A2F a été envoyé par email."
           invalid: "Code A2F invalide."
         enable:
-          failed: "Impossible d'activer l'A2F par email."
+          failed: "Code A2F par email invalide."
         enabled: "Authentification à deux facteurs par email activée."
       google:
         secret:
@@ -69,7 +69,7 @@ response:
         code:
           invalid: "Code Google Authenticator invalide."
         enable:
-          failed: "Impossible d'activer Google Authenticator."
+          failed: "Code Google Authenticator invalide."
         enabled: "Google Authenticator activé."
       backup:
         codes:

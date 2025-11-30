@@ -61,7 +61,7 @@ response:
           sent: "A two-factor code has been sent by email."
           invalid: "Invalid two-factor code."
         enable:
-          failed: "Unable to enable email two-factor authentication."
+          failed: "Invalid email two-factor code."
         enabled: "Email two-factor authentication enabled."
       google:
         secret:
@@ -69,7 +69,7 @@ response:
         code:
           invalid: "Invalid Google Authenticator code."
         enable:
-          failed: "Unable to enable Google Authenticator."
+          failed: "Invalid Google Authenticator code."
         enabled: "Google Authenticator enabled."
       backup:
         codes:

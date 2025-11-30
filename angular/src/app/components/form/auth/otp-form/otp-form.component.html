@@ -6,29 +6,68 @@
     <p class="text-sm text-gray-500 dark:text-gray-400">
       {{ 'auth.twoStepVerification.subtitle' | translate }}
     </p>
+    @if (provider) {
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+        {{ ('auth.twoStepVerification.provider.' + provider) | translate }}
+      </p>
+    }
   </div>
 
   <form [formGroup]="form" (ngSubmit)="handleSubmit()">
-    <div class="space-y-5">
-      <div>
-        <app-label>{{ 'auth.twoStepVerification.codeLabel' | translate }}</app-label>
-        <div class="flex gap-2 sm:gap-4" id="otp-container"
-          [ngClass]="{
-            'ring-2 ring-error-200 ring-offset-2 ring-offset-white dark:ring-offset-gray-900': hasError('code')
-          }">
-          <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="config"></ng-otp-input>
-        </div>
-        @if (hasError('code')) {
-          <p class="mt-2 text-xs text-error-600">{{ errorFor('code') }}</p>
-        }
-      </div>
-
-      <div>
-        <button type="submit"
-                class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
-          {{ 'auth.twoStepVerification.verifyCta' | translate }}
+    <div class="space-y-4">
+      <div class="flex gap-2">
+        <button type="button"
+                class="flex-1 px-3 py-2 text-sm font-semibold rounded-lg border transition"
+                [ngClass]="mode === 'code'
+                  ? 'border-brand-300 bg-brand-50 text-brand-700 dark:border-brand-700 dark:bg-brand-500/15 dark:text-brand-100'
+                  : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800/70'"
+                (click)="switchMode('code')">
+          {{ 'auth.twoStepVerification.codeTab' | translate }}
+        </button>
+        <button type="button"
+                class="flex-1 px-3 py-2 text-sm font-semibold rounded-lg border transition"
+                [ngClass]="mode === 'backup'
+                  ? 'border-brand-300 bg-brand-50 text-brand-700 dark:border-brand-700 dark:bg-brand-500/15 dark:text-brand-100'
+                  : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800/70'"
+                (click)="switchMode('backup')">
+          {{ 'auth.twoStepVerification.backupTab' | translate }}
         </button>
       </div>
+
+      @if (mode === 'code') {
+        <div>
+          <app-label>{{ 'auth.twoStepVerification.codeLabel' | translate }}</app-label>
+          <div class="flex gap-2 sm:gap-4" id="otp-container"
+            [ngClass]="{
+              'ring-2 ring-error-200 ring-offset-2 ring-offset-white dark:ring-offset-gray-900': hasError('code')
+            }">
+            <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="config"></ng-otp-input>
+          </div>
+          @if (hasError('code')) {
+            <p class="mt-2 text-xs text-error-600">{{ errorFor('code') }}</p>
+          }
+        </div>
+      } @else {
+        <div class="space-y-2">
+          <app-label>{{ 'auth.twoStepVerification.backupLabel' | translate }}</app-label>
+          <app-input-field
+            type="text"
+            [value]="form.get('backup_code')?.value"
+            (valueChange)="form.get('backup_code')?.setValue($event)"
+            name="backup_code"
+            class="form-input"
+            [placeholder]="'auth.twoStepVerification.backupPlaceholder' | translate"
+            [error]="hasError('backup_code')"
+            [hint]="errorFor('backup_code') || ''"
+          />
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ 'auth.twoStepVerification.backupHint' | translate }}</p>
+        </div>
+      }
+
+      <button type="submit"
+              class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+        {{ mode === 'backup' ? ('auth.twoStepVerification.verifyBackupCta' | translate) : ('auth.twoStepVerification.verifyCta' | translate) }}
+      </button>
     </div>
   </form>
 

@@ -56,10 +56,19 @@ auth:
   twoStepVerification:
     title: "Two-step verification"
     subtitle: "Enter the verification code to secure your account."
+    codeTab: "One-time code"
+    backupTab: "Backup code"
     codeLabel: "Enter your 6-digit security code"
+    backupLabel: "Enter a backup code"
+    backupPlaceholder: "Ex: ABCD123456"
+    backupHint: "Use a backup code if you can’t access your usual code source."
     verifyCta: "Verify my account"
+    verifyBackupCta: "Validate backup code"
     missingCode: "Didn't receive the code?"
     resend: "Resend"
+    provider:
+      google: "Google Authenticator code required."
+      email: "Code received by email required."
   confirmEmail:
     title: "Email confirmation"
     loading: "Verifying your account..."

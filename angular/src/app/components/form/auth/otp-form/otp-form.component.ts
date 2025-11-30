@@ -7,6 +7,9 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {AuthService} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {FormErrorService} from '../../../../services/form-error.service';
+import {InputFieldComponent} from '../../input/input-field.component';
+import {RecaptchaService} from '../../../../services/recaptcha.service';
+import {LoadingService} from '../../../../services/loading.service';
 
 @Component({
   selector: 'app-otp-form',
@@ -16,7 +19,8 @@ import {FormErrorService} from '../../../../services/form-error.service';
     ReactiveFormsModule,
     LabelComponent,
     NgOtpInputModule,
-    TranslatePipe
+    TranslatePipe,
+    InputFieldComponent
   ],
   templateUrl: './otp-form.component.html',
   styles: ``
@@ -28,6 +32,7 @@ export class OtpFormComponent {
   @Output() verified = new EventEmitter<unknown>();
 
   form: FormGroup;
+  mode: 'code' | 'backup' = 'code';
 
   config: NgOtpInputConfig = {
     length: 6,
@@ -38,9 +43,12 @@ export class OtpFormComponent {
     private fb: FormBuilder,
     private authService: AuthService,
     private formErrorService: FormErrorService,
+    private recaptchaService: RecaptchaService,
+    private loadingService: LoadingService,
   ) {
     this.form = this.fb.group({
       code: ['', [Validators.required, Validators.minLength(6)]],
+      backup_code: ['', []],
     });
   }
 
@@ -56,22 +64,58 @@ export class OtpFormComponent {
     return this.formErrorService.firstError(this.form.get(controlName));
   }
 
-  handleSubmit() {
-    if (this.form.invalid) {
+  async handleSubmit() {
+    const controlName = this.mode === 'backup' ? 'backup_code' : 'code';
+    if (this.form.get(controlName)?.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    this.authService.verifyTwoStep({
-      code: this.form.value.code,
+    this.loadingService.start();
+    const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
+    if (!captchaToken) {
+      this.loadingService.stop();
+      return;
+    }
+
+    const payload: any = {
       email: this.email,
       password: this.password,
-    }).subscribe({
+      recaptchaToken: captchaToken,
+    };
+
+    if (this.mode === 'backup') {
+      payload.backup_code = (this.form.value.backup_code || '').toString().toUpperCase().replace(/\s+/g, '');
+      this.form.get('backup_code')?.reset('');
+    } else {
+      payload.code = (this.form.value.code || '').toString().replace(/\s+/g, '');
+      this.form.get('code')?.reset('');
+    }
+
+    const sub = this.authService.verifyTwoStep(payload).subscribe({
       next: (response) => {
-        this.form.reset({code: ''});
         this.verified.emit(response);
       },
       error: () => {},
     });
+
+    sub.add(() => {
+      this.loadingService.stop();
+    });
+  }
+
+  switchMode(mode: 'code' | 'backup') {
+    this.mode = mode;
+    if (mode === 'backup') {
+      this.form.get('backup_code')?.setValidators([Validators.required, Validators.minLength(6)]);
+      this.form.get('code')?.clearValidators();
+      this.form.get('code')?.reset('');
+    } else {
+      this.form.get('code')?.setValidators([Validators.required, Validators.minLength(6)]);
+      this.form.get('backup_code')?.clearValidators();
+      this.form.get('backup_code')?.reset('');
+    }
+    this.form.get('code')?.updateValueAndValidity();
+    this.form.get('backup_code')?.updateValueAndValidity();
   }
 }

@@ -56,10 +56,19 @@ auth:
   twoStepVerification:
     title: "Vérification en deux étapes"
     subtitle: "Entrez le code de vérification pour sécuriser votre compte."
+    codeTab: "Code unique"
+    backupTab: "Code de secours"
     codeLabel: "Saisissez votre code de sécurité à 6 chiffres"
+    backupLabel: "Saisissez un code de secours"
+    backupPlaceholder: "EX : ABCD123456"
+    backupHint: "Utilisez un code de secours si vous n'avez plus accès à votre application ou email."
     verifyCta: "Vérifier mon compte"
+    verifyBackupCta: "Valider le code de secours"
     missingCode: "Vous n'avez pas reçu le code ?"
     resend: "Renvoyer"
+    provider:
+      google: "Code Google Authenticator requis."
+      email: "Code reçu par email requis."
   confirmEmail:
     title: "Confirmation d'email"
     loading: "Vérification de votre compte..."

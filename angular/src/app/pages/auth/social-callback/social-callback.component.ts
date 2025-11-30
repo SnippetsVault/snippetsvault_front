@@ -1,4 +1,4 @@
-import {CommonModule} from '@angular/common';
+
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
@@ -7,9 +7,8 @@ import {TokenStorageService} from '../../../services/token-storage.service';
 @Component({
   selector: 'app-social-callback',
   imports: [
-    CommonModule,
-    AuthLayoutComponent,
-  ],
+    AuthLayoutComponent
+],
   templateUrl: './social-callback.component.html',
   styles: ``
 })

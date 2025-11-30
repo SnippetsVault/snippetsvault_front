@@ -1,4 +1,4 @@
-import {CommonModule} from '@angular/common';
+
 import {Component} from '@angular/core';
 import {LabelComponent} from '../../label/label.component';
 import {CheckboxComponent} from '../../input/checkbox.component';
@@ -18,7 +18,6 @@ import {LoadingService} from '../../../../services/loading.service';
 @Component({
   selector: 'app-signin-form',
   imports: [
-    CommonModule,
     LabelComponent,
     CheckboxComponent,
     ButtonComponent,
@@ -26,8 +25,8 @@ import {LoadingService} from '../../../../services/loading.service';
     RouterModule,
     ReactiveFormsModule,
     TranslatePipe,
-    OtpFormComponent,
-  ],
+    OtpFormComponent
+],
   templateUrl: './signin-form.component.html',
   styles: ``
 })

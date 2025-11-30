@@ -1,4 +1,3 @@
-import {CommonModule} from '@angular/common';
 import {Component, Input} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RouterModule} from '@angular/router';
@@ -13,13 +12,12 @@ import {LoadingService} from '../../../../services/loading.service';
 @Component({
   selector: 'app-reset-password-form',
   imports: [
-    CommonModule,
     RouterModule,
     ReactiveFormsModule,
     LabelComponent,
     InputFieldComponent,
-    TranslatePipe,
-  ],
+    TranslatePipe
+],
   templateUrl: './reset-password-form.component.html',
   styles: ``
 })

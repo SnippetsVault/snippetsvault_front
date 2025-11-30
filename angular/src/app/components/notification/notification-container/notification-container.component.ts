@@ -1,4 +1,4 @@
-import {CommonModule} from '@angular/common';
+
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Subscription} from 'rxjs';
 import {NotificationComponent} from '../notification/notification.component';
@@ -11,9 +11,8 @@ import {
   selector: 'app-notification-container',
   standalone: true,
   imports: [
-    CommonModule,
-    NotificationComponent,
-  ],
+    NotificationComponent
+],
   templateUrl: './notification-container.component.html',
   styles: ``
 })

@@ -4,7 +4,6 @@ import {InputFieldComponent} from '../../input/input-field.component';
 import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthService} from '../../../../services/auth.service';
-import {CommonModule} from '@angular/common';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
@@ -13,13 +12,12 @@ import {LoadingService} from '../../../../services/loading.service';
 @Component({
   selector: 'app-forgot-password-form',
   imports: [
-    CommonModule,
     LabelComponent,
     InputFieldComponent,
     RouterModule,
     ReactiveFormsModule,
-    TranslatePipe,
-  ],
+    TranslatePipe
+],
   templateUrl: './forgot-password-form.component.html',
   styles: ``
 })

@@ -1,4 +1,4 @@
-import {CommonModule} from '@angular/common';
+
 import {Component} from '@angular/core';
 import {LabelComponent} from '../../label/label.component';
 import {CheckboxComponent} from '../../input/checkbox.component';
@@ -16,14 +16,13 @@ import {LoadingService} from '../../../../services/loading.service';
 @Component({
   selector: 'app-signup-form',
   imports: [
-    CommonModule,
     LabelComponent,
     CheckboxComponent,
     InputFieldComponent,
     RouterModule,
     ReactiveFormsModule,
-    TranslatePipe,
-  ],
+    TranslatePipe
+],
   templateUrl: './signup-form.component.html',
   styles: ``
 })

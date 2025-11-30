@@ -34,6 +34,7 @@ export interface TwoStepVerifyPayload {
   backup_code?: string;
   email?: string;
   password?: string;
+  recaptchaToken?: string | null;
 }
 
 export type SocialProvider = 'google' | 'github' | 'gitlab';

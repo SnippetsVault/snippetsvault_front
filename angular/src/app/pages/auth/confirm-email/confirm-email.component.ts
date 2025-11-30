@@ -1,18 +1,16 @@
 import {Component, OnInit, inject} from '@angular/core';
-import {CommonModule} from '@angular/common';
+
 import {ActivatedRoute, RouterModule} from '@angular/router';
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
 import {AuthService} from '../../../services/auth.service';
-import {NotificationService} from '../../../services/notification.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
-import {TranslationService} from '../../../services/translation.service';
 
 type ConfirmState = 'loading' | 'success' | 'error';
 
 @Component({
   selector: 'app-confirm-email',
   standalone: true,
-  imports: [CommonModule, RouterModule, AuthLayoutComponent, TranslatePipe],
+  imports: [RouterModule, AuthLayoutComponent, TranslatePipe],
   templateUrl: './confirm-email.component.html',
 })
 export class ConfirmEmailComponent implements OnInit {

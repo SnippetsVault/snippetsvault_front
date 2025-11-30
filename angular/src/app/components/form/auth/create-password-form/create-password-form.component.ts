@@ -1,4 +1,4 @@
-import {CommonModule} from '@angular/common';
+
 import {Component, Input} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RouterModule} from '@angular/router';
@@ -6,8 +6,6 @@ import {LabelComponent} from '../../label/label.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {AuthService} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
-import {NotificationService} from '../../../../services/notification.service';
-import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
@@ -15,13 +13,12 @@ import {LoadingService} from '../../../../services/loading.service';
 @Component({
   selector: 'app-create-password-form',
   imports: [
-    CommonModule,
     RouterModule,
     ReactiveFormsModule,
     LabelComponent,
     InputFieldComponent,
-    TranslatePipe,
-  ],
+    TranslatePipe
+],
   templateUrl: './create-password-form.component.html',
   styles: ``
 })
@@ -35,8 +32,6 @@ export class CreatePasswordFormComponent {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private notificationService: NotificationService,
-    private translationService: TranslationService,
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
