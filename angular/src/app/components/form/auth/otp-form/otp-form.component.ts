@@ -4,7 +4,7 @@ import {RouterModule} from '@angular/router';
 import {NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../label/label.component';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {AuthService} from '../../../../services/auth.service';
+import {AuthService, SocialProvider} from '../../../../services/auth.service';
 import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {InputFieldComponent} from '../../input/input-field.component';
@@ -29,6 +29,9 @@ export class OtpFormComponent {
   @Input() email = '';
   @Input() password = '';
   @Input() provider = '';
+  @Input() context: 'credentials' | 'social' = 'credentials';
+  @Input() oauthProvider: SocialProvider | '' = '';
+  @Input() challenge = '';
   @Output() verified = new EventEmitter<unknown>();
 
   form: FormGroup;
@@ -79,10 +82,15 @@ export class OtpFormComponent {
     }
 
     const payload: any = {
-      email: this.email,
-      password: this.password,
       recaptchaToken: captchaToken,
     };
+
+    if (this.context === 'credentials') {
+      payload.email = this.email;
+      payload.password = this.password;
+    } else {
+      payload.challenge = this.challenge;
+    }
 
     if (this.mode === 'backup') {
       payload.backup_code = (this.form.value.backup_code || '').toString().toUpperCase().replace(/\s+/g, '');
@@ -92,7 +100,18 @@ export class OtpFormComponent {
       this.form.get('code')?.reset('');
     }
 
-    const sub = this.authService.verifyTwoStep(payload).subscribe({
+    let request$;
+    if (this.context === 'credentials') {
+      request$ = this.authService.verifyTwoStep(payload);
+    } else {
+      if (!this.oauthProvider || !payload.challenge) {
+        this.loadingService.stop();
+        return;
+      }
+      request$ = this.authService.verifyProviderTwoStep(this.oauthProvider, payload);
+    }
+
+    const sub = request$.subscribe({
       next: (response) => {
         this.verified.emit(response);
       },

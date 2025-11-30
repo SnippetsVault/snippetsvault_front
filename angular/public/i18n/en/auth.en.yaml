@@ -69,6 +69,11 @@ auth:
     provider:
       google: "Google Authenticator code required."
       email: "Code received by email required."
+  socialCallback:
+    title: "Signing you in"
+    working: "We are retrieving your sign in information..."
+    error: "Unable to retrieve tokens. Redirecting to the sign-in page."
+    waiting: "Please wait"
   confirmEmail:
     title: "Email confirmation"
     loading: "Verifying your account..."

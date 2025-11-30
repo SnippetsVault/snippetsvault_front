@@ -9,6 +9,10 @@ response:
         account:
           reset:
             sent: "Ce compte utilise un fournisseur externe. Un email de création de mot de passe a été envoyé."
+        challenge:
+          invalid: "Session d'authentification sociale invalide ou expirée."
+        provider:
+          invalid: "Fournisseur d'authentification inconnu."
       inactive:
         confirmation:
           sent: "Compte inactif. Un email de confirmation a été envoyé."

@@ -9,6 +9,10 @@ response:
         account:
           reset:
             sent: "This account uses an external provider. A password creation email has been sent."
+        challenge:
+          invalid: "Social authentication session is invalid or has expired."
+        provider:
+          invalid: "Unknown social authentication provider."
       inactive:
         confirmation:
           sent: "Account inactive. A confirmation email has been sent."

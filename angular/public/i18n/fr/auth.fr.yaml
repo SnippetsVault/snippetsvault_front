@@ -69,6 +69,11 @@ auth:
     provider:
       google: "Code Google Authenticator requis."
       email: "Code reçu par email requis."
+  socialCallback:
+    title: "Connexion en cours"
+    working: "Nous récupérons vos informations de connexion..."
+    error: "Impossible de récupérer les jetons. Redirection vers la page de connexion."
+    waiting: "Veuillez patienter"
   confirmEmail:
     title: "Confirmation d'email"
     loading: "Vérification de votre compte..."

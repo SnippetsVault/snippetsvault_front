@@ -37,6 +37,14 @@ export interface TwoStepVerifyPayload {
   recaptchaToken?: string | null;
 }
 
+export interface ProviderTwoStepPayload {
+  code?: string;
+  backup_code?: string;
+  challenge: string;
+  recaptchaToken?: string | null;
+  remember?: boolean;
+}
+
 export type SocialProvider = 'google' | 'github' | 'gitlab';
 
 @Injectable({providedIn: 'root'})
@@ -66,6 +74,10 @@ export class AuthService {
 
   verifyTwoStep(payload: TwoStepVerifyPayload): Observable<unknown> {
     return this.http.post(`${environment.apiAuthUrl}/login`, payload);
+  }
+
+  verifyProviderTwoStep(provider: SocialProvider, payload: ProviderTwoStepPayload): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/2fa/oauth/${provider}`, payload);
   }
 
   refresh(refresh_token: string): Observable<unknown> {
