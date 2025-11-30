@@ -1,7 +1,7 @@
 import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import {RouterModule} from '@angular/router';
-import {NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
+import {NgOtpInputComponent, NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../label/label.component';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthService, SocialProvider} from '../../../../services/auth.service';
@@ -33,6 +33,7 @@ export class OtpFormComponent {
   @Input() oauthProvider: SocialProvider | '' = '';
   @Input() challenge = '';
   @Output() verified = new EventEmitter<unknown>();
+  @ViewChild(NgOtpInputComponent) otpInput?: NgOtpInputComponent;
 
   form: FormGroup;
   mode: 'code' | 'backup' = 'code';
@@ -56,7 +57,7 @@ export class OtpFormComponent {
   }
 
   onOtpChange(event: string) {
-    this.form.get('code')?.setValue(event);
+    this.form.get('code')?.setValue((event || '').toString().replace(/\s+/g, ''));
   }
 
   hasError(controlName: string): boolean {
@@ -119,6 +120,7 @@ export class OtpFormComponent {
     });
 
     sub.add(() => {
+      this.resetFields();
       this.loadingService.stop();
     });
   }
@@ -136,5 +138,11 @@ export class OtpFormComponent {
     }
     this.form.get('code')?.updateValueAndValidity();
     this.form.get('backup_code')?.updateValueAndValidity();
+  }
+
+  private resetFields() {
+    this.form.get('code')?.reset('');
+    this.form.get('backup_code')?.reset('');
+    this.otpInput?.setValue('');
   }
 }
