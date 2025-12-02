@@ -14,6 +14,8 @@ import {NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/form/label/label.component';
 import {InputFieldComponent} from '../../../components/form/input/input-field.component';
 import {BackupCodePdfService} from '../../../services/backup-code-pdf.service';
+import {ResponseService} from '../../../services/response.service';
+import {FORM_ERROR_KEYS} from '../../../models/form-error-keys';
 
 @Component({
   selector: 'app-account',
@@ -36,6 +38,12 @@ export class AccountComponent {
   isTwoFactorModalOpen = false;
   isDisableModalOpen = false;
   selectedMethod: 'email' | 'google' | '' = '';
+  readonly emailFormErrorKey = FORM_ERROR_KEYS.twoFactorEmail;
+  readonly googleFormErrorKey = FORM_ERROR_KEYS.twoFactorGoogle;
+  readonly disableFormErrorKey = FORM_ERROR_KEYS.twoFactorDisable;
+  emailFormError$: Observable<string | null>;
+  googleFormError$: Observable<string | null>;
+  disableFormError$: Observable<string | null>;
   codeInputConfig: NgOtpInputConfig = {
     length: 6,
     inputClass: "dark:bg-dark-900 otp-input !h-[60px] !w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-center text-xl !font-semibold text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/60 dark:focus:border-brand-800"
@@ -45,7 +53,11 @@ export class AccountComponent {
               private twoFactorApi: TwoFactorApiService,
               private backupCodePdfService: BackupCodePdfService,
               private fb: FormBuilder,
-              private i18n: TranslationService) {
+              private i18n: TranslationService,
+              private responseService: ResponseService) {
+    this.emailFormError$ = this.responseService.formError$(this.emailFormErrorKey);
+    this.googleFormError$ = this.responseService.formError$(this.googleFormErrorKey);
+    this.disableFormError$ = this.responseService.formError$(this.disableFormErrorKey);
     this.account$ = this.accountService.loadAccount().pipe(
       tap((account) => this.currentAccount = account)
     );
@@ -107,24 +119,29 @@ export class AccountComponent {
     this.googleForm.reset({code: ''});
     this.googleSetup = undefined;
     this.backupCodes = [];
+    this.responseService.clearFormError(this.emailFormErrorKey);
+    this.responseService.clearFormError(this.googleFormErrorKey);
   }
 
   selectMethod(method: 'email' | 'google') {
     if (method === 'email') {
       this.resetGoogleFlow();
       this.selectedMethod = 'email';
+      this.responseService.clearFormError(this.emailFormErrorKey);
       this.startEmailSetup();
     }
     if (method === 'google') {
       this.resetEmailFlow();
       this.selectedMethod = 'google';
+      this.responseService.clearFormError(this.googleFormErrorKey);
       this.startGoogleSetup();
     }
   }
 
   startEmailSetup() {
     this.loadingAction = 'email';
-    this.twoFactorApi.prepareEmail().pipe(
+    this.responseService.clearFormError(this.emailFormErrorKey);
+    this.twoFactorApi.prepareEmail(this.emailFormErrorKey).pipe(
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: () => {
@@ -142,7 +159,8 @@ export class AccountComponent {
     }
     const code = (this.emailForm.value.code || '').toString().replace(/\s+/g, '');
     this.loadingAction = 'email';
-    this.twoFactorApi.confirmEmail(code).pipe(
+    this.responseService.clearFormError(this.emailFormErrorKey);
+    this.twoFactorApi.confirmEmail(code, this.emailFormErrorKey).pipe(
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: (response) => {
@@ -159,7 +177,8 @@ export class AccountComponent {
 
   startGoogleSetup() {
     this.loadingAction = 'google';
-    this.twoFactorApi.prepareGoogle().pipe(
+    this.responseService.clearFormError(this.googleFormErrorKey);
+    this.twoFactorApi.prepareGoogle(this.googleFormErrorKey).pipe(
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: (response) => {
@@ -190,7 +209,8 @@ export class AccountComponent {
     }
     const code = (this.googleForm.value.code || '').toString().replace(/\s+/g, '');
     this.loadingAction = 'google';
-    this.twoFactorApi.confirmGoogle(code).pipe(
+    this.responseService.clearFormError(this.googleFormErrorKey);
+    this.twoFactorApi.confirmGoogle(code, this.googleFormErrorKey).pipe(
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: (response) => {
@@ -220,6 +240,7 @@ export class AccountComponent {
     this.isDisableModalOpen = true;
     this.disableStep = 'idle';
     this.disableForm.reset({password: '', code: ''});
+    this.responseService.clearFormError(this.disableFormErrorKey);
   }
 
   confirmDisable() {
@@ -228,8 +249,9 @@ export class AccountComponent {
         this.disableForm.get('password')?.markAsTouched();
         return;
       }
+      this.responseService.clearFormError(this.disableFormErrorKey);
       this.loadingAction = 'disable';
-      this.twoFactorApi.requestDisable(this.disableForm.value.password).pipe(
+      this.twoFactorApi.requestDisable(this.disableForm.value.password, this.disableFormErrorKey).pipe(
         finalize(() => this.loadingAction = '')
       ).subscribe({
         next: (response) => {
@@ -258,7 +280,8 @@ export class AccountComponent {
     }
     const code = (this.disableForm.value.code || '').toString().replace(/\s+/g, '');
     this.loadingAction = 'disable';
-    this.twoFactorApi.confirmDisable(code).pipe(
+    this.responseService.clearFormError(this.disableFormErrorKey);
+    this.twoFactorApi.confirmDisable(code, this.disableFormErrorKey).pipe(
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: (response) => {
@@ -277,6 +300,7 @@ export class AccountComponent {
     this.disableStep = 'idle';
     this.disableForm.reset({password: '', code: ''});
     this.isDisableModalOpen = false;
+    this.responseService.clearFormError(this.disableFormErrorKey);
   }
 
   onOtpChange(form: FormGroup, control: string, value: string) {
@@ -287,6 +311,7 @@ export class AccountComponent {
     this.emailStep = 'idle';
     this.emailForm.reset({code: ''});
     this.backupCodes = [];
+    this.responseService.clearFormError(this.emailFormErrorKey);
   }
 
   private resetGoogleFlow() {
@@ -294,6 +319,7 @@ export class AccountComponent {
     this.googleForm.reset({code: ''});
     this.googleSetup = undefined;
     this.backupCodes = [];
+    this.responseService.clearFormError(this.googleFormErrorKey);
   }
 
   hasTwoFactorEnabled(): boolean {
@@ -317,6 +343,9 @@ export class AccountComponent {
     this.googleStep = 'idle';
     this.disableStep = 'idle';
     this.disableForm.reset({password: '', code: ''});
+    this.responseService.clearFormError(this.emailFormErrorKey);
+    this.responseService.clearFormError(this.googleFormErrorKey);
+    this.responseService.clearFormError(this.disableFormErrorKey);
     this.refreshAccount();
   }
 

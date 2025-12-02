@@ -22,6 +22,16 @@ export class FormErrorService {
     return this.translateError(key, value);
   }
 
+  passwordRequirements(): ValidatorFn {
+    const pattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    return (control: AbstractControl | null): ValidationErrors | null => {
+      if (!control) return null;
+      const value = control.value ?? '';
+      if (!value) return null;
+      return pattern.test(value) ? null : {passwordRequirements: true};
+    };
+  }
+
   matchFields(primary: string, confirmation: string): ValidatorFn {
     return (group: AbstractControl): ValidationErrors | null => {
       if (!(group instanceof FormGroup)) return null;
@@ -60,6 +70,8 @@ export class FormErrorService {
       }
       case 'pattern':
         return this.translationService.translate('general.formErrors.pattern');
+      case 'passwordRequirements':
+        return this.translationService.translate('general.formErrors.passwordRequirements');
       case 'requiredTrue':
         return this.translationService.translate('general.formErrors.requiredTrue');
       case 'mismatch':

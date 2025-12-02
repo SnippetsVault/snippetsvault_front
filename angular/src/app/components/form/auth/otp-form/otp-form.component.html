@@ -64,6 +64,10 @@
         </div>
       }
 
+      @if ((formErrorMessage$ | async); as submitError) {
+        <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ submitError }}</p>
+      }
+
       <button type="submit"
               class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
         {{ mode === 'backup' ? ('auth.twoStepVerification.verifyBackupCta' | translate) : ('auth.twoStepVerification.verifyCta' | translate) }}

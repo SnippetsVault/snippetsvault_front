@@ -1,5 +1,6 @@
 
 import {Component} from '@angular/core';
+import {AsyncPipe} from '@angular/common';
 import {LabelComponent} from '../../label/label.component';
 import {CheckboxComponent} from '../../input/checkbox.component';
 import {InputFieldComponent} from '../../input/input-field.component';
@@ -11,11 +12,14 @@ import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
-
+import {ResponseService} from '../../../../services/response.service';
+import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-signup-form',
   imports: [
+    AsyncPipe,
     LabelComponent,
     CheckboxComponent,
     InputFieldComponent,
@@ -32,6 +36,8 @@ export class SignupFormComponent {
   emailSent = false;
   submittedEmail = '';
   form: FormGroup;
+  readonly formErrorKey = FORM_ERROR_KEYS.signUp;
+  formErrorMessage$: Observable<string | null>;
   get socialLinks() {
     return {
       google: this.getSocialRoute('google'),
@@ -47,13 +53,15 @@ export class SignupFormComponent {
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
+    private responseService: ResponseService,
   ) {
+    this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.form = this.fb.group({
       firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
       lastName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(8)]],
       acceptTerms: [false, Validators.requiredTrue],
     }, {validators: this.formErrorService.matchFields('password', 'confirmPassword')});
   }
@@ -89,7 +97,8 @@ export class SignupFormComponent {
       recaptchaToken: captchaToken,
     };
 
-    const sub = this.authService.signUp(payload).subscribe({
+    this.responseService.clearFormError(this.formErrorKey);
+    const sub = this.authService.signUp(payload, this.formErrorKey).subscribe({
       next: () => {
         this.submittedEmail = formValue.email;
         this.emailSent = true;

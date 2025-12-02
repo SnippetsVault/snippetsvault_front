@@ -1,7 +1,9 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpContext} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {environment} from '../../environments/environment';
+import {FormErrorKey} from '../models/form-error-keys';
+import {FORM_ERROR_CONTEXT} from '../models/http-context-tokens';
 
 export interface SignInPayload {
   email: string;
@@ -52,32 +54,48 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  signIn(payload: SignInPayload): Observable<unknown> {
-    return this.http.post(`${environment.apiAuthUrl}/login`, payload);
+  signIn(payload: SignInPayload, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/login`, payload, this.withFormContext(formErrorKey));
   }
 
-  signUp(payload: SignUpPayload): Observable<unknown> {
-    return this.http.post(`${environment.apiAuthUrl}/register`, payload);
+  signUp(payload: SignUpPayload, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/register`, payload, this.withFormContext(formErrorKey));
   }
 
-  requestPasswordReset(email: string, recaptchaToken?: string | null): Observable<unknown> {
-    return this.http.post(`${environment.apiAuthUrl}/forgot-password`, {email, recaptchaToken});
+  requestPasswordReset(email: string, recaptchaToken?: string | null, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.post(
+      `${environment.apiAuthUrl}/forgot-password`,
+      {email, recaptchaToken},
+      this.withFormContext(formErrorKey)
+    );
   }
 
-  resetPassword(token: string, payload: ResetPasswordPayload): Observable<unknown> {
-    return this.http.put(`${environment.apiAuthUrl}/reset-password/${encodeURIComponent(token)}`, payload);
+  resetPassword(token: string, payload: ResetPasswordPayload, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.put(
+      `${environment.apiAuthUrl}/reset-password/${encodeURIComponent(token)}`,
+      payload,
+      this.withFormContext(formErrorKey)
+    );
   }
 
-  createPassword(token: string, payload: ResetPasswordPayload): Observable<unknown> {
-    return this.http.put(`${environment.apiAuthUrl}/create-password/${encodeURIComponent(token)}`, payload);
+  createPassword(token: string, payload: ResetPasswordPayload, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.put(
+      `${environment.apiAuthUrl}/create-password/${encodeURIComponent(token)}`,
+      payload,
+      this.withFormContext(formErrorKey)
+    );
   }
 
-  verifyTwoStep(payload: TwoStepVerifyPayload): Observable<unknown> {
-    return this.http.post(`${environment.apiAuthUrl}/login`, payload);
+  verifyTwoStep(payload: TwoStepVerifyPayload, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/login`, payload, this.withFormContext(formErrorKey));
   }
 
-  verifyProviderTwoStep(provider: SocialProvider, payload: ProviderTwoStepPayload): Observable<unknown> {
-    return this.http.post(`${environment.apiAuthUrl}/2fa/oauth/${provider}`, payload);
+  verifyProviderTwoStep(provider: SocialProvider, payload: ProviderTwoStepPayload, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.post(
+      `${environment.apiAuthUrl}/2fa/oauth/${provider}`,
+      payload,
+      this.withFormContext(formErrorKey)
+    );
   }
 
   refresh(refresh_token: string): Observable<unknown> {
@@ -104,5 +122,13 @@ export class AuthService {
     }
 
     return `${baseUrl}?_target_path=${encodeURIComponent(targetPath)}`;
+  }
+
+  private withFormContext(formErrorKey?: FormErrorKey): {context: HttpContext} | undefined {
+    if (!formErrorKey) {
+      return undefined;
+    }
+    const context = new HttpContext().set(FORM_ERROR_CONTEXT, formErrorKey);
+    return {context};
   }
 }

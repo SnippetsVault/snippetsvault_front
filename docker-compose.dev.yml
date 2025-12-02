@@ -1,9 +1,9 @@
 services:
-  snippetsvault:
+  frontend:
     build:
       context: .
       dockerfile: .docker/dev/Dockerfile
-    container_name: snippetsvault_front
+    container_name: frontend
     ports:
       - "1234:4200"
     volumes:

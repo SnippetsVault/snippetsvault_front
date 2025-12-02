@@ -1,5 +1,6 @@
 
 import {Component} from '@angular/core';
+import {AsyncPipe} from '@angular/common';
 import {LabelComponent} from '../../label/label.component';
 import {CheckboxComponent} from '../../input/checkbox.component';
 import {ButtonComponent} from '../../../button/button.component';
@@ -14,10 +15,14 @@ import {Router} from '@angular/router';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
+import {ResponseService} from '../../../../services/response.service';
+import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-signin-form',
   imports: [
+    AsyncPipe,
     LabelComponent,
     CheckboxComponent,
     ButtonComponent,
@@ -37,6 +42,8 @@ export class SigninFormComponent {
   twoFactorRequired = false;
   twoFactorProvider = '';
   lastCredentials: {email: string; password: string} | null = null;
+  readonly formErrorKey = FORM_ERROR_KEYS.signIn;
+  formErrorMessage$: Observable<string | null>;
 
   constructor(
     private fb: FormBuilder,
@@ -46,7 +53,9 @@ export class SigninFormComponent {
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
+    private responseService: ResponseService,
   ) {
+    this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
@@ -80,7 +89,10 @@ export class SigninFormComponent {
     }
 
     const creds = {email: this.form.value.email, password: this.form.value.password};
-    const sub = this.authService.signIn({...creds, remember: this.form.value.remember, recaptchaToken: captchaToken}).subscribe({
+    this.responseService.clearFormError(this.formErrorKey);
+    const sub = this.authService
+      .signIn({...creds, remember: this.form.value.remember, recaptchaToken: captchaToken}, this.formErrorKey)
+      .subscribe({
       next: (response: any) => {
         if (response?.two_factor_required) {
           this.twoFactorRequired = true;

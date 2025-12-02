@@ -275,6 +275,9 @@
             @if (emailForm.get('code')?.invalid && emailForm.get('code')?.touched) {
               <p class="text-xs text-error-500">{{ 'account.auth.manage.email.codeError' | translate }}</p>
             }
+            @if ((emailFormError$ | async); as emailSubmitError) {
+              <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailSubmitError }}</p>
+            }
             <button type="submit"
                     class="w-full px-4 py-2 text-sm font-medium text-white rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60"
                     [disabled]="loadingAction === 'email'">
@@ -289,6 +292,9 @@
                     (click)="selectMethod('email')">
               {{ currentAccount?.twoFactor?.email ? ('account.auth.manage.email.enabled' | translate) : ('account.auth.manage.email.start' | translate) }}
             </button>
+            @if ((emailFormError$ | async); as emailStartError) {
+              <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailStartError }}</p>
+            }
             <p class="text-xs text-gray-500 dark:text-gray-400">
               {{ currentAccount?.twoFactor?.google ? ('account.auth.manage.email.locked' | translate) : ('account.auth.manage.email.helper' | translate) }}
             </p>
@@ -332,6 +338,9 @@
               @if (googleForm.get('code')?.invalid && googleForm.get('code')?.touched) {
                 <p class="text-xs text-error-500">{{ 'account.auth.manage.google.codeError' | translate }}</p>
               }
+              @if ((googleFormError$ | async); as googleSubmitError) {
+                <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleSubmitError }}</p>
+              }
               <button type="submit"
                       class="w-full px-4 py-2 text-sm font-medium text-white rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60"
                       [disabled]="loadingAction === 'google'">
@@ -347,6 +356,9 @@
                     (click)="selectMethod('google')">
               {{ currentAccount?.twoFactor?.google ? ('account.auth.manage.google.enabled' | translate) : ('account.auth.manage.google.start' | translate) }}
             </button>
+            @if ((googleFormError$ | async); as googleStartError) {
+              <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleStartError }}</p>
+            }
             <p class="text-xs text-gray-500 dark:text-gray-400">
               {{ currentAccount?.twoFactor?.email ? ('account.auth.manage.google.locked' | translate) : ('account.auth.manage.google.helper' | translate) }}
             </p>
@@ -422,7 +434,11 @@
           @if (disableForm.get('password')?.invalid && disableForm.get('password')?.touched) {
             <p class="text-xs text-error-500">{{ 'account.auth.manage.disable.passwordError' | translate }}</p>
           }
+          @if ((disableFormError$ | async); as disablePasswordError) {
+            <p class="text-sm font-medium text-error-600 mt-4 mb-2" role="alert">{{ disablePasswordError }}</p>
+          }
           <button type="button"
+                  [ngClass]="{ 'mt-4': !(disableFormError$ | async) }"
                   class="mt-4 w-full px-4 py-2 text-sm font-semibold text-white rounded-lg bg-error-500 hover:bg-error-600 disabled:opacity-60"
                   [disabled]="!currentAccount?.twoFactor?.enabled || loadingAction === 'disable'"
                   (click)="confirmDisable()">
@@ -439,6 +455,9 @@
           </div>
           @if (disableForm.get('code')?.invalid && disableForm.get('code')?.touched) {
             <p class="text-xs text-error-500">{{ 'account.auth.manage.disable.codeError' | translate }}</p>
+          }
+          @if ((disableFormError$ | async); as disableCodeError) {
+            <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ disableCodeError }}</p>
           }
         </div>
         <div class="flex items-center gap-2">

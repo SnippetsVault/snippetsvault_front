@@ -1,11 +1,41 @@
 import {Injectable} from '@angular/core';
+import {BehaviorSubject, Observable} from 'rxjs';
+import {distinctUntilChanged, map} from 'rxjs/operators';
 import {NotificationService, NotificationVariant} from './notification.service';
 import {TranslationService} from './translation.service';
 
 @Injectable({providedIn: 'root'})
 export class ResponseService {
+  private formErrorsSubject = new BehaviorSubject<Record<string, string>>({});
+
   constructor(private notificationService: NotificationService,
               private translationService: TranslationService) {
+  }
+
+  formError$(formKey: string): Observable<string | null> {
+    return this.formErrorsSubject.asObservable().pipe(
+      map((errors) => errors[formKey] ?? null),
+      distinctUntilChanged()
+    );
+  }
+
+  setFormError(formKey: string, payload: unknown, fallbackKey?: string) {
+    const message = this.resolveMessage(payload, fallbackKey);
+    if (!message) {
+      this.clearFormError(formKey);
+      return;
+    }
+    this.formErrorsSubject.next({
+      ...this.formErrorsSubject.value,
+      [formKey]: message,
+    });
+  }
+
+  clearFormError(formKey: string) {
+    if (!(formKey in this.formErrorsSubject.value)) return;
+    const updated = {...this.formErrorsSubject.value};
+    delete updated[formKey];
+    this.formErrorsSubject.next(updated);
   }
 
   notifySuccess(response: unknown, fallbackKey?: string) {
@@ -26,7 +56,7 @@ export class ResponseService {
   }
 
   private notifyFromMessage(variant: NotificationVariant, messageKey?: string, fallbackKey?: string) {
-    const description = this.translateResponse(messageKey) || this.translateFallback(fallbackKey);
+    const description = this.resolveMessageFromKey(messageKey, fallbackKey);
     const title = this.translateTitle(variant);
     this.notificationService.show({
       title,
@@ -39,6 +69,17 @@ export class ResponseService {
     if (!payload) return undefined;
     if (typeof payload?.message === 'string') return payload.message;
     return undefined;
+  }
+
+  private resolveMessage(payload: unknown, fallbackKey?: string): string {
+    const key = this.extractMessageKey(payload);
+    return this.resolveMessageFromKey(key, fallbackKey);
+  }
+
+  private resolveMessageFromKey(messageKey?: string, fallbackKey?: string): string {
+    const translated = this.translateResponse(messageKey);
+    if (translated) return translated;
+    return this.translateFallback(fallbackKey);
   }
 
   private translateResponse(messageKey?: string): string {

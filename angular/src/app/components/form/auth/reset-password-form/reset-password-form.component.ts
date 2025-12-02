@@ -1,4 +1,5 @@
 import {Component, Input} from '@angular/core';
+import {AsyncPipe} from '@angular/common';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RouterModule} from '@angular/router';
 import {LabelComponent} from '../../label/label.component';
@@ -8,10 +9,14 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
+import {ResponseService} from '../../../../services/response.service';
+import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-reset-password-form',
   imports: [
+    AsyncPipe,
     RouterModule,
     ReactiveFormsModule,
     LabelComponent,
@@ -27,6 +32,8 @@ export class ResetPasswordFormComponent {
   showPassword = false;
   showConfirmPassword = false;
   form: FormGroup;
+  readonly formErrorKey = FORM_ERROR_KEYS.resetPassword;
+  formErrorMessage$: Observable<string | null>;
 
   constructor(
     private fb: FormBuilder,
@@ -34,10 +41,12 @@ export class ResetPasswordFormComponent {
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
+    private responseService: ResponseService,
   ) {
+    this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.form = this.fb.group({
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(8)]],
     }, {validators: this.formErrorService.matchFields('password', 'confirmPassword')});
   }
 
@@ -73,7 +82,8 @@ export class ResetPasswordFormComponent {
       recaptchaToken: captchaToken,
     };
 
-    const sub = this.authService.resetPassword(this.token, payload).subscribe({
+    this.responseService.clearFormError(this.formErrorKey);
+    const sub = this.authService.resetPassword(this.token, payload, this.formErrorKey).subscribe({
       next: () => {
         this.form.reset({
           password: '',

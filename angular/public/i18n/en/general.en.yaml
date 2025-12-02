@@ -8,6 +8,7 @@ general:
     minlength: "Minimum {min} characters."
     maxlength: "Maximum {max} characters."
     pattern: "Invalid format."
+    passwordRequirements: "Must be at least 8 characters with one uppercase letter, one digit, and one special character."
     requiredTrue: "You must accept the terms."
     mismatch: "Passwords do not match."
     generic: "Invalid field."

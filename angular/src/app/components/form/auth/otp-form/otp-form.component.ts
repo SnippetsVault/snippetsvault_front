@@ -1,4 +1,4 @@
-import {CommonModule} from '@angular/common';
+import {CommonModule, AsyncPipe} from '@angular/common';
 import {Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {NgOtpInputComponent, NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
@@ -10,11 +10,15 @@ import {FormErrorService} from '../../../../services/form-error.service';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
+import {ResponseService} from '../../../../services/response.service';
+import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-otp-form',
   imports: [
     CommonModule,
+    AsyncPipe,
     RouterModule,
     ReactiveFormsModule,
     LabelComponent,
@@ -37,6 +41,8 @@ export class OtpFormComponent {
 
   form: FormGroup;
   mode: 'code' | 'backup' = 'code';
+  readonly formErrorKey = FORM_ERROR_KEYS.twoStepVerification;
+  formErrorMessage$: Observable<string | null>;
 
   config: NgOtpInputConfig = {
     length: 6,
@@ -49,7 +55,9 @@ export class OtpFormComponent {
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
+    private responseService: ResponseService,
   ) {
+    this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.form = this.fb.group({
       code: ['', [Validators.required, Validators.minLength(6)]],
       backup_code: ['', []],
@@ -101,15 +109,16 @@ export class OtpFormComponent {
       this.form.get('code')?.reset('');
     }
 
+    this.responseService.clearFormError(this.formErrorKey);
     let request$;
     if (this.context === 'credentials') {
-      request$ = this.authService.verifyTwoStep(payload);
+      request$ = this.authService.verifyTwoStep(payload, this.formErrorKey);
     } else {
       if (!this.oauthProvider || !payload.challenge) {
         this.loadingService.stop();
         return;
       }
-      request$ = this.authService.verifyProviderTwoStep(this.oauthProvider, payload);
+      request$ = this.authService.verifyProviderTwoStep(this.oauthProvider, payload, this.formErrorKey);
     }
 
     const sub = request$.subscribe({

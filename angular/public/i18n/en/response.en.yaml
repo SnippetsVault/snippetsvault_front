@@ -34,6 +34,10 @@ response:
         failed: "Recaptcha validation failed."
       validation:
         failed: "Validation failed."
+      email:
+        exists: "An account already exists with this email address."
+      password:
+        requirements: "Password must be at least 8 characters with one uppercase letter, one digit, and one special character."
       success: "User registered successfully."
     forgot:
       recaptcha:
