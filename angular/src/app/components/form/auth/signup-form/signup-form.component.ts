@@ -1,6 +1,6 @@
 
 import {Component} from '@angular/core';
-import {AsyncPipe} from '@angular/common';
+import {AsyncPipe, NgClass} from '@angular/common';
 import {LabelComponent} from '../../label/label.component';
 import {CheckboxComponent} from '../../input/checkbox.component';
 import {InputFieldComponent} from '../../input/input-field.component';
@@ -25,8 +25,9 @@ import {Observable} from 'rxjs';
     InputFieldComponent,
     RouterModule,
     ReactiveFormsModule,
-    TranslatePipe
-],
+    TranslatePipe,
+    NgClass
+  ],
   templateUrl: './signup-form.component.html',
   styles: ``
 })
@@ -68,6 +69,33 @@ export class SignupFormComponent {
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
+  }
+
+  get passwordRuleStates() {
+    const password = this.form.get('password')?.value || '';
+    const confirmPassword = this.form.get('confirmPassword')?.value || '';
+    return [
+      {
+        label: 'auth.password.rules.length',
+        valid: password.length >= 8,
+      },
+      {
+        label: 'auth.password.rules.uppercase',
+        valid: /[A-Z]/.test(password),
+      },
+      {
+        label: 'auth.password.rules.number',
+        valid: /\d/.test(password),
+      },
+      {
+        label: 'auth.password.rules.special',
+        valid: /[^A-Za-z0-9]/.test(password),
+      },
+      {
+        label: 'auth.password.rules.match',
+        valid: !!password && password === confirmPassword,
+      },
+    ];
   }
 
   async onSignIn() {

@@ -81,3 +81,10 @@ auth:
     error: "Le lien de confirmation est invalide ou expiré."
     cta: "Aller à la connexion"
     retry: "Créer un compte"
+  password:
+    rules:
+      length: "Au moins 8 caractères"
+      uppercase: "Au moins une majuscule"
+      number: "Au moins un chiffre"
+      special: "Au moins un caractère spécial"
+      match: "La confirmation correspond"

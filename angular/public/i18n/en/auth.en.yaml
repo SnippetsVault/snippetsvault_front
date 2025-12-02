@@ -81,3 +81,10 @@ auth:
     error: "The confirmation link is invalid or has expired."
     cta: "Go to sign in"
     retry: "Create an account"
+  password:
+    rules:
+      length: "At least 8 characters"
+      uppercase: "At least one uppercase letter"
+      number: "At least one digit"
+      special: "At least one special character"
+      match: "Password confirmation matches"

@@ -144,8 +144,8 @@
                 }
               </span>
             </div>
-            @if (errorFor('password')) {
-              <p class="mt-2 text-xs text-error-600">{{ errorFor('password') }}</p>
+            @if (hasError('password') && form.get('password')?.hasError('required')) {
+              <p class="mt-2 text-xs text-error-600">{{ 'general.formErrors.required' | translate }}</p>
             }
           </div>
           <div>
@@ -158,9 +158,19 @@
                                [error]="hasError('confirmPassword')"
               />
             </div>
-            @if (errorFor('confirmPassword')) {
-              <p class="mt-2 text-xs text-error-600">{{ errorFor('confirmPassword') }}</p>
+            @if (hasError('confirmPassword') && form.get('confirmPassword')?.hasError('required')) {
+              <p class="mt-2 text-xs text-error-600">{{ 'general.formErrors.required' | translate }}</p>
             }
+            <div class="mt-3 space-y-1" aria-live="polite">
+              @for (rule of passwordRuleStates; track rule.label) {
+                <div class="flex items-center gap-2 text-xs font-medium"
+                     [ngClass]="rule.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-error-500'">
+                  <i class="mdi mdi-16px"
+                     [ngClass]="rule.valid ? 'mdi-check-circle text-emerald-500 dark:text-emerald-400' : 'mdi-close-circle text-error-500'"></i>
+                  <span>{{ rule.label | translate }}</span>
+                </div>
+              }
+            </div>
           </div>
         <div class="flex items-center gap-3">
           <app-checkbox className="w-5 h-5"
