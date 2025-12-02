@@ -57,6 +57,16 @@ response:
         too:
           short: "Password must be at least 6 characters."
       success: "Password has been reset successfully."
+    change:
+      password:
+        invalid:
+          payload: "Current, new, and confirmation passwords are required."
+          current: "Current password is invalid."
+        mismatch: "Password confirmation does not match."
+        same: "New password must be different from the current password."
+        requirements: "Password must be at least 8 characters with one uppercase letter, one digit, and one special character."
+        unavailable: "Password change is not available for this account."
+        success: "Password updated successfully."
     confirm:
       token:
         invalid: "Confirmation token is invalid."

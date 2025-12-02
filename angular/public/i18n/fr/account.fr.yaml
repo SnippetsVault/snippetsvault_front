@@ -60,6 +60,23 @@ account:
         codeError: "Saisissez un code à 6 chiffres."
         confirm: "Désactiver"
         cancel: "Annuler"
+  security:
+    change:
+      title: "Sécurité"
+      subtitle: "Mettez à jour votre mot de passe pour protéger votre compte."
+      currentLabel: "Mot de passe actuel"
+      currentPlaceholder: "Votre mot de passe actuel"
+      currentError: "Le mot de passe actuel est requis."
+      newLabel: "Nouveau mot de passe"
+      newPlaceholder: "Votre nouveau mot de passe"
+      newError: "Le nouveau mot de passe est requis."
+      confirmLabel: "Confirmer le nouveau mot de passe"
+      confirmPlaceholder: "Répétez le nouveau mot de passe"
+      confirmError: "La confirmation est requise."
+      mismatch: "La confirmation du mot de passe ne correspond pas."
+      requirements: "Au moins 8 caractères, une majuscule, un chiffre et un caractère spécial."
+      helper: "Utilisez un mot de passe unique et difficile à deviner."
+      submit: "Mettre à jour le mot de passe"
   connections:
     title: "Connexions récentes"
     subtitle: "Jusqu'à 50 dernières connexions."

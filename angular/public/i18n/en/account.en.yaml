@@ -60,6 +60,23 @@ account:
         codeError: "Enter a 6-digit code."
         confirm: "Disable"
         cancel: "Cancel"
+  security:
+    change:
+      title: "Security"
+      subtitle: "Update your password to keep your account protected."
+      currentLabel: "Current password"
+      currentPlaceholder: "Your current password"
+      currentError: "Current password is required."
+      newLabel: "New password"
+      newPlaceholder: "Your new password"
+      newError: "New password is required."
+      confirmLabel: "Confirm new password"
+      confirmPlaceholder: "Repeat the new password"
+      confirmError: "Confirmation is required."
+      mismatch: "Password confirmation does not match."
+      requirements: "At least 8 characters, one uppercase letter, one digit, and one special character."
+      helper: "Use a unique password that is hard to guess."
+      submit: "Update password"
   connections:
     title: "Recent sign-ins"
     subtitle: "Up to the last 50 sign-ins."

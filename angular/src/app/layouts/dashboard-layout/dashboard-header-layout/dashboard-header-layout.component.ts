@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {RouterModule} from '@angular/router';
 import {SidebarService} from '../../../services/sidebar.service';
@@ -11,6 +11,7 @@ import {
 } from '../dashboard-language-dropdown-layout/dashboard-language-dropdown-layout.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {UserAccount} from '../../../models/user-account.model';
+import {LayoutService} from '../../../services/layout.service';
 
 @Component({
   selector: 'app-dashboard-header-layout',
@@ -24,14 +25,17 @@ import {UserAccount} from '../../../models/user-account.model';
   ],
   templateUrl: './dashboard-header-layout.component.html',
 })
-export class DashboardHeaderLayoutComponent {
+export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy {
   @Input() user: UserAccount | null = null;
   isApplicationMenuOpen = false;
   readonly isMobileOpen$;
 
   @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('headerElement') headerElement?: ElementRef<HTMLElement>;
+  private resizeObserver?: ResizeObserver;
 
-  constructor(public sidebarService: SidebarService) {
+  constructor(public sidebarService: SidebarService,
+              private layoutService: LayoutService) {
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
   }
 
@@ -58,10 +62,13 @@ export class DashboardHeaderLayoutComponent {
 
   ngAfterViewInit() {
     document.addEventListener('keydown', this.handleKeyDown);
+    this.observeHeader();
   }
 
   ngOnDestroy() {
     document.removeEventListener('keydown', this.handleKeyDown);
+    this.resizeObserver?.disconnect();
+    this.layoutService.clearHeaderOffset();
   }
 
   handleKeyDown = (event: KeyboardEvent) => {
@@ -70,4 +77,23 @@ export class DashboardHeaderLayoutComponent {
       this.searchInput?.nativeElement.focus();
     }
   };
+
+  private observeHeader() {
+    const element = this.headerElement?.nativeElement;
+    if (!element) {
+      this.layoutService.clearHeaderOffset();
+      return;
+    }
+
+    const updateOffset = () => {
+      this.layoutService.setHeaderOffset(element.offsetHeight);
+    };
+
+    updateOffset();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => updateOffset());
+      this.resizeObserver.observe(element);
+    }
+  }
 }

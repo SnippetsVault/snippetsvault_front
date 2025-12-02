@@ -1,9 +1,11 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpContext} from '@angular/common/http';
 import {Observable, finalize, of, shareReplay, tap} from 'rxjs';
 import {environment} from '../../environments/environment';
 import {UserAccount} from '../models/user-account.model';
 import {UserService} from './user.service';
+import {FORM_ERROR_CONTEXT} from '../models/http-context-tokens';
+import {FormErrorKey} from '../models/form-error-keys';
 
 @Injectable({providedIn: 'root'})
 export class AccountService {
@@ -31,5 +33,26 @@ export class AccountService {
     }
 
     return this.loading$;
+  }
+
+  changePassword(
+    payload: {currentPassword: string; newPassword: string; confirmPassword: string},
+    formErrorKey?: FormErrorKey
+  ): Observable<{message: string}> {
+    const body = {
+      current_password: payload.currentPassword,
+      new_password: payload.newPassword,
+      confirm_password: payload.confirmPassword,
+    };
+
+    return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-password`, body, this.withFormContext(formErrorKey));
+  }
+
+  private withFormContext(formErrorKey?: FormErrorKey): {context: HttpContext} | undefined {
+    if (!formErrorKey) {
+      return undefined;
+    }
+    const context = new HttpContext().set(FORM_ERROR_CONTEXT, formErrorKey);
+    return {context};
   }
 }

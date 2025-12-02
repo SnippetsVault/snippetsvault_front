@@ -57,6 +57,16 @@ response:
         too:
           short: "Le mot de passe doit contenir au moins 6 caractères."
       success: "Mot de passe réinitialisé avec succès."
+    change:
+      password:
+        invalid:
+          payload: "Mot de passe actuel, nouveau et confirmation requis."
+          current: "Mot de passe actuel invalide."
+        mismatch: "La confirmation du mot de passe ne correspond pas."
+        same: "Le nouveau mot de passe doit être différent de l'actuel."
+        requirements: "Le mot de passe doit contenir au moins 8 caractères, une majuscule, un chiffre et un caractère spécial."
+        unavailable: "La modification du mot de passe est indisponible pour ce compte."
+        success: "Mot de passe mis à jour avec succès."
     confirm:
       token:
         invalid: "Jeton de confirmation invalide."

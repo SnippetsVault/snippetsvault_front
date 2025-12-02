@@ -8,6 +8,7 @@ export const FORM_ERROR_KEYS = {
   twoFactorEmail: 'account-2fa-email',
   twoFactorGoogle: 'account-2fa-google',
   twoFactorDisable: 'account-2fa-disable',
+  changePassword: 'account-change-password',
 } as const;
 
 export type FormErrorKey = typeof FORM_ERROR_KEYS[keyof typeof FORM_ERROR_KEYS];

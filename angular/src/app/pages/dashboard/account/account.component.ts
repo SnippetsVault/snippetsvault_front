@@ -29,6 +29,7 @@ export class AccountComponent {
   emailForm: FormGroup;
   googleForm: FormGroup;
   disableForm: FormGroup;
+  passwordForm: FormGroup;
   backupCodes: string[] = [];
   googleSetup?: {secret: string; provisioningUri: string; qrDataUrl?: string};
   emailStep: 'idle' | 'code' = 'idle';
@@ -41,9 +42,11 @@ export class AccountComponent {
   readonly emailFormErrorKey = FORM_ERROR_KEYS.twoFactorEmail;
   readonly googleFormErrorKey = FORM_ERROR_KEYS.twoFactorGoogle;
   readonly disableFormErrorKey = FORM_ERROR_KEYS.twoFactorDisable;
+  readonly passwordFormErrorKey = FORM_ERROR_KEYS.changePassword;
   emailFormError$: Observable<string | null>;
   googleFormError$: Observable<string | null>;
   disableFormError$: Observable<string | null>;
+  passwordFormError$: Observable<string | null>;
   codeInputConfig: NgOtpInputConfig = {
     length: 6,
     inputClass: "dark:bg-dark-900 otp-input !h-[60px] !w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-center text-xl !font-semibold text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/60 dark:focus:border-brand-800"
@@ -58,6 +61,7 @@ export class AccountComponent {
     this.emailFormError$ = this.responseService.formError$(this.emailFormErrorKey);
     this.googleFormError$ = this.responseService.formError$(this.googleFormErrorKey);
     this.disableFormError$ = this.responseService.formError$(this.disableFormErrorKey);
+    this.passwordFormError$ = this.responseService.formError$(this.passwordFormErrorKey);
     this.account$ = this.accountService.loadAccount().pipe(
       tap((account) => this.currentAccount = account)
     );
@@ -70,6 +74,11 @@ export class AccountComponent {
     this.disableForm = this.fb.group({
       password: ['', [Validators.required]],
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+    });
+    this.passwordForm = this.fb.group({
+      currentPassword: ['', [Validators.required]],
+      newPassword: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/)]],
+      confirmPassword: ['', [Validators.required]],
     });
   }
 
@@ -355,5 +364,70 @@ export class AccountComponent {
     }
 
     this.backupCodePdfService.download(this.backupCodes);
+  }
+
+  changePassword() {
+    if (this.passwordForm.invalid) {
+      this.passwordForm.markAllAsTouched();
+      return;
+    }
+
+    const currentPassword = this.passwordForm.value.currentPassword || '';
+    const newPassword = this.passwordForm.value.newPassword || '';
+    const confirmPassword = this.passwordForm.value.confirmPassword || '';
+
+    this.responseService.clearFormError(this.passwordFormErrorKey);
+
+    if (newPassword !== confirmPassword) {
+      this.passwordForm.get('confirmPassword')?.setErrors({mismatch: true});
+      this.passwordForm.get('confirmPassword')?.markAsTouched();
+      this.responseService.setFormError(this.passwordFormErrorKey, null, 'account.security.change.mismatch');
+      return;
+    }
+
+    this.loadingAction = 'password';
+    this.accountService.changePassword({
+      currentPassword,
+      newPassword,
+      confirmPassword
+    }, this.passwordFormErrorKey).pipe(
+      finalize(() => this.loadingAction = '')
+    ).subscribe({
+      next: () => {
+        this.passwordForm.reset({
+          currentPassword: '',
+          newPassword: '',
+          confirmPassword: ''
+        });
+      },
+      error: () => {},
+    });
+  }
+
+  get passwordRuleStates() {
+    const newPassword = this.passwordForm.get('newPassword')?.value || '';
+    const confirmPassword = this.passwordForm.get('confirmPassword')?.value || '';
+    return [
+      {
+        label: 'auth.password.rules.length',
+        valid: newPassword.length >= 8,
+      },
+      {
+        label: 'auth.password.rules.uppercase',
+        valid: /[A-Z]/.test(newPassword),
+      },
+      {
+        label: 'auth.password.rules.number',
+        valid: /\d/.test(newPassword),
+      },
+      {
+        label: 'auth.password.rules.special',
+        valid: /[^A-Za-z0-9]/.test(newPassword),
+      },
+      {
+        label: 'auth.password.rules.match',
+        valid: !!newPassword && newPassword === confirmPassword,
+      },
+    ];
   }
 }

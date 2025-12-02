@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {booleanAttribute, Component, EventEmitter, Input, Output} from '@angular/core';
 
 @Component({
   selector: 'app-input-field',
@@ -45,7 +45,7 @@ export class InputFieldComponent {
   @Input() step?: number;
   @Input() disabled: boolean = false;
   @Input() success: boolean = false;
-  @Input() error: boolean = false;
+  @Input({transform: booleanAttribute}) error: boolean = false;
   @Input() hint?: string;
   @Input() className: string = '';
 

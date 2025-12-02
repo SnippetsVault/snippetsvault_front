@@ -6,6 +6,7 @@ import {
   NotificationMessage,
   NotificationService
 } from '../../../services/notification.service';
+import {LayoutService} from '../../../services/layout.service';
 
 @Component({
   selector: 'app-notification-container',
@@ -18,19 +19,25 @@ import {
 })
 export class NotificationContainerComponent implements OnInit, OnDestroy {
   notifications: NotificationMessage[] = [];
-  private subscription?: Subscription;
+  headerOffset = 0;
+  private subscription = new Subscription();
 
-  constructor(private notificationService: NotificationService) {
+  constructor(private notificationService: NotificationService,
+              private layoutService: LayoutService) {
   }
 
   ngOnInit() {
-    this.subscription = this.notificationService.notifications$.subscribe((notifications) => {
+    this.subscription.add(this.notificationService.notifications$.subscribe((notifications) => {
       this.notifications = notifications;
-    });
+    }));
+
+    this.subscription.add(this.layoutService.headerOffset$.subscribe((offset) => {
+      this.headerOffset = offset ?? 0;
+    }));
   }
 
   ngOnDestroy() {
-    this.subscription?.unsubscribe();
+    this.subscription.unsubscribe();
   }
 
   onNotificationClose(id: number) {
@@ -39,5 +46,10 @@ export class NotificationContainerComponent implements OnInit, OnDestroy {
 
   trackById(_: number, notification: NotificationMessage): number {
     return notification.id;
+  }
+
+  get topOffset(): number {
+    const baseOffset = 16;
+    return (this.headerOffset || 0) + baseOffset;
   }
 }
