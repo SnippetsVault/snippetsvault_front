@@ -7,18 +7,14 @@ import { BehaviorSubject } from 'rxjs';
 export class SidebarService {
   private isExpandedSubject = new BehaviorSubject<boolean>(true);
   private isMobileOpenSubject = new BehaviorSubject<boolean>(false);
-  private isHoveredSubject = new BehaviorSubject<boolean>(false);
 
   isExpanded$ = this.isExpandedSubject.asObservable();
   isMobileOpen$ = this.isMobileOpenSubject.asObservable();
-  isHovered$ = this.isHoveredSubject.asObservable();
 
-  setExpanded(val: boolean) {
-    this.isExpandedSubject.next(val);
-  }
-
-  toggleExpanded() {
-    this.isExpandedSubject.next(!this.isExpandedSubject.value);
+  setExpanded(_: boolean) {
+    if (!this.isExpandedSubject.value) {
+      this.isExpandedSubject.next(true);
+    }
   }
 
   setMobileOpen(val: boolean) {
@@ -27,9 +23,5 @@ export class SidebarService {
 
   toggleMobileOpen() {
     this.isMobileOpenSubject.next(!this.isMobileOpenSubject.value);
-  }
-
-  setHovered(val: boolean) {
-    this.isHoveredSubject.next(val);
   }
 }

@@ -9,8 +9,7 @@
   <div
     class="flex-1 transition-all duration-300 ease-in-out"
     [ngClass]="{
-        'xl:ml-[290px]': (isExpanded$ | async) || (isHovered$ | async),
-        'xl:ml-[calc(44px+2rem)]': !(isExpanded$ | async) && !(isHovered$ | async),
+        'xl:ml-[290px]': true,
         'ml-0': (isMobileOpen$ | async)
       }"
   >

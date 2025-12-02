@@ -1,7 +1,7 @@
 import {CommonModule} from '@angular/common';
 import {Component, ChangeDetectorRef, OnInit, OnDestroy} from '@angular/core';
 import {NavigationEnd, Router, RouterModule} from '@angular/router';
-import {combineLatest, Subscription, Observable} from 'rxjs';
+import {Subscription, Observable} from 'rxjs';
 import {SidebarService} from '../../../services/sidebar.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {TranslationService} from '../../../services/translation.service';
@@ -40,7 +40,6 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
 
   readonly isExpanded$: Observable<boolean>;
   readonly isMobileOpen$: Observable<boolean>;
-  readonly isHovered$: Observable<boolean>;
 
   private subscription: Subscription = new Subscription();
 
@@ -52,7 +51,6 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   ) {
     this.isExpanded$ = this.sidebarService.isExpanded$;
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
-    this.isHovered$ = this.sidebarService.isHovered$;
   }
 
   t(key: string, fallback: string): string {
@@ -67,16 +65,6 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
           this.setActiveMenuFromRoute(this.router.url);
         }
       })
-    );
-
-    this.subscription.add(
-      combineLatest([this.isExpanded$, this.isMobileOpen$, this.isHovered$] as const).subscribe(
-        ([isExpanded, isMobileOpen, isHovered]) => {
-          if (!isExpanded && !isMobileOpen && !isHovered) {
-            this.cdr.detectChanges();
-          }
-        }
-      )
     );
 
     this.setActiveMenuFromRoute(this.router.url);
@@ -111,14 +99,6 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
         }
       });
     }
-  }
-
-  onSidebarMouseEnter() {
-    this.isExpanded$.subscribe(expanded => {
-      if (!expanded) {
-        this.sidebarService.setHovered(true);
-      }
-    }).unsubscribe();
   }
 
   private setActiveMenuFromRoute(currentUrl: string) {

@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, HostListener, Input, OnDestroy, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {RouterModule} from '@angular/router';
 import {SidebarService} from '../../../services/sidebar.service';
@@ -41,12 +41,7 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
 
   handleToggle() {
     this.isApplicationMenuOpen = false;
-
-    if (window.innerWidth >= 1280) {
-      this.sidebarService.toggleExpanded();
-    } else {
-      this.sidebarService.toggleMobileOpen();
-    }
+    this.sidebarService.toggleMobileOpen();
   }
 
   toggleApplicationMenu() {
@@ -55,7 +50,6 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
     this.isApplicationMenuOpen = willOpen;
 
     if (willOpen) {
-      this.sidebarService.setExpanded(false);
       this.sidebarService.setMobileOpen(false);
     }
   }
@@ -63,6 +57,7 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
   ngAfterViewInit() {
     document.addEventListener('keydown', this.handleKeyDown);
     this.observeHeader();
+    this.syncSidebarForViewport();
   }
 
   ngOnDestroy() {
@@ -77,6 +72,11 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
       this.searchInput?.nativeElement.focus();
     }
   };
+
+  @HostListener('window:resize')
+  handleWindowResize() {
+    this.syncSidebarForViewport();
+  }
 
   private observeHeader() {
     const element = this.headerElement?.nativeElement;
@@ -94,6 +94,12 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(() => updateOffset());
       this.resizeObserver.observe(element);
+    }
+  }
+
+  private syncSidebarForViewport() {
+    if (window.innerWidth >= 1280) {
+      this.sidebarService.setMobileOpen(false);
     }
   }
 }
