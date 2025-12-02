@@ -19,7 +19,7 @@
           </p>
         </div>
         <a routerLink="/signin"
-           class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+           class="btn-custom-primary">
           {{ 'auth.confirmEmail.cta' | translate }}
         </a>
       } @else {
@@ -35,7 +35,7 @@
           </p>
         </div>
         <a routerLink="/signup"
-           class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+           class="btn-custom-primary">
           {{ 'auth.confirmEmail.retry' | translate }}
         </a>
       }

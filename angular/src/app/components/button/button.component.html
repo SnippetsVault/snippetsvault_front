@@ -1,12 +1,6 @@
 <button
   type="button"
-  [ngClass]="
-    'inline-flex items-center justify-center gap-2 rounded-lg transition ' +
-    className + ' ' +
-    sizeClasses + ' ' +
-    variantClasses + ' ' +
-    disabledClasses
-  "
+  [ngClass]="variantClasses + ' ' + sizeClasses + ' ' + className"
   [disabled]="disabled"
   (click)="onClick($event)"
 >

@@ -65,10 +65,10 @@
         {{ 'header.user.signOutConfirm' | translate }}
       </p>
       <div class="flex justify-end gap-3 pt-2">
-        <button type="button" (click)="closeLogoutModal()" class="px-4 py-2 text-sm font-medium text-gray-700 transition-colors bg-gray-100 rounded-lg hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
+        <button type="button" (click)="closeLogoutModal()" class="btn-custom-secondary">
           {{ 'header.user.cancel' | translate }}
         </button>
-        <button type="button" (click)="confirmLogout()" class="px-4 py-2 text-sm font-medium text-white bg-error-500 rounded-lg hover:bg-error-600">
+        <button type="button" (click)="confirmLogout()" class="btn-custom-danger">
           {{ 'header.user.confirm' | translate }}
         </button>
       </div>

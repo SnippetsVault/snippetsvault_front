@@ -92,12 +92,12 @@
           <div class="flex gap-2">
             @if (account.twoFactor?.enabled) {
               <button type="button"
-                      class="w-full px-4 py-2 text-sm font-semibold text-white rounded-lg bg-error-500 hover:bg-error-600"
+                      class="w-full btn-custom-danger"
                       (click)="startDisableFlow()">
                 {{ 'account.auth.manage.disable.request' | translate }}
               </button>
             } @else {
-              <button type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-lg transition px-4 py-3 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300"
+              <button type="button" class="w-full btn-custom-primary"
                       (click)="openTwoFactorModal()">
                 {{ 'account.auth.manage.open' | translate }}
               </button>
@@ -179,7 +179,7 @@
             <p class="text-sm font-medium text-error-600" role="alert">{{ passwordError }}</p>
           }
           <div class="flex items-center justify-end gap-3">
-            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg transition px-4 py-3 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300"
+            <button type="submit" class="btn-custom-primary"
                     [disabled]="loadingAction === 'password'">
               {{ 'account.security.change.submit' | translate }}
             </button>
@@ -360,7 +360,7 @@
               <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailSubmitError }}</p>
             }
             <button type="submit"
-                    class="w-full px-4 py-2 text-sm font-medium text-white rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60"
+                    class="w-full btn-custom-success"
                     [disabled]="loadingAction === 'email'">
               {{ 'account.auth.manage.email.confirm' | translate }}
             </button>
@@ -368,7 +368,7 @@
         } @else {
           <div class="mt-4 space-y-4">
             <button type="button"
-                    class="w-full inline-flex items-center justify-center gap-2 rounded-lg transition px-4 py-3 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300"
+                    class="w-full btn-custom-primary"
                     [disabled]="loadingAction === 'email' || currentAccount?.twoFactor?.email || currentAccount?.twoFactor?.google"
                     (click)="selectMethod('email')">
               {{ currentAccount?.twoFactor?.email ? ('account.auth.manage.email.enabled' | translate) : ('account.auth.manage.email.start' | translate) }}
@@ -423,7 +423,7 @@
                 <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleSubmitError }}</p>
               }
               <button type="submit"
-                      class="w-full px-4 py-2 text-sm font-medium text-white rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60"
+                      class="w-full btn-custom-success"
                       [disabled]="loadingAction === 'google'">
                 {{ 'account.auth.manage.google.confirm' | translate }}
               </button>
@@ -432,7 +432,7 @@
         } @else {
           <div class="mt-4 space-y-4">
             <button type="button"
-                    class="w-full inline-flex items-center justify-center gap-2 rounded-lg transition px-4 py-3 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300"
+                    class="w-full btn-custom-primary"
                     [disabled]="loadingAction === 'google' || currentAccount?.twoFactor?.google || currentAccount?.twoFactor?.email"
                     (click)="selectMethod('google')">
               {{ currentAccount?.twoFactor?.google ? ('account.auth.manage.google.enabled' | translate) : ('account.auth.manage.google.start' | translate) }}
@@ -520,7 +520,7 @@
           }
           <button type="button"
                   [ngClass]="{ 'mt-4': !(disableFormError$ | async) }"
-                  class="mt-4 w-full px-4 py-2 text-sm font-semibold text-white rounded-lg bg-error-500 hover:bg-error-600 disabled:opacity-60"
+                  class="mt-4 w-full btn-custom-danger"
                   [disabled]="!currentAccount?.twoFactor?.enabled || loadingAction === 'disable'"
                   (click)="confirmDisable()">
             {{ 'account.auth.manage.disable.request' | translate }}
@@ -543,13 +543,13 @@
         </div>
         <div class="flex items-center gap-2">
           <button type="button"
-                  class="flex-1 px-4 py-2 text-sm font-semibold text-white rounded-lg bg-error-500 hover:bg-error-600 disabled:opacity-60"
+                  class="btn-custom-danger"
                   [disabled]="loadingAction === 'disable'"
                   (click)="confirmDisable()">
             {{ 'account.auth.manage.disable.confirm' | translate }}
           </button>
           <button type="button"
-                  class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-800/70"
+                  class="inline-flex items-center justify-center gap-2 rounded-lg transition px-4 py-3 text-sm shadow-theme-xs border border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-800/70"
                   (click)="resetDisableFlow()">
             {{ 'account.auth.manage.disable.cancel' | translate }}
           </button>

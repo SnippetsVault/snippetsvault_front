@@ -957,3 +957,21 @@ pre[class*="language-"].line-numbers {
     text-align: center !important;
   }
 }
+
+@layer components {
+  .btn-custom-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white transition shadow-theme-xs bg-brand-500 hover:bg-brand-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2 disabled:bg-brand-300 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-custom-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition shadow-theme-xs text-gray-700 bg-gray-100 hover:bg-gray-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed dark:text-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus-visible:ring-gray-600;
+  }
+
+  .btn-custom-success {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white transition shadow-theme-xs bg-emerald-500 hover:bg-emerald-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-custom-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white transition shadow-theme-xs bg-error-500 hover:bg-error-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-error-500/40 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+}
