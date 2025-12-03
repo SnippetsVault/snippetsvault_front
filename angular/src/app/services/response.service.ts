@@ -86,7 +86,9 @@ export class ResponseService {
     if (!messageKey) return '';
     const fullKey = `response.${messageKey}`;
     const translated = this.translationService.translate(fullKey);
-    return translated === fullKey ? '' : translated;
+    if (translated !== fullKey) return translated;
+    const direct = this.translationService.translate(messageKey);
+    return direct === messageKey ? '' : direct;
   }
 
 

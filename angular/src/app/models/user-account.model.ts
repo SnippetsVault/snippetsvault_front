@@ -3,6 +3,7 @@ export interface UserAccount {
   firstName?: string;
   lastName?: string;
   avatar?: string;
+  createdAt?: string;
   language?: string;
   providers?: string[];
   twoFactor?: TwoFactorSettings;

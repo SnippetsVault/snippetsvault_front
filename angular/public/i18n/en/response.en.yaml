@@ -112,9 +112,28 @@ response:
       refresh:
         missing: "Refresh token is missing."
       success: "Logout successful."
-    oauth:
-      authentication_required: "Authentication required."
-      failed: "Authentication failed."
+  oauth:
+    authentication_required: "Authentication required."
+    failed: "Authentication failed."
+account:
+  change:
+    fullname:
+      required: "First and last name are required."
+      max: "First and last name cannot exceed 100 characters."
+      success: "Full name updated successfully."
+    email:
+      required: "Email is required."
+      invalid: "Please enter a valid email."
+      unavailable: "Email change is not available for this account."
+      same: "This is already your current email."
+      exists: "Another account already uses this email."
+      mismatch: "The confirmation must target the requested email."
+      code:
+        sent: "A confirmation code has been sent to your current email."
+        missing: "No email change is pending."
+        invalid: "The confirmation code is invalid."
+        expired: "The confirmation code has expired."
+      success: "Email updated successfully."
   team:
     show:
       not:

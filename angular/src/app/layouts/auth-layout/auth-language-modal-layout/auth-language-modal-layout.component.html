@@ -1,7 +1,6 @@
 @if (language$ | async; as currentLanguage) {
   <button type="button" (click)="openModal()" [ngClass]="buttonClass">
     <i class="mdi mdi-translate mdi-18px sm:mdi-20px"></i>
-    <span class="sr-only">{{ 'header.language.label' | translate }}</span>
   </button>
 
   <app-modal

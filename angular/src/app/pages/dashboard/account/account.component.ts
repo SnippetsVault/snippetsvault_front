@@ -1,6 +1,6 @@
 import {Component} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Observable, finalize, tap} from 'rxjs';
 import QRCode from 'qrcode';
 import {AccountService} from '../../../services/account.service';
@@ -30,6 +30,8 @@ export class AccountComponent {
   googleForm: FormGroup;
   disableForm: FormGroup;
   passwordForm: FormGroup;
+  fullNameForm: FormGroup;
+  emailChangeForm: FormGroup;
   backupCodes: string[] = [];
   googleSetup?: {secret: string; provisioningUri: string; qrDataUrl?: string};
   emailStep: 'idle' | 'code' = 'idle';
@@ -43,14 +45,21 @@ export class AccountComponent {
   readonly googleFormErrorKey = FORM_ERROR_KEYS.twoFactorGoogle;
   readonly disableFormErrorKey = FORM_ERROR_KEYS.twoFactorDisable;
   readonly passwordFormErrorKey = FORM_ERROR_KEYS.changePassword;
+  readonly fullNameFormErrorKey = FORM_ERROR_KEYS.accountFullName;
+  readonly changeEmailFormErrorKey = FORM_ERROR_KEYS.accountChangeEmail;
   emailFormError$: Observable<string | null>;
   googleFormError$: Observable<string | null>;
   disableFormError$: Observable<string | null>;
   passwordFormError$: Observable<string | null>;
+  fullNameFormError$: Observable<string | null>;
+  changeEmailFormError$: Observable<string | null>;
   codeInputConfig: NgOtpInputConfig = {
     length: 6,
     inputClass: "dark:bg-dark-900 otp-input !h-[60px] !w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-center text-xl !font-semibold text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/60 dark:focus:border-brand-800"
   };
+  isFullNameModalOpen = false;
+  isEmailModalOpen = false;
+  emailChangeStep: 'form' | 'code' = 'form';
 
   constructor(private accountService: AccountService,
               private twoFactorApi: TwoFactorApiService,
@@ -62,9 +71,8 @@ export class AccountComponent {
     this.googleFormError$ = this.responseService.formError$(this.googleFormErrorKey);
     this.disableFormError$ = this.responseService.formError$(this.disableFormErrorKey);
     this.passwordFormError$ = this.responseService.formError$(this.passwordFormErrorKey);
-    this.account$ = this.accountService.loadAccount().pipe(
-      tap((account) => this.currentAccount = account)
-    );
+    this.fullNameFormError$ = this.responseService.formError$(this.fullNameFormErrorKey);
+    this.changeEmailFormError$ = this.responseService.formError$(this.changeEmailFormErrorKey);
     this.emailForm = this.fb.group({
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
@@ -80,6 +88,20 @@ export class AccountComponent {
       newPassword: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/)]],
       confirmPassword: ['', [Validators.required]],
     });
+    this.fullNameForm = this.fb.group({
+      firstName: ['', [Validators.required, Validators.maxLength(100)]],
+      lastName: ['', [Validators.required, Validators.maxLength(100)]],
+    });
+    this.emailChangeForm = this.fb.group({
+      newEmail: ['', [Validators.required, Validators.email, this.sameEmailValidator]],
+      code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+    });
+    this.account$ = this.accountService.loadAccount().pipe(
+      tap((account) => {
+        this.currentAccount = account;
+        this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+      })
+    );
   }
 
   avatarUrl(account: UserAccount): string {
@@ -312,6 +334,105 @@ export class AccountComponent {
     this.responseService.clearFormError(this.disableFormErrorKey);
   }
 
+  openFullNameModal() {
+    this.isFullNameModalOpen = true;
+    this.fullNameForm.reset({
+      firstName: this.currentAccount?.firstName ?? '',
+      lastName: this.currentAccount?.lastName ?? '',
+    });
+    this.responseService.clearFormError(this.fullNameFormErrorKey);
+  }
+
+  closeFullNameModal() {
+    this.isFullNameModalOpen = false;
+    this.fullNameForm.reset({firstName: '', lastName: ''});
+    this.responseService.clearFormError(this.fullNameFormErrorKey);
+  }
+
+  submitFullName() {
+    if (this.fullNameForm.invalid) {
+      this.fullNameForm.markAllAsTouched();
+      return;
+    }
+
+    this.loadingAction = 'fullname';
+    this.responseService.clearFormError(this.fullNameFormErrorKey);
+    const {firstName, lastName} = this.fullNameForm.value;
+    this.accountService.changeFullName({
+      firstName: firstName || '',
+      lastName: lastName || '',
+    }, this.fullNameFormErrorKey).pipe(
+      finalize(() => this.loadingAction = '')
+    ).subscribe({
+      next: () => {
+        this.closeFullNameModal();
+        this.refreshAccount();
+      },
+      error: () => {},
+    });
+  }
+
+  openEmailModal() {
+    this.isEmailModalOpen = true;
+    this.emailChangeStep = 'form';
+    this.emailChangeForm.reset({
+      newEmail: this.currentAccount?.email ?? '',
+      code: '',
+    });
+    this.emailChangeForm.get('newEmail')?.enable({emitEvent: false});
+    this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+    this.responseService.clearFormError(this.changeEmailFormErrorKey);
+  }
+
+  closeEmailModal() {
+    this.resetEmailChangeFlow();
+    this.isEmailModalOpen = false;
+  }
+
+  submitEmailChange() {
+    if (this.emailChangeStep === 'form') {
+      const control = this.emailChangeForm.get('newEmail');
+      if (control?.invalid) {
+        control.markAsTouched();
+        return;
+      }
+      const email = control?.value || '';
+      this.loadingAction = 'email-change';
+      this.responseService.clearFormError(this.changeEmailFormErrorKey);
+      this.accountService.requestEmailChange(email, this.changeEmailFormErrorKey).pipe(
+        finalize(() => this.loadingAction = '')
+      ).subscribe({
+        next: () => {
+          this.emailChangeStep = 'code';
+          this.emailChangeForm.get('code')?.reset('');
+          this.emailChangeForm.get('newEmail')?.disable({emitEvent: false});
+        },
+        error: () => {},
+      });
+      return;
+    }
+
+    const codeControl = this.emailChangeForm.get('code');
+    if (codeControl?.invalid) {
+      codeControl.markAsTouched();
+      return;
+    }
+
+    const code = (codeControl?.value || '').toString().replace(/\s+/g, '');
+    const email = this.emailChangeForm.getRawValue().newEmail || '';
+    this.loadingAction = 'email-change';
+    this.responseService.clearFormError(this.changeEmailFormErrorKey);
+    this.accountService.confirmEmailChange({email, code}, this.changeEmailFormErrorKey).pipe(
+      finalize(() => this.loadingAction = '')
+    ).subscribe({
+      next: () => {
+        this.closeEmailModal();
+        this.refreshAccount();
+      },
+      error: () => {},
+    });
+  }
+
   onOtpChange(form: FormGroup, control: string, value: string) {
     form.get(control)?.setValue(value);
   }
@@ -331,6 +452,23 @@ export class AccountComponent {
     this.responseService.clearFormError(this.googleFormErrorKey);
   }
 
+  resetEmailChangeFlow() {
+    this.emailChangeStep = 'form';
+    this.emailChangeForm.reset({newEmail: this.currentAccount?.email ?? '', code: ''});
+    this.emailChangeForm.get('newEmail')?.enable({emitEvent: false});
+    this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+    this.responseService.clearFormError(this.changeEmailFormErrorKey);
+  }
+
+  private sameEmailValidator = (control: AbstractControl) => {
+    const newValue = (control.value || '').toString().trim().toLowerCase();
+    const currentValue = (this.currentAccount?.email || '').trim().toLowerCase();
+    if (!newValue || !currentValue) {
+      return null;
+    }
+    return newValue === currentValue ? {sameEmail: true} : null;
+  };
+
   hasTwoFactorEnabled(): boolean {
     return !!this.currentAccount?.twoFactor?.enabled;
   }
@@ -341,7 +479,10 @@ export class AccountComponent {
 
   private refreshAccount() {
     this.account$ = this.accountService.loadAccount(true).pipe(
-      tap((account) => this.currentAccount = account)
+      tap((account) => {
+        this.currentAccount = account;
+        this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+      })
     );
   }
 

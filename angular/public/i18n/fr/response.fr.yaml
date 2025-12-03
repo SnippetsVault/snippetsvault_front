@@ -112,9 +112,28 @@ response:
       refresh:
         missing: "Refresh token manquant."
       success: "Déconnexion réussie."
-    oauth:
-      authentication_required: "Authentification requise."
-      failed: "Échec d'authentification."
+  oauth:
+    authentication_required: "Authentification requise."
+    failed: "Échec d'authentification."
+account:
+  change:
+    fullname:
+      required: "Prénom et nom sont requis."
+      max: "Prénom et nom ne peuvent pas dépasser 100 caractères."
+      success: "Nom complet mis à jour."
+    email:
+      required: "L'email est requis."
+      invalid: "Veuillez saisir un email valide."
+      unavailable: "Le changement d'email est indisponible pour ce compte."
+      same: "Cet email est déjà utilisé par votre compte."
+      exists: "Un autre compte utilise déjà cet email."
+      mismatch: "La confirmation doit correspondre à l'email demandé."
+      code:
+        sent: "Un code de confirmation a été envoyé sur votre email actuel."
+        missing: "Aucun changement d'email en attente."
+        invalid: "Code de confirmation invalide."
+        expired: "Le code a expiré."
+      success: "Email mis à jour avec succès."
   team:
     show:
       not:

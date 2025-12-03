@@ -48,6 +48,38 @@ export class AccountService {
     return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-password`, body, this.withFormContext(formErrorKey));
   }
 
+  changeFullName(
+    payload: {firstName: string; lastName: string},
+    formErrorKey?: FormErrorKey
+  ): Observable<{message: string}> {
+    const body = {
+      first_name: payload.firstName,
+      last_name: payload.lastName,
+    };
+
+    return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-fullname`, body, this.withFormContext(formErrorKey));
+  }
+
+  requestEmailChange(
+    email: string,
+    formErrorKey?: FormErrorKey
+  ): Observable<{message: string}> {
+    const body = {email};
+    return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-email`, body, this.withFormContext(formErrorKey));
+  }
+
+  confirmEmailChange(
+    payload: {email: string; code: string},
+    formErrorKey?: FormErrorKey
+  ): Observable<{message: string}> {
+    const body = {
+      email: payload.email,
+      code: payload.code,
+    };
+
+    return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-email`, body, this.withFormContext(formErrorKey));
+  }
+
   private withFormContext(formErrorKey?: FormErrorKey): {context: HttpContext} | undefined {
     if (!formErrorKey) {
       return undefined;

@@ -19,21 +19,32 @@
         class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 lg:col-span-2">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.info.title' | translate }}</h2>
-          <button type="button" class="h-9 w-9 inline-flex items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:bg-white/5">
-            <i class="mdi mdi-pencil-outline mdi-18px"></i>
-          </button>
         </div>
         <dl class="grid gap-4 sm:grid-cols-2">
           <div>
             <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.fullName' | translate }}</dt>
             <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
-              {{ account.firstName }} {{ account.lastName }}
+              <div class="flex items-center justify-between gap-3">
+                <span>{{ account.firstName }} {{ account.lastName }}</span>
+                <button type="button"
+                        class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
+                        (click)="openFullNameModal()">
+                  <i class="mdi mdi-pencil-outline mdi-16px"></i>
+                </button>
+              </div>
             </dd>
           </div>
           <div>
             <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.email' | translate }}</dt>
             <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
-              {{ account.email }}
+              <div class="flex items-center justify-between gap-3">
+                <span>{{ account.email }}</span>
+                <button type="button"
+                        class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
+                        (click)="openEmailModal()">
+                  <i class="mdi mdi-pencil-outline mdi-16px"></i>
+                </button>
+              </div>
             </dd>
           </div>
           <div>
@@ -51,9 +62,9 @@
             </dd>
           </div>
           <div>
-            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.language' | translate }}</dt>
+            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.memberSince' | translate }}</dt>
             <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
-              {{ account.language || '—' }}
+              {{ account.createdAt || '—' }}
             </dd>
           </div>
         </dl>
@@ -63,9 +74,9 @@
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.title' | translate }}</h2>
           <button type="button"
-                  class="h-9 w-9 inline-flex items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:bg-white/5"
+                  class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
                   (click)="openTwoFactorModal()">
-            <i class="mdi mdi-pencil-outline mdi-18px"></i>
+            <i class="mdi mdi-pencil-outline mdi-16px"></i>
           </button>
         </div>
         <div class="space-y-3">
@@ -220,7 +231,7 @@
                 <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.ipAddress || '—' }}</td>
                 <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.location || '—' }}</td>
                 <td class="px-3 py-2 text-gray-700 dark:text-gray-200">
-                  {{ connection.lastAccessAt | date:'short':undefined:(account.language || 'fr') }}
+                  {{ connection.lastAccessAt ? (connection.lastAccessAt | date:'dd/MM/yyyy HH:mm') : '—' }}
                 </td>
                 <td class="px-3 py-2">
                   <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
@@ -323,6 +334,115 @@
     </div>
   }
 </div>
+
+<app-modal [isOpen]="isFullNameModalOpen" (close)="closeFullNameModal()" className="max-w-lg mx-auto shadow-2xl">
+  <div class="p-6 sm:p-8 space-y-6">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.fullName.title' | translate }}</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.modals.fullName.subtitle' | translate }}</p>
+    </div>
+    <form [formGroup]="fullNameForm" (ngSubmit)="submitFullName()" class="space-y-4">
+      <div class="space-y-2">
+        <app-label for="modalFirstName">{{ 'account.modals.fullName.firstName' | translate }}</app-label>
+        <app-input-field
+          id="modalFirstName"
+          [value]="fullNameForm.get('firstName')?.value"
+          (valueChange)="fullNameForm.get('firstName')?.setValue($event)"
+          name="firstName"
+          [error]="fullNameForm.get('firstName')?.invalid && fullNameForm.get('firstName')?.touched"
+          [placeholder]="'account.modals.fullName.firstNamePlaceholder' | translate"
+        ></app-input-field>
+        @if (fullNameForm.get('firstName')?.invalid && fullNameForm.get('firstName')?.touched) {
+          <p class="text-xs text-error-500">
+            {{ fullNameForm.get('firstName')?.hasError('required') ? ('general.formErrors.required' | translate) : ('account.modals.fullName.maxLength' | translate) }}
+          </p>
+        }
+      </div>
+      <div class="space-y-2">
+        <app-label for="modalLastName">{{ 'account.modals.fullName.lastName' | translate }}</app-label>
+        <app-input-field
+          id="modalLastName"
+          [value]="fullNameForm.get('lastName')?.value"
+          (valueChange)="fullNameForm.get('lastName')?.setValue($event)"
+          name="lastName"
+          [error]="fullNameForm.get('lastName')?.invalid && fullNameForm.get('lastName')?.touched"
+          [placeholder]="'account.modals.fullName.lastNamePlaceholder' | translate"
+        ></app-input-field>
+        @if (fullNameForm.get('lastName')?.invalid && fullNameForm.get('lastName')?.touched) {
+          <p class="text-xs text-error-500">
+            {{ fullNameForm.get('lastName')?.hasError('required') ? ('general.formErrors.required' | translate) : ('account.modals.fullName.maxLength' | translate) }}
+          </p>
+        }
+      </div>
+      @if ((fullNameFormError$ | async); as fullNameError) {
+        <p class="text-sm font-medium text-error-600" role="alert">{{ fullNameError }}</p>
+      }
+      <button type="submit" class="w-full btn-custom-primary" [disabled]="loadingAction === 'fullname'">
+        {{ 'account.modals.fullName.submit' | translate }}
+      </button>
+    </form>
+  </div>
+</app-modal>
+
+<app-modal [isOpen]="isEmailModalOpen" (close)="closeEmailModal()" className="max-w-lg mx-auto shadow-2xl">
+  <div class="p-6 sm:p-8 space-y-6">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.email.title' | translate }}</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        {{ emailChangeStep === 'form' ? ('account.modals.email.subtitle' | translate) : ('account.modals.email.codeSubtitle' | translate) }}
+      </p>
+    </div>
+    <form [formGroup]="emailChangeForm" (ngSubmit)="submitEmailChange()" class="space-y-4">
+      <div class="space-y-2">
+        <app-label for="modalEmail">{{ 'account.modals.email.newEmail' | translate }}</app-label>
+        <app-input-field
+          id="modalEmail"
+          [value]="emailChangeForm.get('newEmail')?.value"
+          (valueChange)="emailChangeForm.get('newEmail')?.setValue($event)"
+          name="newEmail"
+          [disabled]="emailChangeStep === 'code'"
+          [error]="emailChangeForm.get('newEmail')?.invalid && emailChangeForm.get('newEmail')?.touched && emailChangeStep === 'form'"
+          [placeholder]="'account.modals.email.newEmailPlaceholder' | translate"
+        ></app-input-field>
+        @if (emailChangeStep === 'form' && emailChangeForm.get('newEmail')?.invalid && emailChangeForm.get('newEmail')?.touched) {
+          <p class="text-xs text-error-500">
+            {{
+              emailChangeForm.get('newEmail')?.hasError('sameEmail')
+                ? ('account.modals.email.sameError' | translate)
+                : ('account.modals.email.newEmailError' | translate)
+            }}
+          </p>
+        }
+      </div>
+      @if (emailChangeStep === 'code') {
+        <div class="space-y-2">
+          <app-label for="emailCode">{{ 'account.modals.email.codeLabel' | translate }}</app-label>
+          <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(emailChangeForm, 'code', $event)"></ng-otp-input>
+          @if (emailChangeForm.get('code')?.invalid && emailChangeForm.get('code')?.touched) {
+            <p class="text-xs text-error-500">{{ 'account.modals.email.codeError' | translate }}</p>
+          }
+          <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.modals.email.codeHelper' | translate }}</p>
+        </div>
+      }
+      @if ((changeEmailFormError$ | async); as emailChangeError) {
+        <p class="text-sm font-medium text-error-600" role="alert">{{ emailChangeError }}</p>
+      }
+      <div class="space-y-2">
+        <button type="submit" class="w-full btn-custom-primary" [disabled]="loadingAction === 'email-change'">
+          {{ emailChangeStep === 'form' ? ('account.modals.email.request' | translate) : ('account.modals.email.confirm' | translate) }}
+        </button>
+        @if (emailChangeStep === 'code') {
+          <button type="button"
+                  class="w-full btn-custom-secondary"
+                  (click)="resetEmailChangeFlow()"
+                  [disabled]="loadingAction === 'email-change'">
+            {{ 'account.modals.email.changeTarget' | translate }}
+          </button>
+        }
+      </div>
+    </form>
+  </div>
+</app-modal>
 
 <app-modal [isOpen]="isTwoFactorModalOpen" (close)="closeTwoFactorModal()" className="max-w-xl mx-auto shadow-2xl">
   <div class="p-6 sm:p-8 space-y-6">
