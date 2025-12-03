@@ -134,6 +134,9 @@ account:
         invalid: "The confirmation code is invalid."
         expired: "The confirmation code has expired."
       success: "Email updated successfully."
+    language:
+      invalid: "Language value is not supported."
+      success: "Language updated successfully."
   team:
     show:
       not:

@@ -134,6 +134,9 @@ account:
         invalid: "Code de confirmation invalide."
         expired: "Le code a expiré."
       success: "Email mis à jour avec succès."
+    language:
+      invalid: "Langue non prise en charge."
+      success: "Langue mise à jour avec succès."
   team:
     show:
       not:

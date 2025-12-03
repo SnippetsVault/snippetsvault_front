@@ -6,6 +6,7 @@ import {UserAccount} from '../models/user-account.model';
 import {UserService} from './user.service';
 import {FORM_ERROR_CONTEXT} from '../models/http-context-tokens';
 import {FormErrorKey} from '../models/form-error-keys';
+import {LanguageCode} from './translation.service';
 
 @Injectable({providedIn: 'root'})
 export class AccountService {
@@ -78,6 +79,11 @@ export class AccountService {
     };
 
     return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-email`, body, this.withFormContext(formErrorKey));
+  }
+
+  changeLanguage(language: LanguageCode): Observable<{message: string; language: string}> {
+    const body = {language};
+    return this.http.put<{message: string; language: string}>(`${environment.apiUserUrl}/change-language`, body);
   }
 
   private withFormContext(formErrorKey?: FormErrorKey): {context: HttpContext} | undefined {

@@ -4,7 +4,9 @@ import {DropdownComponent} from '../../../components/dropdown/dropdown.component
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {LanguageCode, TranslationService} from '../../../services/translation.service';
 import {HeaderDropdownService} from '../../../services/header-dropdown.service';
-import {Subscription} from 'rxjs';
+import {Subscription, finalize} from 'rxjs';
+import {AccountService} from '../../../services/account.service';
+import {UserService} from '../../../services/user.service';
 
 @Component({
   selector: 'app-dashboard-language-dropdown-layout',
@@ -15,6 +17,7 @@ export class DashboardLanguageDropdownLayoutComponent implements OnDestroy {
   isOpen = false;
   readonly language$;
   private dropdownSub?: Subscription;
+  private savingLanguage = false;
 
   readonly languages: {code: LanguageCode; labelKey: string}[] = [
     {code: 'fr', labelKey: 'header.language.fr'},
@@ -23,7 +26,9 @@ export class DashboardLanguageDropdownLayoutComponent implements OnDestroy {
 
   constructor(
     private translationService: TranslationService,
-    private headerDropdownService: HeaderDropdownService
+    private headerDropdownService: HeaderDropdownService,
+    private accountService: AccountService,
+    private userService: UserService
   ) {
     this.language$ = this.translationService.language$;
     this.dropdownSub = this.headerDropdownService.currentOpen$.subscribe((open) => {
@@ -40,7 +45,28 @@ export class DashboardLanguageDropdownLayoutComponent implements OnDestroy {
   }
 
   selectLanguage(language: LanguageCode) {
+    if (language === this.translationService.getCurrentLanguage() || this.savingLanguage) {
+      this.headerDropdownService.close('language');
+      return;
+    }
+
     this.translationService.setLanguage(language);
+    const currentUser = this.userService.currentUser;
+    if (currentUser) {
+      this.savingLanguage = true;
+      this.accountService.changeLanguage(language).pipe(
+        finalize(() => this.savingLanguage = false)
+      ).subscribe({
+        next: () => {
+          const latest = this.userService.currentUser;
+          if (latest) {
+            this.userService.setUser({...latest, language});
+          }
+        },
+        error: () => {},
+      });
+    }
+
     this.headerDropdownService.close('language');
   }
 

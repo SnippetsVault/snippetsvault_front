@@ -1,6 +1,7 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject, Observable, of, finalize, shareReplay, tap} from 'rxjs';
 import {UserAccount} from '../models/user-account.model';
+import {LanguageCode, TranslationService} from './translation.service';
 
 @Injectable({providedIn: 'root'})
 export class UserService {
@@ -8,8 +9,11 @@ export class UserService {
   readonly user$ = this.userSubject.asObservable();
   private loading$?: Observable<UserAccount>;
 
+  constructor(private translationService: TranslationService) {}
+
   setUser(user: UserAccount | null) {
     this.userSubject.next(user);
+    this.applyUserLanguage(user);
   }
 
   get currentUser(): UserAccount | null {
@@ -33,5 +37,14 @@ export class UserService {
     }
 
     return this.loading$;
+  }
+
+  private applyUserLanguage(user: UserAccount | null) {
+    const language = user?.language?.toLowerCase();
+    const isSupported = language === 'fr' || language === 'en';
+    if (!isSupported) {
+      return;
+    }
+    this.translationService.setLanguage(language as LanguageCode);
   }
 }
