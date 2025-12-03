@@ -1,6 +1,7 @@
 import {Component} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {Router} from '@angular/router';
 import {Observable, finalize, tap} from 'rxjs';
 import QRCode from 'qrcode';
 import {AccountService} from '../../../services/account.service';
@@ -16,6 +17,8 @@ import {InputFieldComponent} from '../../../components/form/input/input-field.co
 import {BackupCodePdfService} from '../../../services/backup-code-pdf.service';
 import {ResponseService} from '../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../models/form-error-keys';
+import {TokenStorageService} from '../../../services/token-storage.service';
+import {UserService} from '../../../services/user.service';
 
 @Component({
   selector: 'app-account',
@@ -66,7 +69,10 @@ export class AccountComponent {
               private backupCodePdfService: BackupCodePdfService,
               private fb: FormBuilder,
               private i18n: TranslationService,
-              private responseService: ResponseService) {
+              private responseService: ResponseService,
+              private tokenStorage: TokenStorageService,
+              private userService: UserService,
+              private router: Router) {
     this.emailFormError$ = this.responseService.formError$(this.emailFormErrorKey);
     this.googleFormError$ = this.responseService.formError$(this.googleFormErrorKey);
     this.disableFormError$ = this.responseService.formError$(this.disableFormErrorKey);
@@ -426,8 +432,7 @@ export class AccountComponent {
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: () => {
-        this.closeEmailModal();
-        this.refreshAccount();
+        this.handleEmailChangeSuccess();
       },
       error: () => {},
     });
@@ -460,6 +465,10 @@ export class AccountComponent {
     this.responseService.clearFormError(this.changeEmailFormErrorKey);
   }
 
+  hasLocalProvider(account?: UserAccount | null): boolean {
+    return (account?.providers ?? []).some((provider) => provider?.toLowerCase() === 'local');
+  }
+
   private sameEmailValidator = (control: AbstractControl) => {
     const newValue = (control.value || '').toString().trim().toLowerCase();
     const currentValue = (this.currentAccount?.email || '').trim().toLowerCase();
@@ -468,6 +477,23 @@ export class AccountComponent {
     }
     return newValue === currentValue ? {sameEmail: true} : null;
   };
+
+  requestPasswordCreation() {
+    if (this.loadingAction === 'password-create') {
+      return;
+    }
+    this.loadingAction = 'password-create';
+    this.accountService.requestPasswordCreation().pipe(
+      finalize(() => this.loadingAction = '')
+    ).subscribe();
+  }
+
+  private handleEmailChangeSuccess() {
+    this.closeEmailModal();
+    this.tokenStorage.clearTokens();
+    this.userService.setUser(null);
+    this.router.navigate(['/signin']);
+  }
 
   hasTwoFactorEnabled(): boolean {
     return !!this.currentAccount?.twoFactor?.enabled;

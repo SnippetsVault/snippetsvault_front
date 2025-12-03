@@ -9,10 +9,10 @@ response:
         account:
           reset:
             sent: "This account uses an external provider. A password creation email has been sent."
-        challenge:
-          invalid: "Social authentication session is invalid or has expired."
         provider:
-          invalid: "Unknown social authentication provider."
+          invalid: "Authentication provider is invalid."
+        challenge:
+          invalid: "Authentication session is invalid or has expired."
       inactive:
         confirmation:
           sent: "Account inactive. A confirmation email has been sent."
@@ -55,8 +55,18 @@ response:
         expired: "Reset token has expired."
       password:
         too:
-          short: "Password must be at least 6 characters."
+          short: "Password must be at least 8 characters with one uppercase letter, one digit, and one special character."
       success: "Password has been reset successfully."
+    create:
+      recaptcha:
+        failed: "Recaptcha validation failed."
+      token:
+        invalid: "Token is invalid."
+        expired: "Token has expired."
+      password:
+        too:
+          short: "Password must be at least 8 characters with one uppercase letter, one digit, and one special character."
+      success: "Password has been created successfully."
     change:
       password:
         invalid:
@@ -112,31 +122,36 @@ response:
       refresh:
         missing: "Refresh token is missing."
       success: "Logout successful."
-  oauth:
-    authentication_required: "Authentication required."
-    failed: "Authentication failed."
-account:
-  change:
-    fullname:
-      required: "First and last name are required."
-      max: "First and last name cannot exceed 100 characters."
-      success: "Full name updated successfully."
-    email:
-      required: "Email is required."
-      invalid: "Please enter a valid email."
-      unavailable: "Email change is not available for this account."
-      same: "This is already your current email."
-      exists: "Another account already uses this email."
-      mismatch: "The confirmation must target the requested email."
-      code:
-        sent: "A confirmation code has been sent to your current email."
-        missing: "No email change is pending."
-        invalid: "The confirmation code is invalid."
-        expired: "The confirmation code has expired."
-      success: "Email updated successfully."
-    language:
-      invalid: "Language value is not supported."
-      success: "Language updated successfully."
+    oauth:
+      authentication_required: "Authentication required."
+      failed: "Authentication failed."
+  account:
+    change:
+      fullname:
+        required: "First and last name are required."
+        max: "First name and last name cannot exceed 100 characters."
+        success: "Full name updated successfully."
+      email:
+        required: "Email is required."
+        invalid: "Please provide a valid email."
+        unavailable: "Email change is not available for this account."
+        same: "This is already your current email."
+        exists: "Another account already uses this email."
+        mismatch: "The confirmation must target the requested email."
+        code:
+          sent: "A confirmation code has been sent to your current email."
+          missing: "No email change is pending."
+          invalid: "The confirmation code is invalid."
+          expired: "The confirmation code has expired. Please start again."
+        success: "Email updated successfully."
+      language:
+        invalid: "Language value is not supported."
+        success: "Language updated successfully."
+    password:
+      create:
+        sent: "Password creation email sent."
+        unavailable: "Password creation is only available for accounts without a local password."
+        email_missing: "No email is associated with this account."
   team:
     show:
       not:
@@ -146,6 +161,9 @@ account:
         found: "Team not found or access denied."
       access:
         denied: "Access denied."
+      success: "Team updated successfully."
+    create:
+      success: "Team created successfully."
     delete:
       not:
         found: "Team not found."
@@ -191,6 +209,7 @@ account:
         found: "Item not found or access denied."
       access:
         denied: "Access denied."
+      success: "Item updated successfully."
     delete:
       not:
         found: "Item not found."
@@ -291,6 +310,7 @@ account:
         mismatch: "The password fields must match."
         required: "Please enter a password."
         min_length: "Your password should be at least {{ limit }} characters."
+        requirements: "Password must include at least 8 characters, one uppercase letter, one digit, and one special character."
       terms:
         required: "You must accept the terms."
     team:

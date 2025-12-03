@@ -2,7 +2,7 @@
 import {Component, Input} from '@angular/core';
 import {AsyncPipe} from '@angular/common';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {RouterModule} from '@angular/router';
+import {Router, RouterModule} from '@angular/router';
 import {LabelComponent} from '../../label/label.component';
 import {InputFieldComponent} from '../../input/input-field.component';
 import {AuthService} from '../../../../services/auth.service';
@@ -43,6 +43,7 @@ export class CreatePasswordFormComponent {
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
     private responseService: ResponseService,
+    private router: Router,
   ) {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.form = this.fb.group({
@@ -85,13 +86,14 @@ export class CreatePasswordFormComponent {
 
     this.responseService.clearFormError(this.formErrorKey);
     const sub = this.authService.createPassword(this.token, payload, this.formErrorKey).subscribe({
-      next: () => {
+      next: (response) => {
         this.form.reset({
           password: '',
           confirmPassword: '',
         });
         this.showPassword = false;
         this.showConfirmPassword = false;
+        this.router.navigate(['/signin']);
       },
       error: () => {},
     });

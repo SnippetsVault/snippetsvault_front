@@ -120,82 +120,99 @@
       <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800 lg:col-span-3">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.security.change.title' | translate }}</h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.security.change.subtitle' | translate }}</p>
+            <h2 class="text-lg font-semibold text-gray-800 dark:text-white">
+              {{ hasLocalProvider(account) ? ('account.security.change.title' | translate) : ('account.security.createPassword.title' | translate) }}
+            </h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              {{ hasLocalProvider(account) ? ('account.security.change.subtitle' | translate) : ('account.security.createPassword.subtitle' | translate) }}
+            </p>
           </div>
         </div>
-        <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="space-y-5">
-          <div class="grid gap-4 md:grid-cols-2">
-            <div class="space-y-2">
-              <app-label for="currentPassword">{{ 'account.security.change.currentLabel' | translate }}</app-label>
-              <app-input-field
-                type="password"
-                id="currentPassword"
-                [value]="passwordForm.get('currentPassword')?.value"
-                (valueChange)="passwordForm.get('currentPassword')?.setValue($event)"
-                name="currentPassword"
-                [placeholder]="'account.security.change.currentPlaceholder' | translate"
-                [error]="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched"
-              ></app-input-field>
-              @if (passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched) {
-                <p class="text-xs text-error-500">{{ 'account.security.change.currentError' | translate }}</p>
-              }
-            </div>
-            <div class="space-y-2">
-              <app-label for="newPassword">{{ 'account.security.change.newLabel' | translate }}</app-label>
-              <app-input-field
-                type="password"
-                id="newPassword"
-                [value]="passwordForm.get('newPassword')?.value"
-                (valueChange)="passwordForm.get('newPassword')?.setValue($event)"
-                name="newPassword"
-                [placeholder]="'account.security.change.newPlaceholder' | translate"
-                [error]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
-              ></app-input-field>
-              @if (passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.hasError('required')) {
-                <p class="text-xs text-error-500">{{ 'general.formErrors.required' | translate }}</p>
-              }
-            </div>
-            <div class="space-y-2 md:col-span-2">
-              <app-label for="confirmPassword">{{ 'account.security.change.confirmLabel' | translate }}</app-label>
-              <app-input-field
-                type="password"
-                id="confirmPassword"
-                [value]="passwordForm.get('confirmPassword')?.value"
-                (valueChange)="passwordForm.get('confirmPassword')?.setValue($event)"
-                name="confirmPassword"
-                [placeholder]="'account.security.change.confirmPlaceholder' | translate"
-                [error]="passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched"
-              ></app-input-field>
-              @if (passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched) {
-                <p class="text-xs text-error-500">
-                  {{ passwordForm.get('confirmPassword')?.hasError('mismatch')
-                  ? ('account.security.change.mismatch' | translate)
-                  : ('general.formErrors.required' | translate) }}
-                </p>
-              }
-              <div class="mt-3 space-y-1" aria-live="polite">
-                @for (rule of passwordRuleStates; track rule.label) {
-                  <div class="flex items-center gap-2 text-xs font-medium"
-                       [ngClass]="rule.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-error-500'">
-                    <i class="mdi mdi-16px"
-                       [ngClass]="rule.valid ? 'mdi-check-circle text-emerald-500 dark:text-emerald-400' : 'mdi-close-circle text-error-500'"></i>
-                    <span>{{ rule.label | translate }}</span>
-                  </div>
+        @if (hasLocalProvider(account)) {
+          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="space-y-5">
+            <div class="grid gap-4 md:grid-cols-2">
+              <div class="space-y-2">
+                <app-label for="currentPassword">{{ 'account.security.change.currentLabel' | translate }}</app-label>
+                <app-input-field
+                  type="password"
+                  id="currentPassword"
+                  [value]="passwordForm.get('currentPassword')?.value"
+                  (valueChange)="passwordForm.get('currentPassword')?.setValue($event)"
+                  name="currentPassword"
+                  [placeholder]="'account.security.change.currentPlaceholder' | translate"
+                  [error]="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched"
+                ></app-input-field>
+                @if (passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched) {
+                  <p class="text-xs text-error-500">{{ 'account.security.change.currentError' | translate }}</p>
                 }
               </div>
+              <div class="space-y-2">
+                <app-label for="newPassword">{{ 'account.security.change.newLabel' | translate }}</app-label>
+                <app-input-field
+                  type="password"
+                  id="newPassword"
+                  [value]="passwordForm.get('newPassword')?.value"
+                  (valueChange)="passwordForm.get('newPassword')?.setValue($event)"
+                  name="newPassword"
+                  [placeholder]="'account.security.change.newPlaceholder' | translate"
+                  [error]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
+                ></app-input-field>
+                @if (passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.hasError('required')) {
+                  <p class="text-xs text-error-500">{{ 'general.formErrors.required' | translate }}</p>
+                }
+              </div>
+              <div class="space-y-2 md:col-span-2">
+                <app-label for="confirmPassword">{{ 'account.security.change.confirmLabel' | translate }}</app-label>
+                <app-input-field
+                  type="password"
+                  id="confirmPassword"
+                  [value]="passwordForm.get('confirmPassword')?.value"
+                  (valueChange)="passwordForm.get('confirmPassword')?.setValue($event)"
+                  name="confirmPassword"
+                  [placeholder]="'account.security.change.confirmPlaceholder' | translate"
+                  [error]="passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched"
+                ></app-input-field>
+                @if (passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched) {
+                  <p class="text-xs text-error-500">
+                    {{ passwordForm.get('confirmPassword')?.hasError('mismatch')
+                    ? ('account.security.change.mismatch' | translate)
+                    : ('general.formErrors.required' | translate) }}
+                  </p>
+                }
+                <div class="mt-3 space-y-1" aria-live="polite">
+                  @for (rule of passwordRuleStates; track rule.label) {
+                    <div class="flex items-center gap-2 text-xs font-medium"
+                         [ngClass]="rule.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-error-500'">
+                      <i class="mdi mdi-16px"
+                         [ngClass]="rule.valid ? 'mdi-check-circle text-emerald-500 dark:text-emerald-400' : 'mdi-close-circle text-error-500'"></i>
+                      <span>{{ rule.label | translate }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
             </div>
-          </div>
-          @if ((passwordFormError$ | async); as passwordError) {
-            <p class="text-sm font-medium text-error-600" role="alert">{{ passwordError }}</p>
-          }
-          <div class="flex items-center justify-end gap-3">
-            <button type="submit" class="btn-custom-primary"
-                    [disabled]="loadingAction === 'password'">
-              {{ 'account.security.change.submit' | translate }}
+            @if ((passwordFormError$ | async); as passwordError) {
+              <p class="text-sm font-medium text-error-600" role="alert">{{ passwordError }}</p>
+            }
+            <div class="flex items-center justify-end gap-3">
+              <button type="submit" class="btn-custom-primary"
+                      [disabled]="loadingAction === 'password'">
+                {{ 'account.security.change.submit' | translate }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="space-y-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.security.createPassword.description' | translate }}</p>
+            <button type="button"
+                    class="btn-custom-primary w-full sm:w-auto"
+                    (click)="requestPasswordCreation()"
+                    [disabled]="loadingAction === 'password-create'">
+              <i class="mdi mdi-email-plus-outline mdi-18px mr-2"></i>
+              {{ 'account.security.createPassword.cta' | translate }}
             </button>
           </div>
-        </form>
+        }
       </div>
     </div>
     <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-800">
@@ -416,6 +433,9 @@
       <p class="text-sm text-gray-500 dark:text-gray-400">
         {{ emailChangeStep === 'form' ? ('account.modals.email.subtitle' | translate) : ('account.modals.email.codeSubtitle' | translate) }}
       </p>
+      <p class="text-xs text-amber-600 dark:text-amber-400">
+        {{ 'account.modals.email.warning' | translate }}
+      </p>
     </div>
     <form [formGroup]="emailChangeForm" (ngSubmit)="submitEmailChange()" class="space-y-4">
       <div class="space-y-2">
@@ -446,7 +466,6 @@
           @if (emailChangeForm.get('code')?.invalid && emailChangeForm.get('code')?.touched) {
             <p class="text-xs text-error-500">{{ 'account.modals.email.codeError' | translate }}</p>
           }
-          <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.modals.email.codeHelper' | translate }}</p>
         </div>
       }
       @if ((changeEmailFormError$ | async); as emailChangeError) {

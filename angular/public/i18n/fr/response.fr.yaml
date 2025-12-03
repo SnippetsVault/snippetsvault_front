@@ -9,10 +9,10 @@ response:
         account:
           reset:
             sent: "Ce compte utilise un fournisseur externe. Un email de création de mot de passe a été envoyé."
-        challenge:
-          invalid: "Session d'authentification sociale invalide ou expirée."
         provider:
-          invalid: "Fournisseur d'authentification inconnu."
+          invalid: "Fournisseur d'authentification invalide."
+        challenge:
+          invalid: "Session d'authentification invalide ou expirée."
       inactive:
         confirmation:
           sent: "Compte inactif. Un email de confirmation a été envoyé."
@@ -55,8 +55,18 @@ response:
         expired: "Le jeton de réinitialisation a expiré."
       password:
         too:
-          short: "Le mot de passe doit contenir au moins 6 caractères."
+          short: "Le mot de passe doit contenir au moins 8 caractères, une majuscule, un chiffre et un caractère spécial."
       success: "Mot de passe réinitialisé avec succès."
+    create:
+      recaptcha:
+        failed: "Validation du recaptcha échouée."
+      token:
+        invalid: "Jeton invalide."
+        expired: "Le jeton a expiré."
+      password:
+        too:
+          short: "Le mot de passe doit contenir au moins 8 caractères, une majuscule, un chiffre et un caractère spécial."
+      success: "Mot de passe créé avec succès."
     change:
       password:
         invalid:
@@ -112,31 +122,36 @@ response:
       refresh:
         missing: "Refresh token manquant."
       success: "Déconnexion réussie."
-  oauth:
-    authentication_required: "Authentification requise."
-    failed: "Échec d'authentification."
-account:
-  change:
-    fullname:
-      required: "Prénom et nom sont requis."
-      max: "Prénom et nom ne peuvent pas dépasser 100 caractères."
-      success: "Nom complet mis à jour."
-    email:
-      required: "L'email est requis."
-      invalid: "Veuillez saisir un email valide."
-      unavailable: "Le changement d'email est indisponible pour ce compte."
-      same: "Cet email est déjà utilisé par votre compte."
-      exists: "Un autre compte utilise déjà cet email."
-      mismatch: "La confirmation doit correspondre à l'email demandé."
-      code:
-        sent: "Un code de confirmation a été envoyé sur votre email actuel."
-        missing: "Aucun changement d'email en attente."
-        invalid: "Code de confirmation invalide."
-        expired: "Le code a expiré."
-      success: "Email mis à jour avec succès."
-    language:
-      invalid: "Langue non prise en charge."
-      success: "Langue mise à jour avec succès."
+    oauth:
+      authentication_required: "Authentification requise."
+      failed: "Échec d'authentification."
+  account:
+    change:
+      fullname:
+        required: "Le prénom et le nom sont requis."
+        max: "Le prénom et le nom ne peuvent pas dépasser 100 caractères."
+        success: "Nom complet mis à jour."
+      email:
+        required: "L'email est requis."
+        invalid: "Veuillez saisir une adresse email valide."
+        unavailable: "Le changement d'email est indisponible pour ce compte."
+        same: "Cet email est déjà associé à votre compte."
+        exists: "Un autre compte utilise déjà cet email."
+        mismatch: "La confirmation doit correspondre à l'email demandé."
+        code:
+          sent: "Un code de confirmation a été envoyé sur votre email actuel."
+          missing: "Aucun changement d'email en attente."
+          invalid: "Code de confirmation invalide."
+          expired: "Le code a expiré. Relancez la procédure."
+        success: "Email mis à jour avec succès."
+      language:
+        invalid: "Langue non prise en charge."
+        success: "Langue mise à jour avec succès."
+    password:
+      create:
+        sent: "Un email de création de mot de passe a été envoyé."
+        unavailable: "La création de mot de passe est réservée aux comptes sans mot de passe."
+        email_missing: "Aucune adresse email n'est associée à ce compte."
   team:
     show:
       not:
@@ -146,6 +161,9 @@ account:
         found: "Équipe introuvable ou accès refusé."
       access:
         denied: "Accès refusé."
+      success: "Équipe mise à jour avec succès."
+    create:
+      success: "Équipe créée avec succès."
     delete:
       not:
         found: "Équipe introuvable."
@@ -191,6 +209,7 @@ account:
         found: "Élément introuvable ou accès refusé."
       access:
         denied: "Accès refusé."
+      success: "Élément mis à jour avec succès."
     delete:
       not:
         found: "Élément introuvable."
@@ -291,6 +310,7 @@ account:
         mismatch: "Les champs de mot de passe doivent correspondre."
         required: "Veuillez saisir un mot de passe."
         min_length: "Votre mot de passe doit contenir au moins {{ limit }} caractères."
+        requirements: "Le mot de passe doit contenir au moins 8 caractères, une majuscule, un chiffre et un caractère spécial."
       terms:
         required: "Vous devez accepter les conditions."
     team:

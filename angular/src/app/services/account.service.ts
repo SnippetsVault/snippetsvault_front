@@ -86,6 +86,10 @@ export class AccountService {
     return this.http.put<{message: string; language: string}>(`${environment.apiUserUrl}/change-language`, body);
   }
 
+  requestPasswordCreation(): Observable<{message: string}> {
+    return this.http.post<{message: string}>(`${environment.apiUserUrl}/request-password-creation`, {});
+  }
+
   private withFormContext(formErrorKey?: FormErrorKey): {context: HttpContext} | undefined {
     if (!formErrorKey) {
       return undefined;
