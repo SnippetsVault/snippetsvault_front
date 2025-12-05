@@ -1,3 +1,7 @@
 sidebar:
-  menu:
-    dashboard: "Tableau de bord"
+  groups:
+    menu:
+      title: "Menu"
+      dashboard: "Tableau de bord"
+    vault:
+      title: "Coffres"

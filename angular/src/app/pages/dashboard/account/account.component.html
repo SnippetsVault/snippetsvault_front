@@ -64,7 +64,7 @@
           <div>
             <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.memberSince' | translate }}</dt>
             <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
-              {{ account.createdAt || '—' }}
+              {{ account.createdAt ? (account.createdAt | date:'dd/MM/yyyy HH:mm') : '—' }}
             </dd>
           </div>
         </dl>
@@ -208,7 +208,7 @@
                     class="btn-custom-primary w-full sm:w-auto"
                     (click)="requestPasswordCreation()"
                     [disabled]="loadingAction === 'password-create'">
-              <i class="mdi mdi-email-plus-outline mdi-18px mr-2"></i>
+              <i class="mdi mdi-email-plus-outline mdi-18px"></i>
               {{ 'account.security.createPassword.cta' | translate }}
             </button>
           </div>
@@ -433,9 +433,6 @@
       <p class="text-sm text-gray-500 dark:text-gray-400">
         {{ emailChangeStep === 'form' ? ('account.modals.email.subtitle' | translate) : ('account.modals.email.codeSubtitle' | translate) }}
       </p>
-      <p class="text-xs text-amber-600 dark:text-amber-400">
-        {{ 'account.modals.email.warning' | translate }}
-      </p>
     </div>
     <form [formGroup]="emailChangeForm" (ngSubmit)="submitEmailChange()" class="space-y-4">
       <div class="space-y-2">
@@ -468,6 +465,11 @@
           }
         </div>
       }
+
+      <p class="text-xs text-amber-600 dark:text-amber-400">
+        {{ 'account.modals.email.warning' | translate }}
+      </p>
+
       @if ((changeEmailFormError$ | async); as emailChangeError) {
         <p class="text-sm font-medium text-error-600" role="alert">{{ emailChangeError }}</p>
       }

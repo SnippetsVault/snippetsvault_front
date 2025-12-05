@@ -1,6 +1,6 @@
-<aside
-  class="pt-4 xl:pt-0 fixed flex flex-col top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200 mt-[65px] xl:mt-0"
-  [ngClass]="{
+<aside class="pt-4 xl:pt-0 fixed flex flex-col top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800
+text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200 mt-[65px] xl:mt-0"
+       [ngClass]="{
     'w-[290px]': true,
     'translate-x-0': isMobileOpen$ | async,
     '-translate-x-full': !(isMobileOpen$ | async),
@@ -17,126 +17,149 @@
   <div class="flex flex-col flex-1 min-h-0 overflow-y-auto duration-300 ease-linear no-scrollbar">
     <nav class="mb-6 flex-auto">
       <div class="flex flex-col gap-4">
-        <div>
-          <h2 class="mb-4 text-xs uppercase flex leading-[20px] text-gray-400">
-            Menu
-          </h2>
-          <ul class="flex flex-col gap-1">
-            @for (nav of navItems; track $index; let i = $index) {
-              <li>
-                @if (nav.subItems) {
-                  <button class="menu-item group px-4 py-3 cursor-pointer"
-                          (click)="toggleSubmenu('main',i)"
-                          [class.menu-item-active]="openSubmenu === 'main-' + i"
-                          [class.menu-item-inactive]="openSubmenu !== 'main-' + i">
-                    <span class="menu-item-icon-size"
-                          [class.menu-item-icon-active]="openSubmenu === 'main-' + i"
-                          [class.menu-item-icon-inactive]="openSubmenu !== 'main-' + i">
-                      <i class="mdi text-[20px]" [ngClass]="nav.icon"></i>
-                    </span>
+        @for (group of navGroups; track group.id) {
+          <div>
+            <div class="mb-2 text-xs uppercase flex leading-[20px] text-gray-400 items-center justify-between gap-2">
+              <h2 class="truncate">{{ t(group.titleKey, group.fallback) }}</h2>
+              @if (group.id === 'vaults') {
+                <button class="p-1 rounded-lg text-gray-400 transition-colors hover:text-brand-500 hover:bg-gray-100
+                        dark:hover:bg-gray-800" [attr.aria-label]="t('vault.add', 'New vault')"
+                        type="button" (click)="openVaultModal()">
+                  <i class="mdi mdi-plus mdi-18px"></i>
+                </button>
+              }
+            </div>
+            <ul class="flex flex-col gap-1">
+              @if (group.id === 'vaults' && isLoadingVaults) {
+                <li class="px-4 py-3">
+                  <div class="h-4 w-2/3 rounded bg-gray-100 dark:bg-gray-800 animate-pulse"></div>
+                </li>
+              }
+              @if (group.id === 'vaults' && !isLoadingVaults && !group.items.length) {
+                <li class="px-4 py-3 text-sm text-gray-400 italic">
+                  {{ t('vault.empty', 'No vault yet') }}
+                </li>
+              }
 
-                    <span class="menu-item-text">
-                      {{ nav.name | translate }}
-                    </span>
-                    @if (nav.new) {
-                      <span class="ml-auto absolute right-10 menu-dropdown-badge"
-                            [ngClass]="{'menu-dropdown-badge-active': openSubmenu === 'main-' + i,
-                          'menu-dropdown-badge-inactive': openSubmenu !== 'main-' + i}">
-                        new
+              @for (nav of group.items; track $index; let i = $index) {
+                <li>
+                  @if (nav.subItems) {
+                    <button class="menu-item group px-4 py-3 cursor-pointer"
+                            (click)="toggleSubmenu(group.prefix,i)"
+                            [class.menu-item-active]="openSubmenu === group.prefix + '-' + i"
+                            [class.menu-item-inactive]="openSubmenu !== group.prefix + '-' + i">
+                      <span class="menu-item-icon-size"
+                            [class.menu-item-icon-active]="openSubmenu === group.prefix + '-' + i"
+                            [class.menu-item-icon-inactive]="openSubmenu !== group.prefix + '-' + i">
+                        <i class="mdi text-[20px]" [ngClass]="nav.icon"></i>
                       </span>
-                    }
-                    <i class="mdi mdi-chevron-down mdi-18px ml-auto w-5 h-5 transition-transform duration-200"
-                       [ngClass]="{'rotate-180 text-brand-500': openSubmenu === 'main-' + i}"></i>
-                  </button>
-                  <div class="overflow-hidden transition-all duration-300"
-                       [id]="'main-' + i" [style.display]="
-                    'block'"
-                       [ngStyle]="{height: openSubmenu === 'main-' + i? (subMenuHeights['main-' + i] || 0) + 'px': '0px'}"
-                  >
-                    <ul class="mt-2 space-y-1 ml-9">
-                      @for (subItem of nav.subItems; track $index) {
-                        <li>
-                          <a routerLinkActive=""
-                             class="menu-dropdown-item"
-                             [routerLink]="subItem.path"
-                             [routerLinkActiveOptions]="{ exact: true }"
-                             (click)="onSubmenuClick()"
-                             [ngClass]="{
+                      <span class="menu-item-text">{{ nav.name | translate }}</span>
+
+                      @if (nav.new) {
+                        <span class="ml-auto absolute right-10 menu-dropdown-badge"
+                              [ngClass]="{'menu-dropdown-badge-active': openSubmenu === group.prefix + '-' + i,
+                          'menu-dropdown-badge-inactive': openSubmenu !== group.prefix + '-' + i}">
+                          new
+                        </span>
+                      }
+                      <i class="mdi mdi-chevron-down mdi-18px ml-auto w-5 h-5 transition-transform duration-200"
+                         [ngClass]="{'rotate-180 text-brand-500': openSubmenu === group.prefix + '-' + i}"></i>
+                    </button>
+
+                    <div class="overflow-hidden transition-all duration-300"
+                         [id]="group.prefix + '-' + i" [style.display]="'block'"
+                         [ngStyle]="{height: openSubmenu === group.prefix + '-' + i? (subMenuHeights[group.prefix + '-' + i] || 0) + 'px': '0px'}"
+                    >
+                      <ul class="mt-2 space-y-1 ml-9">
+                        @for (subItem of nav.subItems; track $index) {
+                          <li>
+                            <a routerLinkActive="" class="menu-dropdown-item" [routerLink]="subItem.path"
+                               [routerLinkActiveOptions]="{ exact: true }" (click)="onSubmenuClick()"
+                               [ngClass]="{
                               'menu-dropdown-item-inactive': !isActive(subItem.path),
                               'menu-dropdown-item-active': isActive(subItem.path),
                             }">
-                            {{ subItem.name }}
-                            <span class="flex items-center gap-1 ml-auto">
+                              {{ subItem.name }}
+                              <span class="flex items-center gap-1 ml-auto">
                               @if (subItem.new) {
-                                <span class="menu-dropdown-badge"
-                                      [ngClass]="{
+                                <span class="menu-dropdown-badge" [ngClass]="{
                                   'menu-dropdown-badge-active': isActive(subItem.path),
                                   'menu-dropdown-badge-inactive': !isActive(subItem.path)
                                 }">
                                   new
                                 </span>
                               }
-                              @if (subItem.pro) {
-                                <span class="ml-auto menu-dropdown-badge-pro"
-                                      [ngClass]="{
-                                'menu-dropdown-badge-pro-active': isActive(subItem.path),
-                                'menu-dropdown-badge-pro-inactive': !isActive(subItem.path)
-                              }">
-                                pro
-                              </span>
-                              }
+
+                                @if (subItem.pro) {
+                                  <span class="ml-auto menu-dropdown-badge-pro" [ngClass]="{
+                                  'menu-dropdown-badge-pro-active': isActive(subItem.path),
+                                  'menu-dropdown-badge-pro-inactive': !isActive(subItem.path)
+                                  }">
+                                  pro
+                                </span>
+                                }
                             </span>
-                          </a>
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                } @else {
-                  @if (nav.path) {
-                    <a routerLinkActive="menu-item-active"
-                       class="menu-item group px-4 py-3"
-                       [routerLink]="nav.path"
-                       [routerLinkActiveOptions]="{ exact: true }"
-                       [ngClass]="{ 'menu-item-inactive': !isActive(nav.path) }"
-                       (click)="onSingleMenuClick()"
-                    >
-                      <span class="menu-item-icon-size"
-                            [ngClass]="{
+                            </a>
+                          </li>
+                        }
+                      </ul>
+                    </div>
+                  } @else {
+                    @if (nav.path) {
+                      <a routerLinkActive="menu-item-active" class="menu-item group px-4 py-3"
+                         [routerLink]="nav.path" [routerLinkActiveOptions]="{ exact: true }"
+                         [ngClass]="{ 'menu-item-inactive': !isActive(nav.path) }"
+                         (click)="onSingleMenuClick()"
+                      >
+                      <span class="menu-item-icon-size" [ngClass]="{
                           'menu-item-icon-active': isActive(nav.path),
                           'menu-item-icon-inactive': !isActive(nav.path)
                         }">
-                        <i class="mdi {{ nav.icon }} text-[20px]"
-                          [ngClass]="{
+                        <i class="mdi {{ nav.icon }} text-[20px]" [ngClass]="{
                             'menu-item-icon-active': isActive(nav.path),
                             'menu-item-icon-inactive': !isActive(nav.path)
                           }"
                         ></i>
                       </span>
-                      <span class="menu-item-text">
-                        {{ t(nav.name, nav.fallback) }}
-                      </span>
-                    </a>
+                      <span class="menu-item-text">{{ t(nav.name, nav.fallback) }}</span>
+                      </a>
+                    } @else {
+                      <div class="menu-item group px-4 py-3 cursor-default">
+                        <span class="menu-item-icon-size menu-item-icon-inactive">
+                          <i class="mdi {{ nav.icon }} text-[20px]"></i>
+                        </span>
+                        <span class="menu-item-text truncate" [title]="t(nav.name, nav.fallback)">
+                          {{ t(nav.name, nav.fallback) }}
+                        </span>
+                      </div>
+                    }
                   }
-                }
-              </li>
-            }
-          </ul>
-        </div>
+                </li>
+              }
+            </ul>
+          </div>
+        }
       </div>
     </nav>
     @if ((isExpanded$ | async) || (isMobileOpen$ | async)) {
-<!--      <div class="mx-auto mb-5 mx-0 w-full rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-white/[0.03] flex-0">-->
-<!--        <h3 class="mb-2 font-semibold text-gray-900 dark:text-white">-->
-<!--          #1 Tailwind CSS Dashboard-->
-<!--        </h3>-->
-<!--        <p class="mb-4 text-gray-500 text-theme-sm dark:text-gray-400">-->
-<!--          Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.-->
-<!--        </p>-->
-<!--        <a href="/" target="_blank" rel="nofollow" class="flex items-center justify-center p-3 font-medium-->
-<!--        text-white rounded-lg bg-brand-500 text-theme-sm hover:bg-brand-600">-->
-<!--          Purchase Plan-->
-<!--        </a>-->
-<!--      </div>-->
+      <!--      <div class="mx-auto mb-5 mx-0 w-full rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-white/[0.03] flex-0">-->
+        <!--        <h3 class="mb-2 font-semibold text-gray-900 dark:text-white">-->
+        <!--          #1 Tailwind CSS Dashboard-->
+        <!--        </h3>-->
+        <!--        <p class="mb-4 text-gray-500 text-theme-sm dark:text-gray-400">-->
+        <!--          Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.-->
+        <!--        </p>-->
+        <!--        <a href="/" target="_blank" rel="nofollow" class="flex items-center justify-center p-3 font-medium-->
+        <!--        text-white rounded-lg bg-brand-500 text-theme-sm hover:bg-brand-600">-->
+        <!--          Purchase Plan-->
+        <!--        </a>-->
+        <!--      </div>-->
     }
   </div>
 </aside>
+
+<app-vault-create-modal
+  [isOpen]="isVaultModalOpen"
+  (close)="closeVaultModal()"
+  (created)="handleVaultCreated()"
+></app-vault-create-modal>

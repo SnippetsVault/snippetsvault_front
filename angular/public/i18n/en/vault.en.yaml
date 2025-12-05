@@ -1,0 +1,12 @@
+vault:
+  add: "New vault"
+  empty: "No personal vault yet."
+  subtitle: "Organize your snippets inside dedicated vaults."
+  form:
+    title: "Title"
+    titlePlaceholder: "My personal vault"
+    description: "Description"
+    descriptionPlaceholder: "Optional context for this vault"
+    cancel: "Cancel"
+    submit: "Create vault"
+    submitting: "Creating..."

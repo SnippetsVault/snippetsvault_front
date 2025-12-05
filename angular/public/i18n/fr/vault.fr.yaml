@@ -1,0 +1,12 @@
+vault:
+  add: "Nouveau coffre"
+  empty: "Aucun coffre personnel pour l'instant."
+  subtitle: "Organisez vos snippets dans des coffres dédiés."
+  form:
+    title: "Titre"
+    titlePlaceholder: "Mon coffre personnel"
+    description: "Description"
+    descriptionPlaceholder: "Contexte optionnel pour ce coffre"
+    cancel: "Annuler"
+    submit: "Créer un coffre"
+    submitting: "Création..."
