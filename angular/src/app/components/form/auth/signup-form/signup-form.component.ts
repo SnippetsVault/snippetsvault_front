@@ -15,6 +15,7 @@ import {LoadingService} from '../../../../services/loading.service';
 import {ResponseService} from '../../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
 import {Observable} from 'rxjs';
+import {ButtonComponent} from '../../../button/button.component';
 
 @Component({
   selector: 'app-signup-form',
@@ -26,7 +27,8 @@ import {Observable} from 'rxjs';
     RouterModule,
     ReactiveFormsModule,
     TranslatePipe,
-    NgClass
+    NgClass,
+    ButtonComponent
   ],
   templateUrl: './signup-form.component.html',
   styles: ``
@@ -39,6 +41,7 @@ export class SignupFormComponent {
   form: FormGroup;
   readonly formErrorKey = FORM_ERROR_KEYS.signUp;
   formErrorMessage$: Observable<string | null>;
+  isSubmitting = false;
   get socialLinks() {
     return {
       google: this.getSocialRoute('google'),
@@ -99,15 +102,17 @@ export class SignupFormComponent {
   }
 
   async onSignIn() {
-    if (this.form.invalid) {
+    if (this.form.invalid || this.isSubmitting) {
       this.form.markAllAsTouched();
       return;
     }
 
+    this.isSubmitting = true;
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('signup').catch(() => null);
     if (!captchaToken) {
       this.loadingService.stop();
+      this.isSubmitting = false;
       return;
     }
 
@@ -145,6 +150,7 @@ export class SignupFormComponent {
 
     sub.add(() => {
       this.loadingService.stop();
+      this.isSubmitting = false;
     });
   }
 

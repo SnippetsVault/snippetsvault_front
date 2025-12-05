@@ -13,6 +13,7 @@ import {LoadingService} from '../../../../services/loading.service';
 import {ResponseService} from '../../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
 import {Observable} from 'rxjs';
+import {ButtonComponent} from '../../../button/button.component';
 
 @Component({
   selector: 'app-otp-form',
@@ -24,7 +25,8 @@ import {Observable} from 'rxjs';
     LabelComponent,
     NgOtpInputModule,
     TranslatePipe,
-    InputFieldComponent
+    InputFieldComponent,
+    ButtonComponent
   ],
   templateUrl: './otp-form.component.html',
   styles: ``
@@ -43,6 +45,7 @@ export class OtpFormComponent {
   mode: 'code' | 'backup' = 'code';
   readonly formErrorKey = FORM_ERROR_KEYS.twoStepVerification;
   formErrorMessage$: Observable<string | null>;
+  isSubmitting = false;
 
   config: NgOtpInputConfig = {
     length: 6,
@@ -78,15 +81,17 @@ export class OtpFormComponent {
 
   async handleSubmit() {
     const controlName = this.mode === 'backup' ? 'backup_code' : 'code';
-    if (this.form.get(controlName)?.invalid) {
+    if (this.form.get(controlName)?.invalid || this.isSubmitting) {
       this.form.markAllAsTouched();
       return;
     }
 
+    this.isSubmitting = true;
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
     if (!captchaToken) {
       this.loadingService.stop();
+      this.isSubmitting = false;
       return;
     }
 
@@ -116,6 +121,7 @@ export class OtpFormComponent {
     } else {
       if (!this.oauthProvider || !payload.challenge) {
         this.loadingService.stop();
+        this.isSubmitting = false;
         return;
       }
       request$ = this.authService.verifyProviderTwoStep(this.oauthProvider, payload, this.formErrorKey);
@@ -131,6 +137,7 @@ export class OtpFormComponent {
     sub.add(() => {
       this.resetFields();
       this.loadingService.stop();
+      this.isSubmitting = false;
     });
   }
 

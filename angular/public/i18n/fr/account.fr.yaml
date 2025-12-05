@@ -29,6 +29,7 @@ account:
         codeLabel: "Code de vérification"
         codeError: "Saisissez un code à 6 chiffres."
         confirm: "Activer l'A2F email"
+        submitting: "Activation de l'A2F email..."
         enabled: "L'authentification par email est active."
         helper: "Un code temporaire sera envoyé sur votre adresse."
         locked: "Désactivez Google Authenticator pour passer au code email."
@@ -40,6 +41,7 @@ account:
         codeLabel: "Code Google Authenticator"
         codeError: "Saisissez un code à 6 chiffres."
         confirm: "Activer Google Authenticator"
+        submitting: "Activation de Google Authenticator..."
         enabled: "Google Authenticator est actif."
         helper: "Scannez le QR avec Google Authenticator pour générer vos codes."
         locked: "Désactivez l'A2F email pour utiliser Google Authenticator."
@@ -58,10 +60,12 @@ account:
         passwordPlaceholder: "Votre mot de passe"
         passwordError: "Le mot de passe est requis."
         request: "Envoyer la demande de désactivation"
+        requesting: "Envoi de la demande..."
         codeLabel: "Code reçu par email"
         googleLabel: "Code Google Authenticator"
         codeError: "Saisissez un code à 6 chiffres."
         confirm: "Désactiver"
+        confirming: "Désactivation..."
         cancel: "Annuler"
   security:
     change:
@@ -80,6 +84,7 @@ account:
       requirements: "Au moins 8 caractères, une majuscule, un chiffre et un caractère spécial."
       helper: "Utilisez un mot de passe unique et difficile à deviner."
       submit: "Mettre à jour le mot de passe"
+      submitting: "Mise à jour du mot de passe..."
     createPassword:
       title: "Sécurisez votre compte"
       subtitle: "Créez un mot de passe pour vous connecter sans fournisseur externe."
@@ -111,6 +116,7 @@ account:
       lastNamePlaceholder: "Votre nom"
       maxLength: "100 caractères maximum."
       submit: "Enregistrer"
+      submitting: "Enregistrement..."
     email:
       title: "Changer d'adresse email"
       subtitle: "Saisissez la nouvelle adresse. Nous enverrons un code sur votre email actuel."
@@ -123,5 +129,7 @@ account:
       codeLabel: "Code de confirmation"
       codeError: "Veuillez saisir un code à 6 chiffres."
       request: "Envoyer le code"
+      requesting: "Envoi du code..."
       confirm: "Confirmer le changement"
+      confirming: "Confirmation..."
       changeTarget: "Changer d'email"

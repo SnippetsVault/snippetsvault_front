@@ -12,6 +12,7 @@ import {LoadingService} from '../../../../services/loading.service';
 import {ResponseService} from '../../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
 import {Observable} from 'rxjs';
+import {ButtonComponent} from '../../../button/button.component';
 
 @Component({
   selector: 'app-reset-password-form',
@@ -22,7 +23,8 @@ import {Observable} from 'rxjs';
     LabelComponent,
     InputFieldComponent,
     TranslatePipe,
-    NgClass
+    NgClass,
+    ButtonComponent
   ],
   templateUrl: './reset-password-form.component.html',
   styles: ``
@@ -35,6 +37,7 @@ export class ResetPasswordFormComponent {
   form: FormGroup;
   readonly formErrorKey = FORM_ERROR_KEYS.resetPassword;
   formErrorMessage$: Observable<string | null>;
+  isSubmitting = false;
 
   constructor(
     private fb: FormBuilder,
@@ -93,15 +96,17 @@ export class ResetPasswordFormComponent {
       return;
     }
 
-    if (this.form.invalid) {
+    if (this.form.invalid || this.isSubmitting) {
       this.form.markAllAsTouched();
       return;
     }
 
+    this.isSubmitting = true;
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('reset_password').catch(() => null);
     if (!captchaToken) {
       this.loadingService.stop();
+      this.isSubmitting = false;
       return;
     }
 
@@ -127,6 +132,7 @@ export class ResetPasswordFormComponent {
 
     sub.add(() => {
       this.loadingService.stop();
+      this.isSubmitting = false;
     });
   }
 

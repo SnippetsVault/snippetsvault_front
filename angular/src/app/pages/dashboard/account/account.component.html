@@ -195,9 +195,20 @@
               <p class="text-sm font-medium text-error-600" role="alert">{{ passwordError }}</p>
             }
             <div class="flex items-center justify-end gap-3">
-              <button type="submit" class="btn-custom-primary"
-                      [disabled]="loadingAction === 'password'">
-                {{ 'account.security.change.submit' | translate }}
+              <button type="submit"
+                      class="btn-custom-primary inline-flex items-center justify-center gap-2"
+                      [disabled]="loadingAction === 'password' || passwordForm.invalid">
+                @if (loadingAction === 'password') {
+                  <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                  </svg>
+                }
+                <span>
+                  {{ loadingAction === 'password'
+                    ? ('account.security.change.submitting' | translate)
+                    : ('account.security.change.submit' | translate) }}
+                </span>
               </button>
             </div>
           </form>
@@ -419,8 +430,20 @@
       @if ((fullNameFormError$ | async); as fullNameError) {
         <p class="text-sm font-medium text-error-600" role="alert">{{ fullNameError }}</p>
       }
-      <button type="submit" class="w-full btn-custom-primary" [disabled]="loadingAction === 'fullname'">
-        {{ 'account.modals.fullName.submit' | translate }}
+      <button type="submit"
+              class="w-full btn-custom-primary inline-flex items-center justify-center gap-2"
+              [disabled]="loadingAction === 'fullname' || fullNameForm.invalid">
+        @if (loadingAction === 'fullname') {
+          <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        }
+        <span>
+          {{ loadingAction === 'fullname'
+            ? ('account.modals.fullName.submitting' | translate)
+            : ('account.modals.fullName.submit' | translate) }}
+        </span>
       </button>
     </form>
   </div>
@@ -474,8 +497,28 @@
         <p class="text-sm font-medium text-error-600" role="alert">{{ emailChangeError }}</p>
       }
       <div class="space-y-2">
-        <button type="submit" class="w-full btn-custom-primary" [disabled]="loadingAction === 'email-change'">
-          {{ emailChangeStep === 'form' ? ('account.modals.email.request' | translate) : ('account.modals.email.confirm' | translate) }}
+        <button type="submit"
+                class="w-full btn-custom-primary inline-flex items-center justify-center gap-2"
+                [disabled]="loadingAction === 'email-change' || (emailChangeStep === 'form'
+                  ? emailChangeForm.get('newEmail')?.invalid
+                  : emailChangeForm.get('code')?.invalid)">
+          @if (loadingAction === 'email-change') {
+            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          }
+          <span>
+            {{
+              loadingAction === 'email-change'
+                ? (emailChangeStep === 'form'
+                  ? ('account.modals.email.requesting' | translate)
+                  : ('account.modals.email.confirming' | translate))
+                : (emailChangeStep === 'form'
+                  ? ('account.modals.email.request' | translate)
+                  : ('account.modals.email.confirm' | translate))
+            }}
+          </span>
         </button>
         @if (emailChangeStep === 'code') {
           <button type="button"
@@ -526,9 +569,19 @@
               <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailSubmitError }}</p>
             }
             <button type="submit"
-                    class="w-full btn-custom-success"
-                    [disabled]="loadingAction === 'email'">
-              {{ 'account.auth.manage.email.confirm' | translate }}
+                    class="w-full btn-custom-success inline-flex items-center justify-center gap-2"
+                    [disabled]="loadingAction === 'email' || emailForm.invalid">
+              @if (loadingAction === 'email') {
+                <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+              }
+              <span>
+                {{ loadingAction === 'email'
+                  ? ('account.auth.manage.email.submitting' | translate)
+                  : ('account.auth.manage.email.confirm' | translate) }}
+              </span>
             </button>
           </form>
         } @else {
@@ -589,9 +642,19 @@
                 <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleSubmitError }}</p>
               }
               <button type="submit"
-                      class="w-full btn-custom-success"
-                      [disabled]="loadingAction === 'google'">
-                {{ 'account.auth.manage.google.confirm' | translate }}
+                      class="w-full btn-custom-success inline-flex items-center justify-center gap-2"
+                      [disabled]="loadingAction === 'google' || googleForm.invalid">
+                @if (loadingAction === 'google') {
+                  <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                  </svg>
+                }
+                <span>
+                  {{ loadingAction === 'google'
+                    ? ('account.auth.manage.google.submitting' | translate)
+                    : ('account.auth.manage.google.confirm' | translate) }}
+                </span>
               </button>
             </form>
           </div>
@@ -665,7 +728,7 @@
       </div>
     </div>
 
-    <form [formGroup]="disableForm" class="space-y-4">
+    <form [formGroup]="disableForm" (ngSubmit)="confirmDisable()" class="space-y-4">
       @if (disableStep === 'idle') {
         <div class="space-y-2">
           <app-label>{{ 'account.auth.manage.disable.passwordLabel' | translate }}</app-label>
@@ -686,10 +749,20 @@
           }
           <button type="button"
                   [ngClass]="{ 'mt-4': !(disableFormError$ | async) }"
-                  class="mt-4 w-full btn-custom-danger"
-                  [disabled]="!currentAccount?.twoFactor?.enabled || loadingAction === 'disable'"
+                  class="mt-4 w-full btn-custom-danger inline-flex items-center justify-center gap-2"
+                  [disabled]="!currentAccount?.twoFactor?.enabled || loadingAction === 'disable' || disableForm.get('password')?.invalid"
                   (click)="confirmDisable()">
-            {{ 'account.auth.manage.disable.request' | translate }}
+            @if (loadingAction === 'disable') {
+              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+            }
+            <span>
+              {{ loadingAction === 'disable'
+                ? ('account.auth.manage.disable.requesting' | translate)
+                : ('account.auth.manage.disable.request' | translate) }}
+            </span>
           </button>
         </div>
       } @else {
@@ -709,10 +782,20 @@
         </div>
         <div class="flex items-center gap-2">
           <button type="button"
-                  class="btn-custom-danger"
-                  [disabled]="loadingAction === 'disable'"
+                  class="btn-custom-danger inline-flex items-center justify-center gap-2"
+                  [disabled]="loadingAction === 'disable' || disableForm.get('code')?.invalid"
                   (click)="confirmDisable()">
-            {{ 'account.auth.manage.disable.confirm' | translate }}
+            @if (loadingAction === 'disable') {
+              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+            }
+            <span>
+              {{ loadingAction === 'disable'
+                ? ('account.auth.manage.disable.confirming' | translate)
+                : ('account.auth.manage.disable.confirm' | translate) }}
+            </span>
           </button>
           <button type="button"
                   class="inline-flex items-center justify-center gap-2 rounded-lg transition px-4 py-3 text-sm shadow-theme-xs border border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-800/70"

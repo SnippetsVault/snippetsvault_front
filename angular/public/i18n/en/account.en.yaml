@@ -29,6 +29,7 @@ account:
         codeLabel: "Verification code"
         codeError: "Enter a 6-digit code."
         confirm: "Enable email 2FA"
+        submitting: "Enabling email 2FA..."
         enabled: "Email two-factor authentication is active."
         helper: "A temporary code will be sent to your inbox."
         locked: "Disable Google Authenticator to switch to email codes."
@@ -40,6 +41,7 @@ account:
         codeLabel: "Google Authenticator code"
         codeError: "Enter a 6-digit code."
         confirm: "Enable Google Authenticator"
+        submitting: "Linking Google Authenticator..."
         enabled: "Google Authenticator is active."
         helper: "Scan the QR with Google Authenticator to generate your codes."
         locked: "Disable email 2FA to use Google Authenticator."
@@ -58,10 +60,12 @@ account:
         passwordPlaceholder: "Your password"
         passwordError: "Password is required."
         request: "Send disable request"
+        requesting: "Sending request..."
         codeLabel: "Code received by email"
         googleLabel: "Google Authenticator code"
         codeError: "Enter a 6-digit code."
         confirm: "Disable"
+        confirming: "Disabling..."
         cancel: "Cancel"
   security:
     change:
@@ -80,6 +84,7 @@ account:
       requirements: "At least 8 characters, one uppercase letter, one digit, and one special character."
       helper: "Use a unique password that is hard to guess."
       submit: "Update password"
+      submitting: "Updating password..."
     createPassword:
       title: "Secure your account"
       subtitle: "Create a password to sign in without an external provider."
@@ -111,6 +116,7 @@ account:
       lastNamePlaceholder: "Your last name"
       maxLength: "Maximum 100 characters."
       submit: "Save changes"
+      submitting: "Saving..."
     email:
       title: "Change email address"
       subtitle: "Enter the new address. We’ll send a confirmation code to your current email."
@@ -123,5 +129,7 @@ account:
       codeLabel: "Confirmation code"
       codeError: "Please enter the 6-digit code."
       request: "Send confirmation code"
+      requesting: "Sending code..."
       confirm: "Confirm email change"
+      confirming: "Confirming..."
       changeTarget: "Use another email"

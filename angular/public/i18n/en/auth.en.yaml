@@ -23,6 +23,7 @@ auth:
       label: "Don't have an account?"
       a: "Create an account"
     cta: "Sign in"
+    submitting: "Signing in..."
   signup:
     title: "Create an account"
     subtitle: "Create your account to get started."
@@ -30,6 +31,7 @@ auth:
       label: "Already have an account?"
       a: "Sign in"
     cta: "Create account"
+    submitting: "Creating account..."
     terms: "By creating an account, you agree to the Terms and Conditions and Privacy Policy."
     captchaError: "We couldn't verify the reCAPTCHA. Please try again."
     emailSent:
@@ -44,15 +46,18 @@ auth:
       label: "I remember it!"
       a: "Sign in"
     cta: "Send reset link"
+    submitting: "Sending reset link..."
   resetPassword:
     remembered: "Remember your password?"
     backToSignin: "Back to sign in"
     cta: "Reset password"
+    submitting: "Resetting password..."
   createPassword:
     title: "Create your password"
     subtitle: "Set your password to secure your account."
     cta: "Create password"
     remembered: "Already have a password?"
+    submitting: "Creating password..."
   twoStepVerification:
     title: "Two-step verification"
     subtitle: "Enter the verification code to secure your account."
@@ -64,6 +69,7 @@ auth:
     backupHint: "Use a backup code if you can’t access your usual code source."
     verifyCta: "Verify my account"
     verifyBackupCta: "Validate backup code"
+    submitting: "Verifying..."
     missingCode: "Didn't receive the code?"
     resend: "Resend"
     provider:

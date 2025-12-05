@@ -44,6 +44,7 @@ export class SigninFormComponent {
   lastCredentials: {email: string; password: string} | null = null;
   readonly formErrorKey = FORM_ERROR_KEYS.signIn;
   formErrorMessage$: Observable<string | null>;
+  isSubmitting = false;
 
   constructor(
     private fb: FormBuilder,
@@ -76,15 +77,17 @@ export class SigninFormComponent {
   }
 
   async onSignIn() {
-    if (this.form.invalid) {
+    if (this.form.invalid || this.isSubmitting) {
       this.form.markAllAsTouched();
       return;
     }
 
+    this.isSubmitting = true;
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
     if (!captchaToken) {
       this.loadingService.stop();
+      this.isSubmitting = false;
       return;
     }
 
@@ -108,6 +111,7 @@ export class SigninFormComponent {
 
     sub.add(() => {
       this.loadingService.stop();
+      this.isSubmitting = false;
     });
   }
 

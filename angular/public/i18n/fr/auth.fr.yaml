@@ -23,6 +23,7 @@ auth:
       label: "Vous n'avez pas de compte ?"
       a: "Créer un compte"
     cta: "Se connecter"
+    submitting: "Connexion en cours..."
   signup:
     title: "Créer un compte"
     subtitle: "Créez votre compte pour démarrer."
@@ -30,6 +31,7 @@ auth:
       label: "Vous avez déjà un compte ?"
       a: "Se connecter"
     cta: "Créer un compte"
+    submitting: "Création du compte..."
     terms: "En créant un compte, vous acceptez les Conditions générales et la Politique de confidentialité."
     captchaError: "Impossible de vérifier le reCAPTCHA. Veuillez réessayer."
     emailSent:
@@ -44,15 +46,18 @@ auth:
       label: "Je m’en souviens !"
       a: "Se connecter"
     cta: "Envoyer le lien de réinitialisation"
+    submitting: "Envoi du lien..."
   resetPassword:
     remembered: "Vous vous souvenez de votre mot de passe ?"
     backToSignin: "Retour à la connexion"
     cta: "Réinitialiser le mot de passe"
+    submitting: "Réinitialisation en cours..."
   createPassword:
     title: "Créer votre mot de passe"
     subtitle: "Définissez votre mot de passe pour sécuriser votre compte."
     cta: "Créer le mot de passe"
     remembered: "Vous avez déjà un mot de passe ?"
+    submitting: "Création du mot de passe..."
   twoStepVerification:
     title: "Vérification en deux étapes"
     subtitle: "Entrez le code de vérification pour sécuriser votre compte."
@@ -64,6 +69,7 @@ auth:
     backupHint: "Utilisez un code de secours si vous n'avez plus accès à votre application ou email."
     verifyCta: "Vérifier mon compte"
     verifyBackupCta: "Valider le code de secours"
+    submitting: "Vérification..."
     missingCode: "Vous n'avez pas reçu le code ?"
     resend: "Renvoyer"
     provider:

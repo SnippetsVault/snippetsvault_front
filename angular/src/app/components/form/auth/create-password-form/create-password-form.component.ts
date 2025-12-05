@@ -13,6 +13,7 @@ import {LoadingService} from '../../../../services/loading.service';
 import {ResponseService} from '../../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
 import {Observable} from 'rxjs';
+import {ButtonComponent} from '../../../button/button.component';
 
 @Component({
   selector: 'app-create-password-form',
@@ -22,7 +23,8 @@ import {Observable} from 'rxjs';
     ReactiveFormsModule,
     LabelComponent,
     InputFieldComponent,
-    TranslatePipe
+    TranslatePipe,
+    ButtonComponent
 ],
   templateUrl: './create-password-form.component.html',
   styles: ``
@@ -35,6 +37,7 @@ export class CreatePasswordFormComponent {
   form: FormGroup;
   readonly formErrorKey = FORM_ERROR_KEYS.createPassword;
   formErrorMessage$: Observable<string | null>;
+  isSubmitting = false;
 
   constructor(
     private fb: FormBuilder,
@@ -66,15 +69,17 @@ export class CreatePasswordFormComponent {
       return;
     }
 
-    if (this.form.invalid) {
+    if (this.form.invalid || this.isSubmitting) {
       this.form.markAllAsTouched();
       return;
     }
 
+    this.isSubmitting = true;
     this.loadingService.start();
     const captchaToken = await this.recaptchaService.execute('create_password').catch(() => null);
     if (!captchaToken) {
       this.loadingService.stop();
+      this.isSubmitting = false;
       return;
     }
 
@@ -100,6 +105,7 @@ export class CreatePasswordFormComponent {
 
     sub.add(() => {
       this.loadingService.stop();
+      this.isSubmitting = false;
     });
   }
 
