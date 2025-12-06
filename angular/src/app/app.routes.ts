@@ -13,39 +13,14 @@ import {CreatePasswordComponent} from './pages/auth/create-password/create-passw
 import {authGuard} from './guards/auth.guard';
 
 export const routes: Routes = [
-  {
-    path: 'signin',
-    component: SignInComponent,
-  },
-  {
-    path: 'signup',
-    component: SignUpComponent,
-  },
-  {
-    path: 'forgot-password',
-    component: ForgotPasswordComponent,
-  },
-  {
-    path: 'reset-password/:token',
-    component: ResetPasswordComponent,
-  },
-  {
-    path: 'create-password/:token',
-    component: CreatePasswordComponent,
-  },
-  {
-    path: 'confirm-email/:token',
-    component: ConfirmEmailComponent,
-  },
-  {
-    path: 'oauth/callback/:provider',
-    component: SocialCallbackComponent,
-  },
-  {
-    path: 'oauth/connect/:provider',
-    component: SocialConnectComponent,
-  },
-
+  {path: 'signin', component: SignInComponent},
+  {path: 'signup', component: SignUpComponent},
+  {path: 'forgot-password', component: ForgotPasswordComponent},
+  {path: 'reset-password/:token', component: ResetPasswordComponent},
+  {path: 'create-password/:token', component: CreatePasswordComponent},
+  {path: 'confirm-email/:token', component: ConfirmEmailComponent},
+  {path: 'oauth/callback/:provider', component: SocialCallbackComponent},
+  {path: 'oauth/connect/:provider', component: SocialConnectComponent},
   {
     path: 'dashboard',
     component: DashboardLayoutComponent,
@@ -56,5 +31,5 @@ export const routes: Routes = [
     ],
   },
 
-  { path: '', redirectTo: '/dashboard', pathMatch: 'full'}
+  {path: '', redirectTo: '/dashboard', pathMatch: 'full'}
 ];

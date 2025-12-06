@@ -1,0 +1,65 @@
+import {TemplateRef} from '@angular/core';
+import {HttpContextToken} from '@angular/common/http';
+
+type Primitive = string | number | boolean;
+export type FormValueChange = (value: Primitive) => void;
+
+export interface FormField {
+  label: string;
+  name: string;
+  placeholder: string;
+  type: string;
+  required?: boolean;
+  validators?: any;
+  value: Primitive;
+  valueChange?: FormValueChange;
+  classes: string;
+  matchWith?: string;
+  minValue?: string;
+  maxValue?: string;
+  visibleIf?: () => boolean;
+  multiple?: boolean;
+  disabled?: boolean;
+  hint?: string;
+  error?: boolean;
+  allowPasswordToggle?: boolean;
+  wrapperClasses?: string;
+  inputClasses?: string;
+}
+
+export interface FormSubmit {
+  label: string;
+  labelLoading?: string;
+  icon: string;
+  iconPosition: 'start' | 'end';
+  labelSuccess: string;
+  labelError: string;
+}
+
+export type FormLayoutContent = TemplateRef<unknown> | string | null | undefined;
+
+export interface AngularFormObject {
+  fields: FormField[];
+  recaptcha: boolean;
+  submit: FormSubmit;
+  headerContent?: FormLayoutContent;
+  footerContent?: FormLayoutContent;
+}
+
+export const FORM_ERROR_KEYS = {
+  signIn: 'auth-signin',
+  signUp: 'auth-signup',
+  forgotPassword: 'auth-forgot-password',
+  resetPassword: 'auth-reset-password',
+  createPassword: 'auth-create-password',
+  twoStepVerification: 'auth-two-step',
+  twoFactorEmail: 'account-2fa-email',
+  twoFactorGoogle: 'account-2fa-google',
+  twoFactorDisable: 'account-2fa-disable',
+  changePassword: 'account-change-password',
+  accountFullName: 'account-fullname',
+  accountChangeEmail: 'account-change-email',
+} as const;
+
+export type FormErrorKey = typeof FORM_ERROR_KEYS[keyof typeof FORM_ERROR_KEYS];
+export const FORM_ERROR_CONTEXT = new HttpContextToken<string | null>(() => null);

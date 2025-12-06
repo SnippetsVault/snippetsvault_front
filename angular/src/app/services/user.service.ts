@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject, Observable, of, finalize, shareReplay, tap} from 'rxjs';
-import {UserAccount} from '../models/user-account.model';
+import {UserAccount} from '../models/user.model';
 import {LanguageCode, TranslationService} from './translation.service';
 
 @Injectable({providedIn: 'root'})

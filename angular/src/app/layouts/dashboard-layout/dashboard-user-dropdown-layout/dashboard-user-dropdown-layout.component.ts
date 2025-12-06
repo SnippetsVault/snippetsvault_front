@@ -9,7 +9,7 @@ import {AuthService} from '../../../services/auth.service';
 import {TokenStorageService} from '../../../services/token-storage.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {ModalComponent} from '../../../components/modal/modal.component';
-import {UserAccount} from '../../../models/user-account.model';
+import {UserAccount} from '../../../models/user.model';
 import {environment} from '../../../../environments/environment';
 
 @Component({

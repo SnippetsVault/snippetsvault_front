@@ -2,12 +2,12 @@ import {CommonModule} from '@angular/common';
 import {Component, EventEmitter, Input, Output, TemplateRef} from '@angular/core';
 import {FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {SafeHtml, DomSanitizer} from '@angular/platform-browser';
-import {LabelComponent} from '../../components/form/label/label.component';
-import {InputFieldComponent} from '../../components/form/input/input-field.component';
-import {CheckboxComponent} from '../../components/form/input/checkbox.component';
+import {LabelComponent} from '../../components/label/label.component';
+import {InputFieldComponent} from '../../components/input/input-field.component';
+import {CheckboxComponent} from '../../components/input/checkbox.component';
 import {ButtonComponent} from '../../components/button/button.component';
 import {TranslatePipe} from '../../pipe/translate.pipe';
-import {AngularFormObject, FormField, FormLayoutContent} from '../../models/form-layout.models';
+import {AngularFormObject, FormField, FormLayoutContent} from '../../models/form.model';
 import {FormSubmitStatus} from '../../services/response.service';
 
 @Component({
@@ -46,7 +46,7 @@ export class FormLayoutComponent {
   fieldVisible(field: FormField): boolean {
     if (!field.visibleIf) return true;
     try {
-      return !!field.visibleIf();
+      return field.visibleIf();
     } catch {
       return false;
     }

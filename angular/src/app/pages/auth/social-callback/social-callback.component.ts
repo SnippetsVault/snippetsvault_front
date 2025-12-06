@@ -1,18 +1,37 @@
-
-import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import {
+  Component,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import {ActivatedRoute, Router, RouterModule} from '@angular/router';
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
-import {OtpFormComponent} from '../../../components/form/auth/otp-form/otp-form.component';
 import {TokenStorageService} from '../../../services/token-storage.service';
-import {SocialProvider} from '../../../services/auth.service';
+import {SocialProvider, AuthService} from '../../../services/auth.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
+import {NgOtpInputComponent, NgOtpInputModule} from 'ng-otp-input';
+import {LabelComponent} from '../../../components/label/label.component';
+import {InputFieldComponent} from '../../../components/input/input-field.component';
+import {ButtonComponent} from '../../../components/button/button.component';
+import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
+import {FormErrorService} from '../../../services/form-error.service';
+import {RecaptchaService} from '../../../services/recaptcha.service';
+import {ResponseService} from '../../../services/response.service';
+import {CommonModule, NgClass} from '@angular/common';
+import {OtpFormHandler, OtpMode} from '../shared/otp-form.handler';
 
 @Component({
   selector: 'app-social-callback',
   imports: [
+    CommonModule,
     AuthLayoutComponent,
-    OtpFormComponent,
+    RouterModule,
     TranslatePipe,
+    NgOtpInputModule,
+    LabelComponent,
+    InputFieldComponent,
+    ButtonComponent,
+    ReactiveFormsModule,
+    NgClass,
   ],
   templateUrl: './social-callback.component.html',
   styles: ``
@@ -23,12 +42,36 @@ export class SocialCallbackComponent implements OnInit {
   twoFactorRequired = false;
   twoFactorProvider = '';
   challenge = '';
+  private activeProvider: SocialProvider | '' = '';
+  private otpHandler: OtpFormHandler;
+  @ViewChild(NgOtpInputComponent) set otpInput(component: NgOtpInputComponent | undefined) {
+    this.otpHandler.setOtpInput(component);
+  }
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private tokenStorage: TokenStorageService,
-  ) {}
+    private authService: AuthService,
+    fb: FormBuilder,
+    formErrorService: FormErrorService,
+    recaptchaService: RecaptchaService,
+    responseService: ResponseService,
+  ) {
+    this.otpHandler = new OtpFormHandler(
+      {
+        fb,
+        formErrorService,
+        recaptchaService,
+        responseService,
+      },
+      {
+        preparePayload: (payload) => this.prepareOtpPayload(payload),
+        sendRequest: (payload) => this.sendOtpRequest(payload),
+        handleVerified: (response) => this.handleOtpVerified(response),
+      },
+    );
+  }
 
   ngOnInit(): void {
     const providerParam = this.route.snapshot.paramMap.get('provider');
@@ -41,8 +84,70 @@ export class SocialCallbackComponent implements OnInit {
     this.handleCallback();
   }
 
-  handleOtpVerified(response: any) {
-    this.clearStoredChallenge();
+  get otpForm() {
+    return this.otpHandler.otpForm;
+  }
+
+  get otpMode(): OtpMode {
+    return this.otpHandler.otpMode;
+  }
+
+  get otpErrorMessage$() {
+    return this.otpHandler.otpErrorMessage$;
+  }
+
+  get otpStatus$() {
+    return this.otpHandler.otpStatus$;
+  }
+
+  get otpIsSubmitting() {
+    return this.otpHandler.otpIsSubmitting;
+  }
+
+  get otpConfig() {
+    return this.otpHandler.otpConfig;
+  }
+
+  switchOtpMode(mode: OtpMode) {
+    this.otpHandler.switchOtpMode(mode);
+  }
+
+  onOtpChange(value: string) {
+    this.otpHandler.onOtpChange(value);
+  }
+
+  otpHasError(controlName: string) {
+    return this.otpHandler.otpHasError(controlName);
+  }
+
+  otpErrorFor(controlName: string) {
+    return this.otpHandler.otpErrorFor(controlName);
+  }
+
+  handleOtpSubmit() {
+    return this.otpHandler.handleOtpSubmit();
+  }
+
+  private prepareOtpPayload(payload: any): boolean {
+    if (!this.twoFactorRequired) {
+      return false;
+    }
+    const provider = this.assertProvider(this.twoFactorProvider || this.provider);
+    if (!provider || !this.challenge) {
+      return false;
+    }
+    payload.challenge = this.challenge;
+    this.activeProvider = provider;
+    return true;
+  }
+
+  private sendOtpRequest(payload: any) {
+    const provider = this.activeProvider;
+    return this.authService.verifyProviderTwoStep(provider as SocialProvider, payload, this.otpHandler.otpFormErrorKey);
+  }
+
+  private handleOtpVerified(response: any): void {
+    this.activeProvider = '';
     this.handleAuthSuccess(response);
   }
 
@@ -167,5 +272,12 @@ export class SocialCallbackComponent implements OnInit {
 
   private isSupportedProvider(value: string): value is SocialProvider {
     return value === 'google' || value === 'github' || value === 'gitlab';
+  }
+
+  private assertProvider(value: string): SocialProvider | '' {
+    if (value === 'google' || value === 'github' || value === 'gitlab') {
+      return value;
+    }
+    return '';
   }
 }

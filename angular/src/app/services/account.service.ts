@@ -2,10 +2,9 @@ import {Injectable} from '@angular/core';
 import {HttpClient, HttpContext} from '@angular/common/http';
 import {Observable, finalize, of, shareReplay, tap} from 'rxjs';
 import {environment} from '../../environments/environment';
-import {UserAccount} from '../models/user-account.model';
+import {UserAccount} from '../models/user.model';
 import {UserService} from './user.service';
-import {FORM_ERROR_CONTEXT} from '../models/http-context-tokens';
-import {FormErrorKey} from '../models/form-layout.models';
+import {FORM_ERROR_CONTEXT, FormErrorKey} from '../models/form.model';
 import {LanguageCode} from './translation.service';
 
 @Injectable({providedIn: 'root'})

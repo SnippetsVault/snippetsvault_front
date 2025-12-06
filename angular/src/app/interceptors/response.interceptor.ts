@@ -3,7 +3,7 @@ import {inject} from '@angular/core';
 import {tap} from 'rxjs/operators';
 import {ResponseService} from '../services/response.service';
 import {environment} from '../../environments/environment';
-import {FORM_ERROR_CONTEXT} from '../models/http-context-tokens';
+import {FORM_ERROR_CONTEXT} from '../models/form.model';
 
 const isBackendRequest = (url: string) => url.startsWith(environment.backendBaseUrl);
 const isI18nRequest = (url: string) => url.includes('/i18n/');

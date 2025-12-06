@@ -10,7 +10,7 @@ import {
   DashboardLanguageDropdownLayoutComponent
 } from '../dashboard-language-dropdown-layout/dashboard-language-dropdown-layout.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
-import {UserAccount} from '../../../models/user-account.model';
+import {UserAccount} from '../../../models/user.model';
 import {LayoutService} from '../../../services/layout.service';
 
 @Component({

@@ -1,3 +1,100 @@
 <app-auth-layout>
-  <app-otp-form class="flex flex-col flex-1 w-full lg:w-1/2"/>
+  <div class="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
+    <div class="mb-5 sm:mb-8">
+      <h1 class="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
+        {{ 'auth.twoStepVerification.title' | translate }}
+      </h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        {{ 'auth.twoStepVerification.subtitle' | translate }}
+      </p>
+    </div>
+
+    <form [formGroup]="otpForm" (ngSubmit)="handleOtpSubmit()">
+      <div class="space-y-4">
+        <div class="flex gap-2">
+          <button type="button"
+                  class="flex-1 px-3 py-2 text-sm font-semibold rounded-lg border transition"
+                  [ngClass]="otpMode === 'code'
+                    ? 'border-brand-300 bg-brand-50 text-brand-700 dark:border-brand-700 dark:bg-brand-500/15 dark:text-brand-100'
+                    : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800/70'"
+                  (click)="switchOtpMode('code')">
+            {{ 'auth.twoStepVerification.codeTab' | translate }}
+          </button>
+          <button type="button"
+                  class="flex-1 px-3 py-2 text-sm font-semibold rounded-lg border transition"
+                  [ngClass]="otpMode === 'backup'
+                    ? 'border-brand-300 bg-brand-50 text-brand-700 dark:border-brand-700 dark:bg-brand-500/15 dark:text-brand-100'
+                    : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800/70'"
+                  (click)="switchOtpMode('backup')">
+            {{ 'auth.twoStepVerification.backupTab' | translate }}
+          </button>
+        </div>
+
+        @if (otpMode === 'code') {
+          <div>
+            <app-label>{{ 'auth.twoStepVerification.codeLabel' | translate }}</app-label>
+            <div class="flex gap-2 sm:gap-4"
+                 [ngClass]="{
+                   'ring-2 ring-error-200 ring-offset-2 ring-offset-white dark:ring-offset-gray-900': otpHasError('code')
+                 }">
+              <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="otpConfig"></ng-otp-input>
+            </div>
+            @if (otpHasError('code')) {
+              <p class="mt-2 text-xs text-error-600">{{ otpErrorFor('code') }}</p>
+            }
+          </div>
+        } @else {
+          <div class="space-y-2">
+            <app-label>{{ 'auth.twoStepVerification.backupLabel' | translate }}</app-label>
+            <app-input-field
+              type="text"
+              [value]="otpForm.get('backup_code')?.value"
+              (valueChange)="otpForm.get('backup_code')?.setValue($event)"
+              name="backup_code"
+              class="form-input"
+              [placeholder]="'auth.twoStepVerification.backupPlaceholder' | translate"
+              [error]="otpHasError('backup_code')"
+              [hint]="otpErrorFor('backup_code') || ''"
+            />
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ 'auth.twoStepVerification.backupHint' | translate }}</p>
+          </div>
+        }
+
+        @if ((otpErrorMessage$ | async); as submitError) {
+          <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ submitError }}</p>
+        }
+
+        <app-button
+          className="w-full flex items-center justify-center gap-2"
+          size="sm"
+          [disabled]="otpIsSubmitting"
+          [status]="otpStatus$ | async"
+          (btnClick)="handleOtpSubmit()"
+        >
+          @if (otpIsSubmitting) {
+            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          }
+          <span>
+            {{ otpIsSubmitting
+              ? ('auth.twoStepVerification.submitting' | translate)
+              : (otpMode === 'backup'
+                  ? ('auth.twoStepVerification.verifyBackupCta' | translate)
+                  : ('auth.twoStepVerification.verifyCta' | translate)) }}
+          </span>
+        </app-button>
+      </div>
+    </form>
+
+    <div class="mt-5">
+      <p class="inline-block text-left font-normal text-sm text-gray-500 dark:text-gray-400">
+        {{ 'auth.twoStepVerification.missingCode' | translate }}
+        <a routerLink="/signin" class="text-brand-500 hover:text-brand-600 dark:text-brand-400">
+          {{ 'auth.twoStepVerification.resend' | translate }}
+        </a>
+      </p>
+    </div>
+  </div>
 </app-auth-layout>
