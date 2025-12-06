@@ -1,6 +1,8 @@
 import {CommonModule} from '@angular/common';
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 
+export type ButtonStatus = 'success' | 'error' | null;
+
 @Component({
   selector: 'app-button',
   imports: [
@@ -15,9 +17,11 @@ export class ButtonComponent {
   @Input() size: 'sm' | 'md' = 'md';
   @Input() variant: 'primary' | 'outline' = 'primary';
   @Input() disabled = false;
+  @Input() buttonType: 'button' | 'submit' | 'reset' = 'button';
   @Input() className = '';
   @Input() startIcon?: string;
   @Input() endIcon?: string;
+  @Input() status: ButtonStatus = null;
 
   @Output() btnClick = new EventEmitter<Event>();
 
@@ -31,6 +35,20 @@ export class ButtonComponent {
     return this.variant === 'primary'
       ? 'btn-custom-primary'
       : 'btn-custom-secondary';
+  }
+
+  get statusClass(): string {
+    if (this.status === 'success') {
+      return 'btn-custom-success';
+    }
+    if (this.status === 'error') {
+      return 'btn-custom-danger';
+    }
+    return '';
+  }
+
+  get buttonClasses(): string {
+    return [this.variantClasses, this.statusClass, this.sizeClasses, this.className].filter((cls) => !!cls).join(' ');
   }
 
   onClick(event: Event) {

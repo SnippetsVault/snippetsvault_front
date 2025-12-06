@@ -195,9 +195,12 @@
               <p class="text-sm font-medium text-error-600" role="alert">{{ passwordError }}</p>
             }
             <div class="flex items-center justify-end gap-3">
-              <button type="submit"
-                      class="btn-custom-primary inline-flex items-center justify-center gap-2"
-                      [disabled]="loadingAction === 'password' || passwordForm.invalid">
+              <app-button
+                buttonType="submit"
+                className="inline-flex items-center justify-center gap-2"
+                [disabled]="loadingAction === 'password' || passwordForm.invalid"
+                [status]="passwordFormStatus$ | async"
+              >
                 @if (loadingAction === 'password') {
                   <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -209,7 +212,7 @@
                     ? ('account.security.change.submitting' | translate)
                     : ('account.security.change.submit' | translate) }}
                 </span>
-              </button>
+              </app-button>
             </div>
           </form>
         } @else {
@@ -430,9 +433,12 @@
       @if ((fullNameFormError$ | async); as fullNameError) {
         <p class="text-sm font-medium text-error-600" role="alert">{{ fullNameError }}</p>
       }
-      <button type="submit"
-              class="w-full btn-custom-primary inline-flex items-center justify-center gap-2"
-              [disabled]="loadingAction === 'fullname' || fullNameForm.invalid">
+      <app-button
+        buttonType="submit"
+        className="w-full inline-flex items-center justify-center gap-2"
+        [disabled]="loadingAction === 'fullname' || fullNameForm.invalid"
+        [status]="fullNameFormStatus$ | async"
+      >
         @if (loadingAction === 'fullname') {
           <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -444,7 +450,7 @@
             ? ('account.modals.fullName.submitting' | translate)
             : ('account.modals.fullName.submit' | translate) }}
         </span>
-      </button>
+      </app-button>
     </form>
   </div>
 </app-modal>
@@ -497,11 +503,14 @@
         <p class="text-sm font-medium text-error-600" role="alert">{{ emailChangeError }}</p>
       }
       <div class="space-y-2">
-        <button type="submit"
-                class="w-full btn-custom-primary inline-flex items-center justify-center gap-2"
-                [disabled]="loadingAction === 'email-change' || (emailChangeStep === 'form'
-                  ? emailChangeForm.get('newEmail')?.invalid
-                  : emailChangeForm.get('code')?.invalid)">
+        <app-button
+          buttonType="submit"
+          className="w-full inline-flex items-center justify-center gap-2"
+          [disabled]="loadingAction === 'email-change' || (emailChangeStep === 'form'
+            ? !!emailChangeForm.get('newEmail')?.invalid
+            : !!emailChangeForm.get('code')?.invalid)"
+          [status]="changeEmailFormStatus$ | async"
+        >
           @if (loadingAction === 'email-change') {
             <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -519,7 +528,7 @@
                   : ('account.modals.email.confirm' | translate))
             }}
           </span>
-        </button>
+        </app-button>
         @if (emailChangeStep === 'code') {
           <button type="button"
                   class="w-full btn-custom-secondary"
@@ -568,9 +577,12 @@
             @if ((emailFormError$ | async); as emailSubmitError) {
               <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailSubmitError }}</p>
             }
-            <button type="submit"
-                    class="w-full btn-custom-success inline-flex items-center justify-center gap-2"
-                    [disabled]="loadingAction === 'email' || emailForm.invalid">
+            <app-button
+              buttonType="submit"
+              className="w-full inline-flex items-center justify-center gap-2"
+              [disabled]="loadingAction === 'email' || emailForm.invalid"
+              [status]="emailFormStatus$ | async"
+            >
               @if (loadingAction === 'email') {
                 <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -582,7 +594,7 @@
                   ? ('account.auth.manage.email.submitting' | translate)
                   : ('account.auth.manage.email.confirm' | translate) }}
               </span>
-            </button>
+            </app-button>
           </form>
         } @else {
           <div class="mt-4 space-y-4">
@@ -641,9 +653,12 @@
               @if ((googleFormError$ | async); as googleSubmitError) {
                 <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleSubmitError }}</p>
               }
-              <button type="submit"
-                      class="w-full btn-custom-success inline-flex items-center justify-center gap-2"
-                      [disabled]="loadingAction === 'google' || googleForm.invalid">
+              <app-button
+                buttonType="submit"
+                className="w-full inline-flex items-center justify-center gap-2"
+                [disabled]="loadingAction === 'google' || googleForm.invalid"
+                [status]="googleFormStatus$ | async"
+              >
                 @if (loadingAction === 'google') {
                   <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -655,7 +670,7 @@
                     ? ('account.auth.manage.google.submitting' | translate)
                     : ('account.auth.manage.google.confirm' | translate) }}
                 </span>
-              </button>
+              </app-button>
             </form>
           </div>
         } @else {

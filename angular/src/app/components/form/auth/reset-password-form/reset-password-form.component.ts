@@ -9,7 +9,7 @@ import {TranslatePipe} from '../../../../pipe/translate.pipe';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
-import {ResponseService} from '../../../../services/response.service';
+import {FormSubmitStatus, ResponseService} from '../../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
 import {Observable} from 'rxjs';
 import {ButtonComponent} from '../../../button/button.component';
@@ -37,6 +37,7 @@ export class ResetPasswordFormComponent {
   form: FormGroup;
   readonly formErrorKey = FORM_ERROR_KEYS.resetPassword;
   formErrorMessage$: Observable<string | null>;
+  formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
 
   constructor(
@@ -49,6 +50,7 @@ export class ResetPasswordFormComponent {
     private router: Router,
   ) {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
+    this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
       password: ['', [Validators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
       confirmPassword: ['', [Validators.required, Validators.minLength(8)]],

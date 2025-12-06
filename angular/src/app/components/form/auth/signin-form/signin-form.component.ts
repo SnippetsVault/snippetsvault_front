@@ -15,7 +15,7 @@ import {Router} from '@angular/router';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
-import {ResponseService} from '../../../../services/response.service';
+import {FormSubmitStatus, ResponseService} from '../../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
 import {Observable} from 'rxjs';
 
@@ -44,6 +44,7 @@ export class SigninFormComponent {
   lastCredentials: {email: string; password: string} | null = null;
   readonly formErrorKey = FORM_ERROR_KEYS.signIn;
   formErrorMessage$: Observable<string | null>;
+  formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
 
   constructor(
@@ -57,6 +58,7 @@ export class SigninFormComponent {
     private responseService: ResponseService,
   ) {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
+    this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],

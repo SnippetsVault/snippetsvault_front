@@ -4,9 +4,12 @@ import {distinctUntilChanged, map} from 'rxjs/operators';
 import {NotificationService, NotificationVariant} from './notification.service';
 import {TranslationService} from './translation.service';
 
+export type FormSubmitStatus = 'success' | 'error';
+
 @Injectable({providedIn: 'root'})
 export class ResponseService {
   private formErrorsSubject = new BehaviorSubject<Record<string, string>>({});
+  private formStatusSubject = new BehaviorSubject<Record<string, FormSubmitStatus>>({});
 
   constructor(private notificationService: NotificationService,
               private translationService: TranslationService) {
@@ -15,6 +18,13 @@ export class ResponseService {
   formError$(formKey: string): Observable<string | null> {
     return this.formErrorsSubject.asObservable().pipe(
       map((errors) => errors[formKey] ?? null),
+      distinctUntilChanged()
+    );
+  }
+
+  formStatus$(formKey: string): Observable<FormSubmitStatus | null> {
+    return this.formStatusSubject.asObservable().pipe(
+      map((statuses) => statuses[formKey] ?? null),
       distinctUntilChanged()
     );
   }
@@ -36,6 +46,20 @@ export class ResponseService {
     const updated = {...this.formErrorsSubject.value};
     delete updated[formKey];
     this.formErrorsSubject.next(updated);
+  }
+
+  setFormStatus(formKey: string, status: FormSubmitStatus) {
+    this.formStatusSubject.next({
+      ...this.formStatusSubject.value,
+      [formKey]: status,
+    });
+  }
+
+  clearFormStatus(formKey: string) {
+    if (!(formKey in this.formStatusSubject.value)) return;
+    const updated = {...this.formStatusSubject.value};
+    delete updated[formKey];
+    this.formStatusSubject.next(updated);
   }
 
   notifySuccess(response: unknown, fallbackKey?: string) {

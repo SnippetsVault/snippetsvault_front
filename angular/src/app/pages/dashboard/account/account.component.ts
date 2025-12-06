@@ -14,8 +14,9 @@ import {ModalComponent} from '../../../components/modal/modal.component';
 import {NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/form/label/label.component';
 import {InputFieldComponent} from '../../../components/form/input/input-field.component';
+import {ButtonComponent} from '../../../components/button/button.component';
 import {BackupCodePdfService} from '../../../services/backup-code-pdf.service';
-import {ResponseService} from '../../../services/response.service';
+import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../models/form-error-keys';
 import {TokenStorageService} from '../../../services/token-storage.service';
 import {UserService} from '../../../services/user.service';
@@ -24,7 +25,7 @@ import {UserService} from '../../../services/user.service';
   selector: 'app-account',
   templateUrl: './account.component.html',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, InputFieldComponent],
+  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, InputFieldComponent, ButtonComponent],
 })
 export class AccountComponent {
   account$: Observable<UserAccount>;
@@ -56,6 +57,12 @@ export class AccountComponent {
   passwordFormError$: Observable<string | null>;
   fullNameFormError$: Observable<string | null>;
   changeEmailFormError$: Observable<string | null>;
+  emailFormStatus$: Observable<FormSubmitStatus | null>;
+  googleFormStatus$: Observable<FormSubmitStatus | null>;
+  disableFormStatus$: Observable<FormSubmitStatus | null>;
+  passwordFormStatus$: Observable<FormSubmitStatus | null>;
+  fullNameFormStatus$: Observable<FormSubmitStatus | null>;
+  changeEmailFormStatus$: Observable<FormSubmitStatus | null>;
   codeInputConfig: NgOtpInputConfig = {
     length: 6,
     inputClass: "dark:bg-dark-900 otp-input !h-[60px] !w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-center text-xl !font-semibold text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/60 dark:focus:border-brand-800"
@@ -79,6 +86,12 @@ export class AccountComponent {
     this.passwordFormError$ = this.responseService.formError$(this.passwordFormErrorKey);
     this.fullNameFormError$ = this.responseService.formError$(this.fullNameFormErrorKey);
     this.changeEmailFormError$ = this.responseService.formError$(this.changeEmailFormErrorKey);
+    this.emailFormStatus$ = this.responseService.formStatus$(this.emailFormErrorKey);
+    this.googleFormStatus$ = this.responseService.formStatus$(this.googleFormErrorKey);
+    this.disableFormStatus$ = this.responseService.formStatus$(this.disableFormErrorKey);
+    this.passwordFormStatus$ = this.responseService.formStatus$(this.passwordFormErrorKey);
+    this.fullNameFormStatus$ = this.responseService.formStatus$(this.fullNameFormErrorKey);
+    this.changeEmailFormStatus$ = this.responseService.formStatus$(this.changeEmailFormErrorKey);
     this.emailForm = this.fb.group({
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
@@ -371,7 +384,6 @@ export class AccountComponent {
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: () => {
-        this.closeFullNameModal();
         this.refreshAccount();
       },
       error: () => {},
@@ -489,7 +501,6 @@ export class AccountComponent {
   }
 
   private handleEmailChangeSuccess() {
-    this.closeEmailModal();
     this.tokenStorage.clearTokens();
     this.userService.setUser(null);
     this.router.navigate(['/signin']);

@@ -12,7 +12,7 @@ import {TranslationService} from '../../../../services/translation.service';
 import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
-import {ResponseService} from '../../../../services/response.service';
+import {FormSubmitStatus, ResponseService} from '../../../../services/response.service';
 import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
 import {Observable} from 'rxjs';
 import {ButtonComponent} from '../../../button/button.component';
@@ -41,6 +41,7 @@ export class SignupFormComponent {
   form: FormGroup;
   readonly formErrorKey = FORM_ERROR_KEYS.signUp;
   formErrorMessage$: Observable<string | null>;
+  formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
   get socialLinks() {
     return {
@@ -60,6 +61,7 @@ export class SignupFormComponent {
     private responseService: ResponseService,
   ) {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
+    this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
       firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
       lastName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
