@@ -28,12 +28,12 @@ import {Observable} from 'rxjs';
 })
 export class ForgotPasswordComponent implements AfterViewInit {
   form: FormGroup;
-  readonly formErrorKey = FORM_ERROR_KEYS.forgotPassword;
+  formErrorKey = FORM_ERROR_KEYS.forgotPassword;
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  private headerTemplate?: TemplateRef<unknown>;
-  @ViewChild('forgotHeader', {static: true}) forgotHeaderTpl?: TemplateRef<unknown>;
+  headerTemplate?: TemplateRef<unknown>;
+  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
 
   constructor(
     private fb: FormBuilder,
@@ -51,7 +51,7 @@ export class ForgotPasswordComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.forgotHeaderTpl ?? undefined;
+    this.headerTemplate = this.formHeaderTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -62,10 +62,10 @@ export class ForgotPasswordComponent implements AfterViewInit {
       submit: {
         label: 'auth.forgotPassword.cta',
         labelLoading: 'auth.forgotPassword.submitting',
-        icon: '',
-        iconPosition: 'end',
         labelSuccess: 'auth.forgotPassword.cta',
         labelError: 'auth.forgotPassword.cta',
+        icon: '',
+        iconPosition: 'end',
       },
       headerContent: this.headerTemplate,
     };

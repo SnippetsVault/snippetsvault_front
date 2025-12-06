@@ -23,7 +23,7 @@ import {NgOtpInputComponent, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/label/label.component';
 import {InputFieldComponent} from '../../../components/input/input-field.component';
 import {ButtonComponent} from '../../../components/button/button.component';
-import {OtpFormHandler, OtpMode} from '../shared/otp-form.handler';
+import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
 
 @Component({
   selector: 'app-sign-in',
@@ -49,16 +49,16 @@ export class SignInComponent implements AfterViewInit {
   twoFactorRequired = false;
   twoFactorProvider = '';
   lastCredentials: {email: string; password: string} | null = null;
-  readonly formErrorKey = FORM_ERROR_KEYS.signIn;
+  formErrorKey = FORM_ERROR_KEYS.signIn;
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  private headerTemplate?: TemplateRef<unknown>;
-  private footerTemplate?: TemplateRef<unknown>;
-  private otpHandler: OtpFormHandler;
+  headerTemplate?: TemplateRef<unknown>;
+  footerTemplate?: TemplateRef<unknown>;
+  private otpHandler: OtpController;
 
-  @ViewChild('signinHeader', {static: true}) signinHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('signinFooter', {static: true}) signinFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('formFooter', {static: true}) formFooterTpl?: TemplateRef<unknown>;
   @ViewChild(NgOtpInputComponent) set otpInput(component: NgOtpInputComponent | undefined) {
     this.otpHandler.setOtpInput(component);
   }
@@ -72,14 +72,9 @@ export class SignInComponent implements AfterViewInit {
     private recaptchaService: RecaptchaService,
     private responseService: ResponseService,
     private cdr: ChangeDetectorRef,
+    private otpService: OtpService,
   ) {
-    this.otpHandler = new OtpFormHandler(
-      {
-        fb,
-        formErrorService,
-        recaptchaService,
-        responseService,
-      },
+    this.otpHandler = this.otpService.createController(
       {
         recaptchaAction: 'signin',
         preparePayload: (payload) => this.prepareOtpPayload(payload),
@@ -97,8 +92,8 @@ export class SignInComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.signinHeaderTpl ?? undefined;
-    this.footerTemplate = this.signinFooterTpl ?? undefined;
+    this.headerTemplate = this.formHeaderTpl ?? undefined;
+    this.footerTemplate = this.formFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -109,10 +104,10 @@ export class SignInComponent implements AfterViewInit {
       submit: {
         label: 'auth.signin.cta',
         labelLoading: 'auth.signin.submitting',
-        icon: '',
-        iconPosition: 'end',
         labelSuccess: 'auth.signin.cta',
         labelError: 'auth.signin.cta',
+        icon: '',
+        iconPosition: 'end',
       },
       headerContent: this.headerTemplate,
       footerContent: this.footerTemplate,

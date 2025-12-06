@@ -12,12 +12,9 @@ import {NgOtpInputComponent, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/label/label.component';
 import {InputFieldComponent} from '../../../components/input/input-field.component';
 import {ButtonComponent} from '../../../components/button/button.component';
-import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
-import {FormErrorService} from '../../../services/form-error.service';
-import {RecaptchaService} from '../../../services/recaptcha.service';
-import {ResponseService} from '../../../services/response.service';
+import {ReactiveFormsModule} from '@angular/forms';
 import {CommonModule, NgClass} from '@angular/common';
-import {OtpFormHandler, OtpMode} from '../shared/otp-form.handler';
+import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
 
 @Component({
   selector: 'app-social-callback',
@@ -43,7 +40,7 @@ export class SocialCallbackComponent implements OnInit {
   twoFactorProvider = '';
   challenge = '';
   private activeProvider: SocialProvider | '' = '';
-  private otpHandler: OtpFormHandler;
+  private otpHandler: OtpController;
   @ViewChild(NgOtpInputComponent) set otpInput(component: NgOtpInputComponent | undefined) {
     this.otpHandler.setOtpInput(component);
   }
@@ -53,18 +50,9 @@ export class SocialCallbackComponent implements OnInit {
     private router: Router,
     private tokenStorage: TokenStorageService,
     private authService: AuthService,
-    fb: FormBuilder,
-    formErrorService: FormErrorService,
-    recaptchaService: RecaptchaService,
-    responseService: ResponseService,
+    private otpService: OtpService,
   ) {
-    this.otpHandler = new OtpFormHandler(
-      {
-        fb,
-        formErrorService,
-        recaptchaService,
-        responseService,
-      },
+    this.otpHandler = this.otpService.createController(
       {
         preparePayload: (payload) => this.prepareOtpPayload(payload),
         sendRequest: (payload) => this.sendOtpRequest(payload),

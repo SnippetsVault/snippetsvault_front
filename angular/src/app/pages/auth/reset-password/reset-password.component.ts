@@ -30,15 +30,15 @@ import {Observable} from 'rxjs';
 export class ResetPasswordComponent implements AfterViewInit {
   readonly token: string | null;
   form: FormGroup;
-  readonly formErrorKey = FORM_ERROR_KEYS.resetPassword;
+  formErrorKey = FORM_ERROR_KEYS.resetPassword;
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  private headerTemplate?: TemplateRef<unknown>;
-  private footerTemplate?: TemplateRef<unknown>;
+  headerTemplate?: TemplateRef<unknown>;
+  footerTemplate?: TemplateRef<unknown>;
 
-  @ViewChild('resetHeader', {static: true}) resetHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('resetFooter', {static: true}) resetFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('formFooter', {static: true}) formFooterTpl?: TemplateRef<unknown>;
 
   constructor(
     route: ActivatedRoute,
@@ -60,8 +60,8 @@ export class ResetPasswordComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.resetHeaderTpl ?? undefined;
-    this.footerTemplate = this.resetFooterTpl ?? undefined;
+    this.headerTemplate = this.formHeaderTpl ?? undefined;
+    this.footerTemplate = this.formFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -72,10 +72,10 @@ export class ResetPasswordComponent implements AfterViewInit {
       submit: {
         label: 'auth.resetPassword.cta',
         labelLoading: 'auth.resetPassword.submitting',
-        icon: '',
-        iconPosition: 'end',
         labelSuccess: 'auth.resetPassword.cta',
         labelError: 'auth.resetPassword.cta',
+        icon: '',
+        iconPosition: 'end',
       },
       headerContent: this.headerTemplate,
       footerContent: this.footerTemplate,

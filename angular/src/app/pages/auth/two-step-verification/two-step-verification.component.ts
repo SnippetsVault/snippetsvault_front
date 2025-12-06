@@ -8,12 +8,8 @@ import {LabelComponent} from '../../../components/label/label.component';
 import {InputFieldComponent} from '../../../components/input/input-field.component';
 import {ButtonComponent} from '../../../components/button/button.component';
 import {AuthService} from '../../../services/auth.service';
-import {FormErrorService} from '../../../services/form-error.service';
-import {RecaptchaService} from '../../../services/recaptcha.service';
-import {ResponseService} from '../../../services/response.service';
-import {FormBuilder} from '@angular/forms';
 import {CommonModule, NgClass} from '@angular/common';
-import {OtpFormHandler, OtpMode} from '../shared/otp-form.handler';
+import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
 
 @Component({
   selector: 'app-two-step-verification',
@@ -33,28 +29,19 @@ import {OtpFormHandler, OtpMode} from '../shared/otp-form.handler';
   styles: ``
 })
 export class TwoStepVerificationComponent {
-  private otpHandler: OtpFormHandler;
+  private otpHandler: OtpController;
   @ViewChild(NgOtpInputComponent) set otpInput(component: NgOtpInputComponent | undefined) {
     this.otpHandler.setOtpInput(component);
   }
 
   constructor(
-    fb: FormBuilder,
-    authService: AuthService,
-    formErrorService: FormErrorService,
-    recaptchaService: RecaptchaService,
-    responseService: ResponseService,
+    private authService: AuthService,
+    private otpService: OtpService,
   ) {
-    this.otpHandler = new OtpFormHandler(
-      {
-        fb,
-        formErrorService,
-        recaptchaService,
-        responseService,
-      },
+    this.otpHandler = this.otpService.createController(
       {
         preparePayload: () => true,
-        sendRequest: (payload) => authService.verifyTwoStep(payload, this.otpHandler.otpFormErrorKey),
+        sendRequest: (payload) => this.authService.verifyTwoStep(payload, this.otpHandler.otpFormErrorKey),
         handleVerified: () => {},
       },
     );

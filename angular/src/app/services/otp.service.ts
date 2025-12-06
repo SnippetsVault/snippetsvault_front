@@ -1,21 +1,44 @@
+import {Injectable} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {NgOtpInputComponent, NgOtpInputConfig} from 'ng-otp-input';
-import {FormErrorService} from '../../../services/form-error.service';
-import {RecaptchaService} from '../../../services/recaptcha.service';
-import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
 import {Observable} from 'rxjs';
-import {FORM_ERROR_KEYS} from '../../../models/form.model';
+import {FormErrorService} from './form-error.service';
+import {RecaptchaService} from './recaptcha.service';
+import {FormSubmitStatus, ResponseService} from './response.service';
+import {FORM_ERROR_KEYS} from '../models/form.model';
 
 export type OtpMode = 'code' | 'backup';
 
-export interface OtpFormHandlerCallbacks {
+export interface OtpControllerCallbacks {
   recaptchaAction?: string;
   preparePayload(payload: any): boolean;
   sendRequest(payload: any): Observable<any>;
   handleVerified(response: any): void;
 }
 
-export class OtpFormHandler {
+@Injectable({providedIn: 'root'})
+export class OtpService {
+  constructor(
+    private fb: FormBuilder,
+    private formErrorService: FormErrorService,
+    private recaptchaService: RecaptchaService,
+    private responseService: ResponseService,
+  ) {}
+
+  createController(callbacks: OtpControllerCallbacks): OtpController {
+    return new OtpController(
+      {
+        fb: this.fb,
+        formErrorService: this.formErrorService,
+        recaptchaService: this.recaptchaService,
+        responseService: this.responseService,
+      },
+      callbacks,
+    );
+  }
+}
+
+export class OtpController {
   readonly otpFormErrorKey = FORM_ERROR_KEYS.twoStepVerification;
   otpForm: FormGroup;
   otpMode: OtpMode = 'code';
@@ -36,7 +59,7 @@ export class OtpFormHandler {
       recaptchaService: RecaptchaService;
       responseService: ResponseService;
     },
-    private callbacks: OtpFormHandlerCallbacks,
+    private callbacks: OtpControllerCallbacks,
   ) {
     this.otpForm = this.deps.fb.group({
       code: ['', [Validators.required, Validators.minLength(6)]],

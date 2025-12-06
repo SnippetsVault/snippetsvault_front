@@ -14,7 +14,6 @@ export interface FormField {
   value: Primitive;
   valueChange?: FormValueChange;
   classes: string;
-  matchWith?: string;
   minValue?: string;
   maxValue?: string;
   visibleIf?: () => boolean;
@@ -30,10 +29,10 @@ export interface FormField {
 export interface FormSubmit {
   label: string;
   labelLoading?: string;
-  icon: string;
-  iconPosition: 'start' | 'end';
   labelSuccess: string;
   labelError: string;
+  icon: string;
+  iconPosition: 'start' | 'end';
 }
 
 export type FormLayoutContent = TemplateRef<unknown> | string | null | undefined;

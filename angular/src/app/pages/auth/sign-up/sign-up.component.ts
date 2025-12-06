@@ -38,15 +38,15 @@ export class SignUpComponent implements AfterViewInit {
   emailSent = false;
   submittedEmail = '';
   form: FormGroup;
-  readonly formErrorKey = FORM_ERROR_KEYS.signUp;
+  formErrorKey = FORM_ERROR_KEYS.signUp;
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  private headerTemplate?: TemplateRef<unknown>;
-  private footerTemplate?: TemplateRef<unknown>;
+  headerTemplate?: TemplateRef<unknown>;
+  footerTemplate?: TemplateRef<unknown>;
 
-  @ViewChild('signupHeader', {static: true}) signupHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('signupFooter', {static: true}) signupFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('formFooter', {static: true}) formFooterTpl?: TemplateRef<unknown>;
 
   constructor(
     private fb: FormBuilder,
@@ -70,8 +70,8 @@ export class SignUpComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.signupHeaderTpl ?? undefined;
-    this.footerTemplate = this.signupFooterTpl ?? undefined;
+    this.headerTemplate = this.formHeaderTpl ?? undefined;
+    this.footerTemplate = this.formFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -82,10 +82,10 @@ export class SignUpComponent implements AfterViewInit {
       submit: {
         label: 'auth.signup.cta',
         labelLoading: 'auth.signup.submitting',
-        icon: '',
-        iconPosition: 'end',
         labelSuccess: 'auth.signup.cta',
         labelError: 'auth.signup.cta',
+        icon: '',
+        iconPosition: 'end',
       },
       headerContent: this.headerTemplate,
       footerContent: this.footerTemplate,

@@ -29,13 +29,13 @@ import {Observable} from 'rxjs';
 export class CreatePasswordComponent implements AfterViewInit {
   readonly token: string | null;
   form: FormGroup;
-  readonly formErrorKey = FORM_ERROR_KEYS.createPassword;
+  formErrorKey = FORM_ERROR_KEYS.createPassword;
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  private headerTemplate?: TemplateRef<unknown>;
+  headerTemplate?: TemplateRef<unknown>;
 
-  @ViewChild('createPasswordHeader', {static: true}) createPasswordHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
 
   constructor(
     route: ActivatedRoute,
@@ -57,7 +57,7 @@ export class CreatePasswordComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.createPasswordHeaderTpl ?? undefined;
+    this.headerTemplate = this.formHeaderTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -68,10 +68,10 @@ export class CreatePasswordComponent implements AfterViewInit {
       submit: {
         label: 'auth.createPassword.cta',
         labelLoading: 'auth.createPassword.submitting',
-        icon: '',
-        iconPosition: 'end',
         labelSuccess: 'auth.createPassword.cta',
         labelError: 'auth.createPassword.cta',
+        icon: '',
+        iconPosition: 'end',
       },
       headerContent: this.headerTemplate,
     };

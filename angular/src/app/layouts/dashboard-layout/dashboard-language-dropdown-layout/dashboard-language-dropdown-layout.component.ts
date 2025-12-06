@@ -26,7 +26,7 @@ export class DashboardLanguageDropdownLayoutComponent implements OnDestroy {
 
   constructor(
     private translationService: TranslationService,
-    private headerDropdownService: HeaderDropdownService,
+    headerDropdownService: HeaderDropdownService,
     private accountService: AccountService,
     private userService: UserService
   ) {

@@ -17,7 +17,7 @@ export class DashboardNotificationDropdownLayoutComponent implements OnDestroy {
   notifying = true;
   private dropdownSub?: Subscription;
 
-  constructor(private headerDropdownService: HeaderDropdownService) {
+  constructor(headerDropdownService: HeaderDropdownService) {
     this.dropdownSub = this.headerDropdownService.currentOpen$.subscribe((open) => {
       this.isOpen = open === 'notification';
     });
