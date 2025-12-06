@@ -1,0 +1,101 @@
+<form class="space-y-5" [formGroup]="formGroup" (ngSubmit)="onSubmit($event)">
+  @if (formObject.headerContent; as headerContent) {
+    @if (templateFrom(headerContent); as headerTemplate) {
+      <ng-container *ngTemplateOutlet="headerTemplate"></ng-container>
+    } @else {
+      <div class="space-y-4" [innerHTML]="htmlFrom(headerContent)"></div>
+    }
+  }
+
+  <div class="space-y-5">
+    @for (field of formObject.fields; track field.name) {
+      @if (fieldVisible(field)) {
+        <div [ngClass]="field.classes">
+          @switch (field.type) {
+            @case ('checkbox') {
+              <div class="flex items-center gap-3">
+                <app-checkbox
+                  [label]="field.label | translate"
+                  [checked]="checkboxValue(field)"
+                  (checkedChange)="field.valueChange?.($event)"
+                  [disabled]="field.disabled ?? false"
+                  [className]="field.inputClasses || ''"
+                />
+              </div>
+            }
+            @default {
+              <div [ngClass]="field.wrapperClasses || ''">
+                <app-label>
+                  {{ field.label | translate }}
+                  @if (field.required) {
+                    <span class="text-error-500">*</span>
+                  }
+                </app-label>
+                <div class="relative">
+                  <app-input-field
+                    [type]="fieldType(field)"
+                    [name]="field.name"
+                    [placeholder]="field.placeholder | translate"
+                    [value]="inputValue(field)"
+                    (valueChange)="field.valueChange?.($event)"
+                    [min]="field.minValue"
+                    [max]="field.maxValue"
+                    [disabled]="field.disabled ?? false"
+                    [error]="field.error"
+                    [hint]="field.hint"
+                    [className]="field.inputClasses || ''"
+                  />
+                  @if (field.allowPasswordToggle) {
+                    <button
+                      type="button"
+                      class="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+                      (click)="toggleFieldVisibility(field)"
+                    >
+                      @if (passwordVisible(field.name)) {
+                        <i class="mdi mdi-eye-off-outline mdi-18px text-gray-500 dark:text-gray-400"></i>
+                      } @else {
+                        <i class="mdi mdi-eye-outline mdi-18px text-gray-500 dark:text-gray-400"></i>
+                      }
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          }
+        </div>
+      }
+    }
+  </div>
+
+  @if (formObject.footerContent; as footerContent) {
+    @if (templateFrom(footerContent); as footerTemplate) {
+      <ng-container *ngTemplateOutlet="footerTemplate"></ng-container>
+    } @else {
+      <div class="space-y-4" [innerHTML]="htmlFrom(footerContent)"></div>
+    }
+  }
+
+  @if (submitError) {
+    <p class="text-sm font-medium text-error-600" role="alert">{{ submitError }}</p>
+  }
+
+  <app-button
+    className="w-full flex items-center justify-center gap-2"
+    size="sm"
+    [disabled]="disableSubmit || isSubmitting"
+    [status]="submitStatus"
+    [startIcon]="buttonStartIcon()"
+    [endIcon]="buttonEndIcon()"
+    buttonType="submit"
+  >
+    @if (isSubmitting) {
+      <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      </svg>
+    }
+    <span>
+      {{ buttonLabelKey() | translate }}
+    </span>
+  </app-button>
+</form>

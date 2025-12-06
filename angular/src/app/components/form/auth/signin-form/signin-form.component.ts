@@ -1,10 +1,7 @@
 
-import {Component} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, TemplateRef, ViewChild} from '@angular/core';
 import {AsyncPipe} from '@angular/common';
-import {LabelComponent} from '../../label/label.component';
 import {CheckboxComponent} from '../../input/checkbox.component';
-import {ButtonComponent} from '../../../button/button.component';
-import {InputFieldComponent} from '../../input/input-field.component';
 import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthService, SocialProvider} from '../../../../services/auth.service';
@@ -16,28 +13,26 @@ import {FormErrorService} from '../../../../services/form-error.service';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
 import {FormSubmitStatus, ResponseService} from '../../../../services/response.service';
-import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
+import {FORM_ERROR_KEYS} from '../../../../models/form-layout.models';
 import {Observable} from 'rxjs';
+import {FormLayoutComponent} from '../../../../layouts/form-layout/form-layout.component';
+import {AngularFormObject, FormField} from '../../../../models/form-layout.models';
 
 @Component({
   selector: 'app-signin-form',
   imports: [
     AsyncPipe,
-    LabelComponent,
     CheckboxComponent,
-    ButtonComponent,
-    InputFieldComponent,
     RouterModule,
     ReactiveFormsModule,
     TranslatePipe,
-    OtpFormComponent
-],
+    OtpFormComponent,
+    FormLayoutComponent,
+  ],
   templateUrl: './signin-form.component.html',
   styles: ``
 })
-export class SigninFormComponent {
-
-  showPassword = false;
+export class SigninFormComponent implements AfterViewInit {
   form: FormGroup;
   twoFactorRequired = false;
   twoFactorProvider = '';
@@ -46,6 +41,11 @@ export class SigninFormComponent {
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
+  private headerTemplate?: TemplateRef<unknown>;
+  private footerTemplate?: TemplateRef<unknown>;
+
+  @ViewChild('signinHeader', {static: true}) signinHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('signinFooter', {static: true}) signinFooterTpl?: TemplateRef<unknown>;
 
   constructor(
     private fb: FormBuilder,
@@ -56,6 +56,7 @@ export class SigninFormComponent {
     private recaptchaService: RecaptchaService,
     private loadingService: LoadingService,
     private responseService: ResponseService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
@@ -66,8 +67,27 @@ export class SigninFormComponent {
     });
   }
 
-  togglePasswordVisibility() {
-    this.showPassword = !this.showPassword;
+  ngAfterViewInit() {
+    this.headerTemplate = this.signinHeaderTpl ?? undefined;
+    this.footerTemplate = this.signinFooterTpl ?? undefined;
+    this.cdr.detectChanges();
+  }
+
+  get formObject(): AngularFormObject {
+    return {
+      fields: this.buildFields(),
+      recaptcha: true,
+      submit: {
+        label: 'auth.signin.cta',
+        labelLoading: 'auth.signin.submitting',
+        icon: '',
+        iconPosition: 'end',
+        labelSuccess: 'auth.signin.cta',
+        labelError: 'auth.signin.cta',
+      },
+      headerContent: this.headerTemplate,
+      footerContent: this.footerTemplate,
+    };
   }
 
   get socialLinks() {
@@ -149,7 +169,6 @@ export class SigninFormComponent {
       password: '',
       remember: false,
     });
-    this.showPassword = false;
   }
 
   private getSocialRoute(provider: SocialProvider): string {
@@ -162,5 +181,37 @@ export class SigninFormComponent {
 
   errorFor(controlName: string): string | undefined {
     return this.formErrorService.firstError(this.form.get(controlName));
+  }
+
+  private buildFields(): FormField[] {
+    return [
+      {
+        label: 'auth.form.email',
+        name: 'email',
+        placeholder: 'auth.form.placeholder.emailExample',
+        type: 'email',
+        required: true,
+        value: this.form.get('email')?.value || '',
+        valueChange: (value) => this.form.get('email')?.setValue(value),
+        classes: 'space-y-1',
+        inputClasses: 'form-input',
+        error: this.hasError('email'),
+        hint: this.errorFor('email'),
+      },
+      {
+        label: 'auth.form.password',
+        name: 'password',
+        placeholder: 'auth.form.placeholder.password',
+        type: 'password',
+        required: true,
+        value: this.form.get('password')?.value || '',
+        valueChange: (value) => this.form.get('password')?.setValue(value),
+        classes: 'space-y-1',
+        inputClasses: 'form-input',
+        error: this.hasError('password'),
+        hint: this.errorFor('password'),
+        allowPasswordToggle: true,
+      },
+    ];
   }
 }

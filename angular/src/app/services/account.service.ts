@@ -5,7 +5,7 @@ import {environment} from '../../environments/environment';
 import {UserAccount} from '../models/user-account.model';
 import {UserService} from './user.service';
 import {FORM_ERROR_CONTEXT} from '../models/http-context-tokens';
-import {FormErrorKey} from '../models/form-error-keys';
+import {FormErrorKey} from '../models/form-layout.models';
 import {LanguageCode} from './translation.service';
 
 @Injectable({providedIn: 'root'})

@@ -17,7 +17,7 @@ import {InputFieldComponent} from '../../../components/form/input/input-field.co
 import {ButtonComponent} from '../../../components/button/button.component';
 import {BackupCodePdfService} from '../../../services/backup-code-pdf.service';
 import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
-import {FORM_ERROR_KEYS} from '../../../models/form-error-keys';
+import {FORM_ERROR_KEYS} from '../../../models/form-layout.models';
 import {TokenStorageService} from '../../../services/token-storage.service';
 import {UserService} from '../../../services/user.service';
 

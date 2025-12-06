@@ -11,7 +11,7 @@ import {InputFieldComponent} from '../../input/input-field.component';
 import {RecaptchaService} from '../../../../services/recaptcha.service';
 import {LoadingService} from '../../../../services/loading.service';
 import {FormSubmitStatus, ResponseService} from '../../../../services/response.service';
-import {FORM_ERROR_KEYS} from '../../../../models/form-error-keys';
+import {FORM_ERROR_KEYS} from '../../../../models/form-layout.models';
 import {Observable} from 'rxjs';
 import {ButtonComponent} from '../../../button/button.component';
 
