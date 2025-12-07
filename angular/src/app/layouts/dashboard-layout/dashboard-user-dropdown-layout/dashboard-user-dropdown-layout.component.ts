@@ -72,7 +72,7 @@ export class DashboardUserDropdownLayoutComponent implements OnDestroy {
   get avatarUrl(): string {
     const avatar = this.user?.avatar;
     if (!avatar) {
-      return '/images/user/owner.png';
+      return '/images/user/owner.webp';
     }
 
     const isAbsolute = avatar.startsWith('http://') || avatar.startsWith('https://');

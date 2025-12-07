@@ -126,7 +126,7 @@ export class AccountComponent {
   avatarUrl(account: UserAccount): string {
     const avatar = account?.avatar;
     if (!avatar) {
-      return '/images/user/owner.png';
+      return '/images/user/owner.webp';
     }
 
     const isAbsolute = avatar.startsWith('http://') || avatar.startsWith('https://');
