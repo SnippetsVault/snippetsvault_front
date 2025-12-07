@@ -35,18 +35,16 @@ import {Observable} from 'rxjs';
   styles: ``
 })
 export class SignUpComponent implements AfterViewInit {
-  emailSent = false;
-  submittedEmail = '';
   form: FormGroup;
   formErrorKey = FORM_ERROR_KEYS.signUp;
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  headerTemplate?: TemplateRef<unknown>;
-  footerTemplate?: TemplateRef<unknown>;
+  private signUpHeaderTemplate?: TemplateRef<unknown>;
+  private signUpFooterTemplate?: TemplateRef<unknown>;
 
-  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('formFooter', {static: true}) formFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('signUpFormHeader', {static: true}) signUpFormHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('signUpFormFooter', {static: true}) signUpFormFooterTpl?: TemplateRef<unknown>;
 
   constructor(
     private fb: FormBuilder,
@@ -70,8 +68,8 @@ export class SignUpComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.formHeaderTpl ?? undefined;
-    this.footerTemplate = this.formFooterTpl ?? undefined;
+    this.signUpHeaderTemplate = this.signUpFormHeaderTpl ?? undefined;
+    this.signUpFooterTemplate = this.signUpFormFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -87,8 +85,8 @@ export class SignUpComponent implements AfterViewInit {
         icon: '',
         iconPosition: 'end',
       },
-      headerContent: this.headerTemplate,
-      footerContent: this.footerTemplate,
+      headerContent: this.signUpHeaderTemplate,
+      footerContent: this.signUpFooterTemplate,
     };
   }
 
@@ -155,23 +153,7 @@ export class SignUpComponent implements AfterViewInit {
     };
 
     this.responseService.clearFormError(this.formErrorKey);
-    const sub = this.authService.signUp(payload, this.formErrorKey).subscribe({
-      next: () => {
-        this.submittedEmail = formValue.email;
-        this.emailSent = true;
-        this.form.reset({
-          firstName: '',
-          lastName: '',
-          email: '',
-          password: '',
-          confirmPassword: '',
-          acceptTerms: false,
-        });
-      },
-      error: () => {},
-    });
-
-    sub.add(() => {
+    this.authService.signUp(payload, this.formErrorKey).subscribe().add(() => {
       this.isSubmitting = false;
     });
   }
@@ -198,7 +180,7 @@ export class SignUpComponent implements AfterViewInit {
         required: true,
         value: this.form.get('firstName')?.value || '',
         valueChange: (value) => this.form.get('firstName')?.setValue(value),
-        classes: 'space-y-1',
+        classes: 'space-y-1 w-full md:w-1/2',
         inputClasses: 'form-input',
         error: this.hasError('firstName'),
         hint: this.errorFor('firstName'),
@@ -211,7 +193,7 @@ export class SignUpComponent implements AfterViewInit {
         required: true,
         value: this.form.get('lastName')?.value || '',
         valueChange: (value) => this.form.get('lastName')?.setValue(value),
-        classes: 'space-y-1',
+        classes: 'space-y-1 w-full md:w-1/2',
         inputClasses: 'form-input',
         error: this.hasError('lastName'),
         hint: this.errorFor('lastName'),

@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, Output, TemplateRef} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, TemplateRef} from '@angular/core';
 import {FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {SafeHtml, DomSanitizer} from '@angular/platform-browser';
 import {LabelComponent} from '../../components/label/label.component';
@@ -9,6 +9,7 @@ import {ButtonComponent} from '../../components/button/button.component';
 import {TranslatePipe} from '../../pipe/translate.pipe';
 import {AngularFormObject, FormField, FormLayoutContent} from '../../models/form.model';
 import {FormSubmitStatus} from '../../services/response.service';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'app-form-layout',
@@ -24,19 +25,46 @@ import {FormSubmitStatus} from '../../services/response.service';
   ],
   templateUrl: './form-layout.component.html',
 })
-export class FormLayoutComponent {
+export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input({required: true}) formGroup!: FormGroup;
   @Input({required: true}) formObject!: AngularFormObject;
   @Input() submitError: string | null = null;
   @Input() isSubmitting = false;
   @Input() submitStatus: FormSubmitStatus | null = null;
-  @Input() disableSubmit = false;
   @Output() submitted = new EventEmitter<void>();
 
   private passwordVisibility = new Map<string, boolean>();
+  private formSubscription?: Subscription;
+  currentSubmitStatus: FormSubmitStatus | null = null;
+  private suppressStatusReset = false;
+  displayedSubmitError: string | null = null;
 
   constructor(private sanitizer: DomSanitizer) {}
+
+  ngOnInit() {
+    this.setSubmitStatus(this.submitStatus ?? null);
+    this.displayedSubmitError = this.submitError ?? null;
+    this.subscribeToFormChanges();
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if ('submitStatus' in changes) {
+      this.setSubmitStatus(changes['submitStatus'].currentValue ?? null);
+    }
+
+    if ('submitError' in changes) {
+      this.displayedSubmitError = changes['submitError'].currentValue ?? null;
+    }
+
+    if ('formGroup' in changes) {
+      this.subscribeToFormChanges();
+    }
+  }
+
+  ngOnDestroy() {
+    this.formSubscription?.unsubscribe();
+  }
 
   onSubmit(event?: Event) {
     event?.preventDefault();
@@ -98,10 +126,10 @@ export class FormLayoutComponent {
     if (this.isSubmitting && submit.labelLoading) {
       return submit.labelLoading;
     }
-    if (this.submitStatus === 'success') {
+    if (this.currentSubmitStatus === 'success') {
       return submit.labelSuccess || submit.label;
     }
-    if (this.submitStatus === 'error') {
+    if (this.currentSubmitStatus === 'error') {
       return submit.labelError || submit.label;
     }
     return submit.label;
@@ -121,5 +149,53 @@ export class FormLayoutComponent {
       return this.formObject.submit.icon;
     }
     return undefined;
+  }
+
+  private subscribeToFormChanges() {
+    this.formSubscription?.unsubscribe();
+    if (!this.formGroup) return;
+    this.formSubscription = this.formGroup.valueChanges.subscribe(() => {
+      if (this.suppressStatusReset) {
+        return;
+      }
+      if (this.currentSubmitStatus) {
+        this.setSubmitStatus(null);
+      }
+      if (this.displayedSubmitError) {
+        this.displayedSubmitError = null;
+      }
+    });
+  }
+
+  private setSubmitStatus(status: FormSubmitStatus | null) {
+    this.currentSubmitStatus = status;
+    if (status === 'success' && this.shouldResetOnSuccess()) {
+      this.resetFormControls();
+    }
+    if (status === 'error' && this.shouldResetOnError()) {
+      this.resetFormControls();
+    }
+  }
+
+  private shouldResetOnSuccess(): boolean {
+    if (this.formObject.resetOnSuccess === false) {
+      return false;
+    }
+    return true;
+  }
+
+  private shouldResetOnError(): boolean {
+    return !!this.formObject.resetOnError;
+  }
+
+  private resetFormControls() {
+    if (!this.formGroup) return;
+    this.suppressStatusReset = true;
+    this.formGroup.reset();
+    this.formGroup.markAsPristine();
+    this.formGroup.markAsUntouched();
+    Promise.resolve().then(() => {
+      this.suppressStatusReset = false;
+    });
   }
 }

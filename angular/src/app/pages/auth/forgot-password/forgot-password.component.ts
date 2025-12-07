@@ -32,8 +32,8 @@ export class ForgotPasswordComponent implements AfterViewInit {
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  headerTemplate?: TemplateRef<unknown>;
-  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
+  private forgotPasswordHeaderTemplate?: TemplateRef<unknown>;
+  @ViewChild('forgotPasswordFormHeader', {static: true}) forgotPasswordFormHeaderTpl?: TemplateRef<unknown>;
 
   constructor(
     private fb: FormBuilder,
@@ -51,7 +51,7 @@ export class ForgotPasswordComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.formHeaderTpl ?? undefined;
+    this.forgotPasswordHeaderTemplate = this.forgotPasswordFormHeaderTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -67,7 +67,7 @@ export class ForgotPasswordComponent implements AfterViewInit {
         icon: '',
         iconPosition: 'end',
       },
-      headerContent: this.headerTemplate,
+      headerContent: this.forgotPasswordHeaderTemplate,
     };
   }
 
@@ -85,16 +85,7 @@ export class ForgotPasswordComponent implements AfterViewInit {
     }
 
     this.responseService.clearFormError(this.formErrorKey);
-    const sub = this.authService
-      .requestPasswordReset(this.form.value.email, captchaToken, this.formErrorKey)
-      .subscribe({
-        next: () => {
-          this.form.reset({email: ''});
-        },
-        error: () => {},
-      });
-
-    sub.add(() => {
+    this.authService.requestPasswordReset(this.form.value.email, captchaToken, this.formErrorKey).subscribe().add(() => {
       this.isSubmitting = false;
     });
   }

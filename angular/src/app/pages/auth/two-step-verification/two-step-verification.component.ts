@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, TemplateRef, ViewChild} from '@angular/core';
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
 import {ReactiveFormsModule} from '@angular/forms';
 import {RouterModule} from '@angular/router';
@@ -10,6 +10,8 @@ import {ButtonComponent} from '../../../components/button/button.component';
 import {AuthService} from '../../../services/auth.service';
 import {CommonModule, NgClass} from '@angular/common';
 import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
+import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
+import {AngularFormObject} from '../../../models/form.model';
 
 @Component({
   selector: 'app-two-step-verification',
@@ -24,15 +26,18 @@ import {OtpController, OtpMode, OtpService} from '../../../services/otp.service'
     InputFieldComponent,
     ButtonComponent,
     NgClass,
+    FormLayoutComponent,
   ],
   templateUrl: './two-step-verification.component.html',
   styles: ``
 })
-export class TwoStepVerificationComponent {
+export class TwoStepVerificationComponent implements AfterViewInit {
   private otpHandler: OtpController;
   @ViewChild(NgOtpInputComponent) set otpInput(component: NgOtpInputComponent | undefined) {
     this.otpHandler.setOtpInput(component);
   }
+  @ViewChild('otpFormHeader', {static: true}) otpFormHeaderTpl?: TemplateRef<unknown>;
+  private otpHeaderTemplate?: TemplateRef<unknown>;
 
   constructor(
     private authService: AuthService,
@@ -45,6 +50,10 @@ export class TwoStepVerificationComponent {
         handleVerified: () => {},
       },
     );
+  }
+
+  ngAfterViewInit() {
+    this.otpHeaderTemplate = this.otpFormHeaderTpl ?? undefined;
   }
 
   get otpForm() {
@@ -69,6 +78,32 @@ export class TwoStepVerificationComponent {
 
   get otpConfig() {
     return this.otpHandler.otpConfig;
+  }
+
+  get otpFormObject(): AngularFormObject {
+    const label = this.otpMode === 'backup'
+      ? 'auth.twoStepVerification.verifyBackupCta'
+      : 'auth.twoStepVerification.verifyCta';
+
+    return {
+      fields: [],
+      recaptcha: false,
+      submit: {
+        label,
+        labelLoading: 'auth.twoStepVerification.submitting',
+        labelSuccess: label,
+        labelError: label,
+        icon: '',
+        iconPosition: 'end',
+      },
+      headerContent: this.otpHeaderTemplate,
+      resetOnError: true,
+    };
+  }
+
+  get otpSubmitDisabled(): boolean {
+    const controlName = this.otpMode === 'backup' ? 'backup_code' : 'code';
+    return this.otpForm.get(controlName)?.invalid ?? false;
   }
 
   switchOtpMode(mode: OtpMode) {

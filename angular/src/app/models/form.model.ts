@@ -43,6 +43,8 @@ export interface AngularFormObject {
   submit: FormSubmit;
   headerContent?: FormLayoutContent;
   footerContent?: FormLayoutContent;
+  resetOnSuccess?: boolean;
+  resetOnError?: boolean;
 }
 
 export const FORM_ERROR_KEYS = {

@@ -34,11 +34,11 @@ export class ResetPasswordComponent implements AfterViewInit {
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  headerTemplate?: TemplateRef<unknown>;
-  footerTemplate?: TemplateRef<unknown>;
+  private resetPasswordHeaderTemplate?: TemplateRef<unknown>;
+  private resetPasswordFooterTemplate?: TemplateRef<unknown>;
 
-  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('formFooter', {static: true}) formFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('resetPasswordFormHeader', {static: true}) resetPasswordFormHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('resetPasswordFormFooter', {static: true}) resetPasswordFormFooterTpl?: TemplateRef<unknown>;
 
   constructor(
     route: ActivatedRoute,
@@ -60,8 +60,8 @@ export class ResetPasswordComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.formHeaderTpl ?? undefined;
-    this.footerTemplate = this.formFooterTpl ?? undefined;
+    this.resetPasswordHeaderTemplate = this.resetPasswordFormHeaderTpl ?? undefined;
+    this.resetPasswordFooterTemplate = this.resetPasswordFormFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -77,8 +77,8 @@ export class ResetPasswordComponent implements AfterViewInit {
         icon: '',
         iconPosition: 'end',
       },
-      headerContent: this.headerTemplate,
-      footerContent: this.footerTemplate,
+      headerContent: this.resetPasswordHeaderTemplate,
+      footerContent: this.resetPasswordFooterTemplate,
     };
   }
 
@@ -119,18 +119,7 @@ export class ResetPasswordComponent implements AfterViewInit {
     };
 
     this.responseService.clearFormError(this.formErrorKey);
-    const sub = this.authService.resetPassword(this.token, payload, this.formErrorKey).subscribe({
-      next: () => {
-        this.form.reset({
-          password: '',
-          confirmPassword: '',
-        });
-        this.router.navigate(['/signin']);
-      },
-      error: () => {},
-    });
-
-    sub.add(() => {
+    this.authService.resetPassword(this.token, payload, this.formErrorKey).subscribe().add(() => {
       this.isSubmitting = false;
     });
   }

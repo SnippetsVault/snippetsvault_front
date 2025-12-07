@@ -10,15 +10,12 @@
     </span>
   }
   <ng-content></ng-content>
-  @if (status === 'success') {
-    <span class="flex items-center text-white">
-      <i class="mdi mdi-18px mdi-check-circle-outline"></i>
-    </span>
-  } @else if (status === 'error') {
-    <span class="flex items-center text-white">
-      <i class="mdi mdi-18px mdi-close-circle-outline"></i>
-    </span>
-  }
+  <span *ngIf="status === 'success'" class="flex items-center text-white leading-none">
+    <i class="mdi mdi-18px mdi-check-circle-outline"></i>
+  </span>
+  <span *ngIf="status === 'error'" class="flex items-center text-white leading-none">
+    <i class="mdi mdi-18px mdi-close-circle-outline"></i>
+  </span>
   @if (endIcon) {
     <span class="flex items-center">
       <i class="mdi mdi-18px" [ngClass]="endIcon"></i>

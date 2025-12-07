@@ -33,9 +33,9 @@ export class CreatePasswordComponent implements AfterViewInit {
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  headerTemplate?: TemplateRef<unknown>;
+  private createPasswordHeaderTemplate?: TemplateRef<unknown>;
 
-  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('createPasswordFormHeader', {static: true}) createPasswordFormHeaderTpl?: TemplateRef<unknown>;
 
   constructor(
     route: ActivatedRoute,
@@ -57,7 +57,7 @@ export class CreatePasswordComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.formHeaderTpl ?? undefined;
+    this.createPasswordHeaderTemplate = this.createPasswordFormHeaderTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -73,7 +73,7 @@ export class CreatePasswordComponent implements AfterViewInit {
         icon: '',
         iconPosition: 'end',
       },
-      headerContent: this.headerTemplate,
+      headerContent: this.createPasswordHeaderTemplate,
     };
   }
 
@@ -102,18 +102,7 @@ export class CreatePasswordComponent implements AfterViewInit {
     };
 
     this.responseService.clearFormError(this.formErrorKey);
-    const sub = this.authService.createPassword(this.token, payload, this.formErrorKey).subscribe({
-      next: () => {
-        this.form.reset({
-          password: '',
-          confirmPassword: '',
-        });
-        this.router.navigate(['/signin']);
-      },
-      error: () => {},
-    });
-
-    sub.add(() => {
+    this.authService.createPassword(this.token, payload, this.formErrorKey).subscribe().add(() => {
       this.isSubmitting = false;
     });
   }

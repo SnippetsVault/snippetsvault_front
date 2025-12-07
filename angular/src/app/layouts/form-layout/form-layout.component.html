@@ -7,10 +7,10 @@
     }
   }
 
-  <div class="space-y-5">
+  <div class="flex flex-wrap -mx-2">
     @for (field of formObject.fields; track field.name) {
       @if (fieldVisible(field)) {
-        <div [ngClass]="field.classes">
+        <div [ngClass]="['w-full', 'px-2', 'mb-5', field.classes]">
           @switch (field.type) {
             @case ('checkbox') {
               <div class="flex items-center gap-3">
@@ -75,15 +75,15 @@
     }
   }
 
-  @if (submitError) {
-    <p class="text-sm font-medium text-error-600" role="alert">{{ submitError }}</p>
+  @if (displayedSubmitError) {
+    <p class="text-sm font-medium text-error-600" role="alert">{{ displayedSubmitError }}</p>
   }
 
   <app-button
     className="w-full flex items-center justify-center gap-2"
     size="sm"
-    [disabled]="disableSubmit || isSubmitting"
-    [status]="submitStatus"
+    [disabled]="isSubmitting"
+    [status]="currentSubmitStatus"
     [startIcon]="buttonStartIcon()"
     [endIcon]="buttonEndIcon()"
     buttonType="submit"

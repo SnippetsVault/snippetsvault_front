@@ -22,7 +22,6 @@ import {Observable} from 'rxjs';
 import {NgOtpInputComponent, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/label/label.component';
 import {InputFieldComponent} from '../../../components/input/input-field.component';
-import {ButtonComponent} from '../../../components/button/button.component';
 import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
 
 @Component({
@@ -38,7 +37,6 @@ import {OtpController, OtpMode, OtpService} from '../../../services/otp.service'
     NgOtpInputModule,
     LabelComponent,
     InputFieldComponent,
-    ButtonComponent,
     NgClass,
   ],
   templateUrl: './sign-in.component.html',
@@ -53,12 +51,19 @@ export class SignInComponent implements AfterViewInit {
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
-  headerTemplate?: TemplateRef<unknown>;
-  footerTemplate?: TemplateRef<unknown>;
+  private signInHeaderTemplate?: TemplateRef<unknown>;
+  private signInFooterTemplate?: TemplateRef<unknown>;
   private otpHandler: OtpController;
+  private otpHeaderTemplate?: TemplateRef<unknown>;
 
-  @ViewChild('formHeader', {static: true}) formHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('formFooter', {static: true}) formFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('signInFormHeader', {static: true}) signInFormHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('signInFormFooter', {static: true}) signInFormFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('otpFormHeader') set otpFormHeaderTpl(ref: TemplateRef<unknown> | undefined) {
+    if (ref) {
+      this.otpHeaderTemplate = ref;
+      this.cdr.detectChanges();
+    }
+  }
   @ViewChild(NgOtpInputComponent) set otpInput(component: NgOtpInputComponent | undefined) {
     this.otpHandler.setOtpInput(component);
   }
@@ -92,8 +97,8 @@ export class SignInComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.headerTemplate = this.formHeaderTpl ?? undefined;
-    this.footerTemplate = this.formFooterTpl ?? undefined;
+    this.signInHeaderTemplate = this.signInFormHeaderTpl ?? undefined;
+    this.signInFooterTemplate = this.signInFormFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -109,8 +114,8 @@ export class SignInComponent implements AfterViewInit {
         icon: '',
         iconPosition: 'end',
       },
-      headerContent: this.headerTemplate,
-      footerContent: this.footerTemplate,
+      headerContent: this.signInHeaderTemplate,
+      footerContent: this.signInFooterTemplate,
     };
   }
 
@@ -120,6 +125,32 @@ export class SignInComponent implements AfterViewInit {
       github: this.getSocialRoute('github'),
       gitlab: this.getSocialRoute('gitlab'),
     };
+  }
+
+  get otpFormObject(): AngularFormObject {
+    const label = this.otpMode === 'backup'
+      ? 'auth.twoStepVerification.verifyBackupCta'
+      : 'auth.twoStepVerification.verifyCta';
+
+    return {
+      fields: [],
+      recaptcha: false,
+      submit: {
+        label,
+        labelLoading: 'auth.twoStepVerification.submitting',
+        labelSuccess: label,
+        labelError: label,
+        icon: '',
+        iconPosition: 'end',
+      },
+      headerContent: this.otpHeaderTemplate,
+      resetOnError: true,
+    };
+  }
+
+  get otpSubmitDisabled(): boolean {
+    const controlName = this.otpMode === 'backup' ? 'backup_code' : 'code';
+    return this.otpForm.get(controlName)?.invalid ?? false;
   }
 
   async onSignIn() {
@@ -145,7 +176,6 @@ export class SignInComponent implements AfterViewInit {
             this.twoFactorRequired = true;
             this.twoFactorProvider = response.provider || '';
             this.lastCredentials = creds;
-            this.resetFormFields();
             return;
           }
           this.handleAuthSuccess(response);

@@ -129,12 +129,10 @@ export class OtpController {
     }
 
     this.deps.responseService.clearFormError(this.otpFormErrorKey);
-    const sub = this.callbacks.sendRequest(payload).subscribe({
+    this.callbacks.sendRequest(payload).subscribe({
       next: (response) => this.callbacks.handleVerified(response),
       error: () => {},
-    });
-
-    sub.add(() => {
+    }).add(() => {
       this.resetOtpFields();
       this.otpIsSubmitting = false;
     });

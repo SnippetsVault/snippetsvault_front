@@ -24,7 +24,7 @@ export class DashboardUserDropdownLayoutComponent implements OnDestroy {
   showLogoutModal = false;
 
   constructor(
-    headerDropdownService: HeaderDropdownService,
+    private headerDropdownService: HeaderDropdownService,
     private authService: AuthService,
     private tokenStorage: TokenStorageService,
     private router: Router,

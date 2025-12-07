@@ -38,7 +38,7 @@
         }
       </div>
 
-      <form [formGroup]="otpForm" (ngSubmit)="handleOtpSubmit()">
+      <ng-template #otpFormHeader>
         <div class="space-y-4">
           <div class="flex gap-2">
             <button type="button"
@@ -88,34 +88,17 @@
               <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ 'auth.twoStepVerification.backupHint' | translate }}</p>
             </div>
           }
-
-          @if ((otpErrorMessage$ | async); as submitError) {
-            <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ submitError }}</p>
-          }
-
-          <app-button
-            className="w-full flex items-center justify-center gap-2"
-            size="sm"
-            [disabled]="otpIsSubmitting"
-            [status]="otpStatus$ | async"
-            (btnClick)="handleOtpSubmit()"
-          >
-            @if (otpIsSubmitting) {
-              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-              </svg>
-            }
-            <span>
-              {{ otpIsSubmitting
-                ? ('auth.twoStepVerification.submitting' | translate)
-                : (otpMode === 'backup'
-                    ? ('auth.twoStepVerification.verifyBackupCta' | translate)
-                    : ('auth.twoStepVerification.verifyCta' | translate)) }}
-            </span>
-          </app-button>
         </div>
-      </form>
+      </ng-template>
+
+      <app-form-layout
+        [formGroup]="otpForm"
+        [formObject]="otpFormObject"
+        [submitError]="otpErrorMessage$ | async"
+        [isSubmitting]="otpIsSubmitting"
+        [submitStatus]="otpStatus$ | async"
+        (submitted)="handleOtpSubmit()"
+      />
 
       <div class="mt-5">
         <p class="inline-block text-left font-normal text-sm text-gray-500 dark:text-gray-400">
@@ -128,7 +111,7 @@
     </div>
   }
 
-  <ng-template #formHeader>
+  <ng-template #signInFormHeader>
     <div class="mb-5 sm:mb-8">
       <h1 class="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
         {{ 'auth.signin.title' | translate }}
@@ -185,7 +168,7 @@
     </div>
   </ng-template>
 
-  <ng-template #formFooter>
+  <ng-template #signInFormFooter>
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3">
         <app-checkbox

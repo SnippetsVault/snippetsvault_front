@@ -1,6 +1,9 @@
 import {
+  AfterViewInit,
+  ChangeDetectorRef,
   Component,
   OnInit,
+  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import {ActivatedRoute, Router, RouterModule} from '@angular/router';
@@ -11,10 +14,11 @@ import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {NgOtpInputComponent, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/label/label.component';
 import {InputFieldComponent} from '../../../components/input/input-field.component';
-import {ButtonComponent} from '../../../components/button/button.component';
 import {ReactiveFormsModule} from '@angular/forms';
 import {CommonModule, NgClass} from '@angular/common';
 import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
+import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
+import {AngularFormObject} from '../../../models/form.model';
 
 @Component({
   selector: 'app-social-callback',
@@ -26,14 +30,14 @@ import {OtpController, OtpMode, OtpService} from '../../../services/otp.service'
     NgOtpInputModule,
     LabelComponent,
     InputFieldComponent,
-    ButtonComponent,
     ReactiveFormsModule,
     NgClass,
+    FormLayoutComponent,
   ],
   templateUrl: './social-callback.component.html',
   styles: ``
 })
-export class SocialCallbackComponent implements OnInit {
+export class SocialCallbackComponent implements OnInit, AfterViewInit {
   status: 'working' | 'error' = 'working';
   provider: SocialProvider | '' = '';
   twoFactorRequired = false;
@@ -41,6 +45,13 @@ export class SocialCallbackComponent implements OnInit {
   challenge = '';
   private activeProvider: SocialProvider | '' = '';
   private otpHandler: OtpController;
+  private otpHeaderTemplate?: TemplateRef<unknown>;
+  @ViewChild('otpFormHeader') set otpFormHeaderTpl(ref: TemplateRef<unknown> | undefined) {
+    if (ref) {
+      this.otpHeaderTemplate = ref;
+      this.cdr.detectChanges();
+    }
+  }
   @ViewChild(NgOtpInputComponent) set otpInput(component: NgOtpInputComponent | undefined) {
     this.otpHandler.setOtpInput(component);
   }
@@ -51,6 +62,7 @@ export class SocialCallbackComponent implements OnInit {
     private tokenStorage: TokenStorageService,
     private authService: AuthService,
     private otpService: OtpService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.otpHandler = this.otpService.createController(
       {
@@ -70,6 +82,10 @@ export class SocialCallbackComponent implements OnInit {
 
     this.provider = providerParam;
     this.handleCallback();
+  }
+
+  ngAfterViewInit() {
+    this.cdr.detectChanges();
   }
 
   get otpForm() {
@@ -94,6 +110,32 @@ export class SocialCallbackComponent implements OnInit {
 
   get otpConfig() {
     return this.otpHandler.otpConfig;
+  }
+
+  get otpFormObject(): AngularFormObject {
+    const label = this.otpMode === 'backup'
+      ? 'auth.twoStepVerification.verifyBackupCta'
+      : 'auth.twoStepVerification.verifyCta';
+
+    return {
+      fields: [],
+      recaptcha: false,
+      submit: {
+        label,
+        labelLoading: 'auth.twoStepVerification.submitting',
+        labelSuccess: label,
+        labelError: label,
+        icon: '',
+        iconPosition: 'end',
+      },
+      headerContent: this.otpHeaderTemplate,
+      resetOnError: true,
+    };
+  }
+
+  get otpSubmitDisabled(): boolean {
+    const controlName = this.otpMode === 'backup' ? 'backup_code' : 'code';
+    return this.otpForm.get(controlName)?.invalid ?? false;
   }
 
   switchOtpMode(mode: OtpMode) {
