@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 178 158">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3 {
+        fill: #0062fc;
+      }
+
+      .cls-2 {
+        filter: url(#drop-shadow-1);
+      }
+
+      .cls-3 {
+        filter: url(#drop-shadow-2);
+      }
+    </style>
+    <filter id="drop-shadow-1" x="0" y="0" width="152" height="114" filterUnits="userSpaceOnUse">
+      <feOffset dx="5" dy="5"/>
+      <feGaussianBlur result="blur" stdDeviation="5"/>
+      <feFlood flood-color="#000" flood-opacity=".2"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="drop-shadow-2" x="65" y="0" width="113" height="158" filterUnits="userSpaceOnUse">
+      <feOffset dx="5" dy="5"/>
+      <feGaussianBlur result="blur-2" stdDeviation="5"/>
+      <feFlood flood-color="#000" flood-opacity=".2"/>
+      <feComposite in2="blur-2" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Calque_4" data-name="Calque 4">
+    <polygon class="cls-2" points="101.74 32.59 118.74 32.59 131.43 10.62 114.42 10.62 10.9 10.62 19.36 25.27 36.3 54.61 53.09 54.61 89.03 54.61 75.33 78.33 83.83 93.06 106.03 54.61 114.5 39.94 44.55 39.93 36.17 25.34 105.88 25.25 101.74 32.59"/>
+    <polygon class="cls-3" points="83.95 108.07 75.57 122.57 83.95 137.38 157.14 10.62 140.21 10.62 83.95 108.07 83.95 108.07"/>
+    <polygon class="cls-1" points="40.53 61.94 57.33 61.94 79.56 100.45 71.16 115 40.53 61.94"/>
+  </g>
+</svg>
