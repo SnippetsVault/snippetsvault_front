@@ -14,7 +14,7 @@ export class BackupCodePdfService {
     }
 
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-    const brand = { r: 27, g: 161, b: 226 };      // #1ba1e2
+    const brand = { r: 0, g: 98, b: 252 };        // #0062FC
     const text = { r: 16, g: 24, b: 40 };         // #101828
     const muted = { r: 71, g: 84, b: 103 };       // #475467
     const mutedSoft = { r: 102, g: 112, b: 133 }; // #667085

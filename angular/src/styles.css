@@ -42,31 +42,31 @@
   --color-white: #ffffff;
   --color-black: #101828;
 
-  --color-brand-25:  #f2faff;
-  --color-brand-50:  #e6f5ff;
-  --color-brand-100: #cceaff;
-  --color-brand-200: #a3dbfa;
-  --color-brand-300: #74c8f0;
-  --color-brand-400: #46b6e8;
-  --color-brand-500: #1ba1e2;
-  --color-brand-600: #178ec7;
-  --color-brand-700: #1379aa;
-  --color-brand-800: #0f628a;
-  --color-brand-900: #0c4f71;
-  --color-brand-950: #08344c;
+  --color-brand-25:  #f3f8ff;
+  --color-brand-50:  #e7f0ff;
+  --color-brand-100: #cddfff;
+  --color-brand-200: #a4c6ff;
+  --color-brand-300: #75a7ff;
+  --color-brand-400: #3f83ff;
+  --color-brand-500: #0062FC;
+  --color-brand-600: #0053d6;
+  --color-brand-700: #0040ab;
+  --color-brand-800: #003182;
+  --color-brand-900: #002660;
+  --color-brand-950: #00183c;
 
-  --color-blue-light-25:  #f2faff;
-  --color-blue-light-50:  #e6f5ff;
-  --color-blue-light-100: #cceaff;
-  --color-blue-light-200: #a3dbfa;
-  --color-blue-light-300: #74c8f0;
-  --color-blue-light-400: #46b6e8;
-  --color-blue-light-500: #1ba1e2;
-  --color-blue-light-600: #178ec7;
-  --color-blue-light-700: #1379aa;
-  --color-blue-light-800: #0f628a;
-  --color-blue-light-900: #0c4f71;
-  --color-blue-light-950: #08344c;
+  --color-blue-light-25:  #f3f8ff;
+  --color-blue-light-50:  #e7f0ff;
+  --color-blue-light-100: #cddfff;
+  --color-blue-light-200: #a4c6ff;
+  --color-blue-light-300: #75a7ff;
+  --color-blue-light-400: #3f83ff;
+  --color-blue-light-500: #0062FC;
+  --color-blue-light-600: #0053d6;
+  --color-blue-light-700: #0040ab;
+  --color-blue-light-800: #003182;
+  --color-blue-light-900: #002660;
+  --color-blue-light-950: #00183c;
 
   --color-gray-25: #fcfcfd;
   --color-gray-50: #f9fafb;
@@ -556,14 +556,14 @@ span.flatpickr-weekday,
 .flatpickr-day.selected.nextMonthDay,
 .flatpickr-day.startRange.nextMonthDay,
 .flatpickr-day.endRange.nextMonthDay {
-  background: #1ba1e2;
+  background: #0062FC;
   @apply !border-brand-500 !bg-brand-500 hover:!border-brand-500 hover:!bg-brand-500;
 }
 
 .flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
-  box-shadow: -10px 0 0 #1ba1e2;
+  box-shadow: -10px 0 0 #0062FC;
 }
 
 .flatpickr-months .flatpickr-prev-month svg,
