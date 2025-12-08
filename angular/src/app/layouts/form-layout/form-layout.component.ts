@@ -10,6 +10,7 @@ import {TranslatePipe} from '../../pipe/translate.pipe';
 import {FormObject, FormField, FormLayoutContent} from '../../models/form.model';
 import {FormSubmitStatus} from '../../services/response.service';
 import {Subscription} from 'rxjs';
+import {TextAreaComponent} from '../../components/input/text-area.component';
 
 @Component({
   selector: 'app-form-layout',
@@ -22,6 +23,7 @@ import {Subscription} from 'rxjs';
     CheckboxComponent,
     ButtonComponent,
     TranslatePipe,
+    TextAreaComponent,
   ],
   templateUrl: './form-layout.component.html',
 })
@@ -82,6 +84,10 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
     }
   }
 
+  hasVisibleFields(): boolean {
+    return (this.formObject.fields || []).some((field) => this.fieldVisible(field));
+  }
+
   fieldType(field: FormField): string {
     if (!field.allowPasswordToggle) return field.type;
     const visible = this.passwordVisibility.get(field.name);
@@ -110,6 +116,14 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
   checkboxValue(field: FormField): boolean {
     const value = field.value;
     return typeof value === 'boolean' ? value : !!value;
+  }
+
+  textValue(field: FormField): string {
+    const value = field.value;
+    if (value === null || value === undefined) {
+      return '';
+    }
+    return typeof value === 'string' ? value : String(value);
   }
 
   templateFrom(content?: FormLayoutContent): TemplateRef<unknown> | null {
@@ -151,6 +165,26 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
       return this.formObject.submit.icon;
     }
     return undefined;
+  }
+
+  buttonClassName(): string {
+    const custom = this.formObject.submit.className;
+    if (custom && custom.trim().length) {
+      return custom;
+    }
+    return 'w-full flex items-center justify-center gap-2';
+  }
+
+  buttonContainerClass(): string {
+    return this.buttonIsFullWidth() ? 'w-full' : 'w-full flex justify-end';
+  }
+
+  private buttonIsFullWidth(): boolean {
+    const custom = this.formObject.submit.className;
+    if (!custom || !custom.trim().length) {
+      return true;
+    }
+    return custom.split(/\s+/).includes('w-full');
   }
 
   private subscribeToFormChanges() {

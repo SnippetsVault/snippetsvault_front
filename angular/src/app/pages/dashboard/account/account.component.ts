@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, TemplateRef, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Router} from '@angular/router';
@@ -13,19 +13,18 @@ import {TwoFactorApiService} from '../../../services/two-factor-api.service';
 import {ModalComponent} from '../../../components/modal/modal.component';
 import {NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/label/label.component';
-import {InputFieldComponent} from '../../../components/input/input-field.component';
-import {ButtonComponent} from '../../../components/button/button.component';
 import {BackupCodePdfService} from '../../../services/backup-code-pdf.service';
 import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
-import {FORM_ERROR_KEYS} from '../../../models/form.model';
+import {FormField, FormObject, FORM_ERROR_KEYS} from '../../../models/form.model';
 import {TokenStorageService} from '../../../services/token-storage.service';
 import {UserService} from '../../../services/user.service';
+import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
 
 @Component({
   selector: 'app-account',
   templateUrl: './account.component.html',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, InputFieldComponent, ButtonComponent],
+  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, FormLayoutComponent],
 })
 export class AccountComponent {
   account$: Observable<UserAccount>;
@@ -36,6 +35,11 @@ export class AccountComponent {
   passwordForm: FormGroup;
   fullNameForm: FormGroup;
   emailChangeForm: FormGroup;
+  @ViewChild('passwordFormFooter') passwordFormFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('emailChangeFooter') emailChangeFooterTpl?: TemplateRef<unknown>;
+  @ViewChild('emailOtpHeader') emailOtpHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('googleOtpHeader') googleOtpHeaderTpl?: TemplateRef<unknown>;
+  @ViewChild('disableCodeHeader') disableCodeHeaderTpl?: TemplateRef<unknown>;
   backupCodes: string[] = [];
   googleSetup?: {secret: string; provisioningUri: string; qrDataUrl?: string};
   emailStep: 'idle' | 'code' = 'idle';
@@ -295,6 +299,9 @@ export class AccountComponent {
 
   confirmDisable() {
     if (this.disableStep === 'idle') {
+      if (!this.currentAccount?.twoFactor?.enabled) {
+        return;
+      }
       if (this.disableForm.get('password')?.invalid) {
         this.disableForm.get('password')?.markAsTouched();
         return;
@@ -607,5 +614,283 @@ export class AccountComponent {
         valid: !!newPassword && newPassword === confirmPassword,
       },
     ];
+  }
+
+  get passwordFormObject(): FormObject {
+    const fields: FormField[] = [
+      {
+        label: 'account.security.change.currentLabel',
+        name: 'currentPassword',
+        placeholder: 'account.security.change.currentPlaceholder',
+        type: 'password',
+        required: true,
+        value: this.fieldValue(this.passwordForm, 'currentPassword'),
+        valueChange: (value) => this.passwordForm.get('currentPassword')?.setValue(value),
+        classes: 'space-y-1 w-full md:w-1/2',
+        inputClasses: 'form-input',
+        error: this.controlInvalid(this.passwordForm, 'currentPassword'),
+        hint: this.controlHint(this.passwordForm, 'currentPassword', [
+          ['required', 'account.security.change.currentError'],
+        ]),
+        allowPasswordToggle: true,
+      },
+      {
+        label: 'account.security.change.newLabel',
+        name: 'newPassword',
+        placeholder: 'account.security.change.newPlaceholder',
+        type: 'password',
+        required: true,
+        value: this.fieldValue(this.passwordForm, 'newPassword'),
+        valueChange: (value) => this.passwordForm.get('newPassword')?.setValue(value),
+        classes: 'space-y-1 w-full md:w-1/2',
+        inputClasses: 'form-input',
+        error: this.controlInvalid(this.passwordForm, 'newPassword'),
+        hint: this.controlHint(this.passwordForm, 'newPassword', [
+          ['required', 'general.formErrors.required'],
+        ]),
+        allowPasswordToggle: true,
+      },
+      {
+        label: 'account.security.change.confirmLabel',
+        name: 'confirmPassword',
+        placeholder: 'account.security.change.confirmPlaceholder',
+        type: 'password',
+        required: true,
+        value: this.fieldValue(this.passwordForm, 'confirmPassword'),
+        valueChange: (value) => this.passwordForm.get('confirmPassword')?.setValue(value),
+        classes: 'space-y-1 w-full',
+        inputClasses: 'form-input',
+        error: this.controlInvalid(this.passwordForm, 'confirmPassword'),
+        hint: this.controlHint(this.passwordForm, 'confirmPassword', [
+          ['mismatch', 'account.security.change.mismatch'],
+          ['required', 'general.formErrors.required'],
+        ]),
+        allowPasswordToggle: true,
+      },
+    ];
+
+    return {
+      fields,
+      recaptcha: false,
+      submit: {
+        label: 'account.security.change.submit',
+        labelLoading: 'account.security.change.submitting',
+        labelSuccess: 'account.security.change.submit',
+        labelError: 'account.security.change.submit',
+        icon: '',
+        iconPosition: 'end',
+        className: 'w-auto inline-flex items-center justify-center gap-2',
+      },
+      footerContent: this.passwordFormFooterTpl,
+    };
+  }
+
+  get fullNameFormObject(): FormObject {
+    const fields: FormField[] = [
+      {
+        label: 'account.modals.fullName.firstName',
+        name: 'firstName',
+        placeholder: 'account.modals.fullName.firstNamePlaceholder',
+        type: 'text',
+        required: true,
+        value: this.fieldValue(this.fullNameForm, 'firstName'),
+        valueChange: (value) => this.fullNameForm.get('firstName')?.setValue(value),
+        classes: 'space-y-2 w-full',
+        inputClasses: 'form-input',
+        error: this.controlInvalid(this.fullNameForm, 'firstName'),
+        hint: this.controlHint(this.fullNameForm, 'firstName', [
+          ['required', 'general.formErrors.required'],
+          ['maxlength', 'account.modals.fullName.maxLength'],
+        ]),
+      },
+      {
+        label: 'account.modals.fullName.lastName',
+        name: 'lastName',
+        placeholder: 'account.modals.fullName.lastNamePlaceholder',
+        type: 'text',
+        required: true,
+        value: this.fieldValue(this.fullNameForm, 'lastName'),
+        valueChange: (value) => this.fullNameForm.get('lastName')?.setValue(value),
+        classes: 'space-y-2 w-full',
+        inputClasses: 'form-input',
+        error: this.controlInvalid(this.fullNameForm, 'lastName'),
+        hint: this.controlHint(this.fullNameForm, 'lastName', [
+          ['required', 'general.formErrors.required'],
+          ['maxlength', 'account.modals.fullName.maxLength'],
+        ]),
+      },
+    ];
+
+    return {
+      fields,
+      recaptcha: false,
+      submit: {
+        label: 'account.modals.fullName.submit',
+        labelLoading: 'account.modals.fullName.submitting',
+        labelSuccess: 'account.modals.fullName.submit',
+        labelError: 'account.modals.fullName.submit',
+        icon: '',
+        iconPosition: 'end',
+      },
+    };
+  }
+
+  get emailChangeFormObject(): FormObject {
+    const fields: FormField[] = [
+      {
+        label: 'account.modals.email.newEmail',
+        name: 'newEmail',
+        placeholder: 'account.modals.email.newEmailPlaceholder',
+        type: 'email',
+        required: true,
+        value: this.fieldValue(this.emailChangeForm, 'newEmail'),
+        valueChange: (value) => this.emailChangeForm.get('newEmail')?.setValue(value),
+        classes: 'space-y-2 w-full',
+        inputClasses: 'form-input',
+        error: this.emailChangeStep === 'form' && this.controlInvalid(this.emailChangeForm, 'newEmail'),
+        hint: this.emailChangeStep === 'form'
+          ? this.controlHint(this.emailChangeForm, 'newEmail', [
+            ['sameEmail', 'account.modals.email.sameError'],
+            ['email', 'account.modals.email.newEmailError'],
+            ['required', 'account.modals.email.newEmailError'],
+          ])
+          : '',
+        disabled: this.emailChangeStep === 'code',
+      },
+    ];
+
+    const submitBase = this.emailChangeStep === 'form'
+      ? 'account.modals.email.request'
+      : 'account.modals.email.confirm';
+    const submitLoading = this.emailChangeStep === 'form'
+      ? 'account.modals.email.requesting'
+      : 'account.modals.email.confirming';
+
+    return {
+      fields,
+      recaptcha: false,
+      submit: {
+        label: submitBase,
+        labelLoading: submitLoading,
+        labelSuccess: submitBase,
+        labelError: submitBase,
+        icon: '',
+        iconPosition: 'end',
+      },
+      footerContent: this.emailChangeFooterTpl,
+    };
+  }
+
+  get emailTwoFactorFormObject(): FormObject {
+    return {
+      fields: [],
+      recaptcha: false,
+      submit: {
+        label: 'account.auth.manage.email.confirm',
+        labelLoading: 'account.auth.manage.email.submitting',
+        labelSuccess: 'account.auth.manage.email.confirm',
+        labelError: 'account.auth.manage.email.confirm',
+        icon: '',
+        iconPosition: 'end',
+      },
+      headerContent: this.emailOtpHeaderTpl,
+      resetOnError: true,
+    };
+  }
+
+  get googleTwoFactorFormObject(): FormObject {
+    return {
+      fields: [],
+      recaptcha: false,
+      submit: {
+        label: 'account.auth.manage.google.confirm',
+        labelLoading: 'account.auth.manage.google.submitting',
+        labelSuccess: 'account.auth.manage.google.confirm',
+        labelError: 'account.auth.manage.google.confirm',
+        icon: '',
+        iconPosition: 'end',
+      },
+      headerContent: this.googleOtpHeaderTpl,
+      resetOnError: true,
+    };
+  }
+
+  get disableFormObject(): FormObject {
+    const isCodeStep = this.disableStep !== 'idle';
+    const fields: FormField[] = isCodeStep
+      ? []
+      : [
+        {
+          label: 'account.auth.manage.disable.passwordLabel',
+          name: 'password',
+          placeholder: 'auth.form.placeholder.password',
+          type: 'password',
+          required: true,
+          value: this.fieldValue(this.disableForm, 'password'),
+          valueChange: (value) => this.disableForm.get('password')?.setValue(value),
+          classes: 'space-y-2 w-full',
+          inputClasses: 'form-input',
+          error: this.controlInvalid(this.disableForm, 'password'),
+          hint: this.controlHint(this.disableForm, 'password', [
+            ['required', 'account.auth.manage.disable.passwordError'],
+          ]),
+          allowPasswordToggle: true,
+        },
+      ];
+
+    const submitBase = isCodeStep
+      ? 'account.auth.manage.disable.confirm'
+      : 'account.auth.manage.disable.request';
+    const submitLoading = isCodeStep
+      ? 'account.auth.manage.disable.confirming'
+      : 'account.auth.manage.disable.requesting';
+
+    return {
+      fields,
+      recaptcha: false,
+      submit: {
+        label: submitBase,
+        labelLoading: submitLoading,
+        labelSuccess: submitBase,
+        labelError: submitBase,
+        icon: '',
+        iconPosition: 'end',
+      },
+      headerContent: isCodeStep ? this.disableCodeHeaderTpl : undefined,
+      resetOnError: isCodeStep,
+    };
+  }
+
+  private controlInvalid(form: FormGroup, controlName: string): boolean {
+    const control = form.get(controlName);
+    if (!control) {
+      return false;
+    }
+    if (control.disabled) {
+      return false;
+    }
+    return control.invalid && (control.dirty || control.touched);
+  }
+
+  private controlHint(form: FormGroup, controlName: string, mappings: Array<[string, string]>, fallback?: string): string {
+    if (!this.controlInvalid(form, controlName)) {
+      return '';
+    }
+    const control = form.get(controlName);
+    const errors = control?.errors || {};
+    for (const [errorKey, translationKey] of mappings) {
+      if ((errors as Record<string, boolean>)[errorKey]) {
+        return this.i18n.translate(translationKey);
+      }
+    }
+    if (fallback) {
+      return this.i18n.translate(fallback);
+    }
+    return '';
+  }
+
+  private fieldValue(form: FormGroup, controlName: string): string {
+    const value = form.get(controlName)?.value;
+    return typeof value === 'string' ? value : (value ?? '') as string;
   }
 }

@@ -7,43 +7,13 @@
       </p>
     </div>
 
-    <form [formGroup]="vaultForm" (ngSubmit)="submitVaultForm()" class="space-y-4">
-      <div>
-        <app-label>{{ t('vault.form.title', 'Title') }} <span class="text-error-500">*</span></app-label>
-        <app-input-field [value]="vaultForm.get('name')?.value ?? ''"
-          (valueChange)="vaultForm.get('name')?.setValue($event)"
-          [placeholder]="t('vault.form.titlePlaceholder', 'My personal vault')"
-          [error]="shouldShowVaultError('name')" [hint]="vaultFieldError('name')"
-        />
-      </div>
-
-      <div>
-        <app-label>{{ t('vault.form.description', 'Description') }}</app-label>
-        <app-text-area [rows]="4" [value]="vaultForm.get('description')?.value ?? ''"
-          (valueChange)="vaultForm.get('description')?.setValue($event)"
-          [placeholder]="t('vault.form.descriptionPlaceholder', 'Optional context for this vault')"
-          className="resize-none"
-        />
-      </div>
-
-      <div class="flex items-center justify-end gap-3 pt-2">
-        <app-button variant="outline" size="sm" className="min-w-[120px]" (btnClick)="handleClose()">
-          {{ t('vault.form.cancel', 'Cancel') }}
-        </app-button>
-        <app-button size="sm" className="min-w-[150px] flex items-center justify-center gap-2"
-          [disabled]="vaultForm.invalid || isCreatingVault" (btnClick)="submitVaultForm()">
-          @if (isCreatingVault) {
-            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
-                 viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
-          }
-          <span>
-            {{ isCreatingVault ? t('vault.form.submitting', 'Creating...') : t('vault.form.submit', 'Create vault') }}
-          </span>
-        </app-button>
-      </div>
-    </form>
+    <app-form-layout
+      [formGroup]="vaultForm"
+      [formObject]="vaultFormObject"
+      [isSubmitting]="isCreatingVault"
+      [submitError]="submitError"
+      [submitStatus]="submitStatus"
+      (submitted)="submitVaultForm()"
+    />
   </div>
 </app-modal>

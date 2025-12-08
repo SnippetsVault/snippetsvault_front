@@ -1,17 +1,16 @@
 import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild} from '@angular/core';
 import {ReactiveFormsModule, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ModalComponent} from '../../components/modal/modal.component';
-import {LabelComponent} from '../../components/label/label.component';
-import {InputFieldComponent} from '../../components/input/input-field.component';
-import {TextAreaComponent} from '../../components/input/text-area.component';
-import {ButtonComponent} from '../../components/button/button.component';
 import {TranslationService} from '../../services/translation.service';
 import {VaultService} from '../../services/vault.service';
 import {ResponseService} from '../../services/response.service';
 import {FormErrorService} from '../../services/form-error.service';
 import {CreateVaultPayload} from '../../models/vault.model';
 import {finalize} from 'rxjs';
+import {FormLayoutComponent} from '../../layouts/form-layout/form-layout.component';
+import {FormField, FormObject} from '../../models/form.model';
+import {FormSubmitStatus} from '../../services/response.service';
 
 @Component({
   selector: 'app-vault-create-modal',
@@ -20,10 +19,7 @@ import {finalize} from 'rxjs';
     CommonModule,
     ModalComponent,
     ReactiveFormsModule,
-    LabelComponent,
-    InputFieldComponent,
-    TextAreaComponent,
-    ButtonComponent,
+    FormLayoutComponent,
   ],
   templateUrl: './vault-create-modal.component.html',
 })
@@ -35,6 +31,8 @@ export class VaultCreateModalComponent implements OnChanges {
 
   vaultForm: FormGroup;
   isCreatingVault = false;
+  submitError: string | null = null;
+  submitStatus: FormSubmitStatus | null = null;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -78,16 +76,18 @@ export class VaultCreateModalComponent implements OnChanges {
     };
 
     this.isCreatingVault = true;
+    this.submitError = null;
+    this.submitStatus = null;
     this.vaultService.createVault(payload)
       .pipe(finalize(() => this.isCreatingVault = false))
       .subscribe({
         next: (response) => {
-          this.responseService.notifySuccess(response, 'response.vault.create.success');
+          this.submitStatus = 'success';
           this.created.emit();
           this.handleClose();
         },
-        error: (error) => {
-          this.responseService.notifyError(error, 'response.vault.create.error');
+        error: () => {
+          this.submitStatus = 'error';
         },
       });
   }
@@ -105,5 +105,50 @@ export class VaultCreateModalComponent implements OnChanges {
       name: '',
       description: '',
     });
+    this.submitError = null;
+    this.submitStatus = null;
+  }
+
+  get vaultFormObject(): FormObject {
+    const fields: FormField[] = [
+      {
+        label: 'vault.form.title',
+        name: 'name',
+        placeholder: 'vault.form.titlePlaceholder',
+        type: 'text',
+        required: true,
+        value: this.vaultForm.get('name')?.value || '',
+        valueChange: (value) => this.vaultForm.get('name')?.setValue(value),
+        classes: 'space-y-1',
+        inputClasses: 'form-input',
+        error: this.shouldShowVaultError('name'),
+        hint: this.vaultFieldError('name'),
+      },
+      {
+        label: 'vault.form.description',
+        name: 'description',
+        placeholder: 'vault.form.descriptionPlaceholder',
+        type: 'textarea',
+        required: false,
+        value: this.vaultForm.get('description')?.value || '',
+        valueChange: (value) => this.vaultForm.get('description')?.setValue(value),
+        classes: 'space-y-1',
+        inputClasses: 'resize-none',
+      },
+    ];
+
+    return {
+      fields,
+      recaptcha: false,
+      submit: {
+        label: 'vault.form.submit',
+        labelLoading: 'vault.form.submitting',
+        labelSuccess: 'vault.form.submit',
+        labelError: 'vault.form.submit',
+        icon: '',
+        iconPosition: 'end',
+        className: 'min-w-[150px] flex items-center justify-center gap-2',
+      },
+    };
   }
 }

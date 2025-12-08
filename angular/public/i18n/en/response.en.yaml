@@ -247,6 +247,7 @@ response:
           found: "Team not found."
       access:
         denied: "Access denied."
+      error: "Unable to create the vault."
       success: "Vault created successfully."
     update:
       not:

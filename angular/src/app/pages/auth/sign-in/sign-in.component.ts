@@ -148,11 +148,6 @@ export class SignInComponent implements AfterViewInit {
     };
   }
 
-  get otpSubmitDisabled(): boolean {
-    const controlName = this.otpMode === 'backup' ? 'backup_code' : 'code';
-    return this.otpForm.get(controlName)?.invalid ?? false;
-  }
-
   async onSignIn() {
     if (this.form.invalid || this.isSubmitting) {
       this.form.markAllAsTouched();

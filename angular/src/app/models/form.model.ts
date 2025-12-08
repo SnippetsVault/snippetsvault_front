@@ -24,6 +24,7 @@ export interface FormField {
   allowPasswordToggle?: boolean;
   wrapperClasses?: string;
   inputClasses?: string;
+  rows?: number;
 }
 
 export interface FormSubmit {
@@ -33,6 +34,7 @@ export interface FormSubmit {
   labelError: string;
   icon: string;
   iconPosition: 'start' | 'end';
+  className?: string;
 }
 
 export type FormLayoutContent = TemplateRef<unknown> | string | null | undefined;

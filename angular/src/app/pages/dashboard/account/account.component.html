@@ -129,92 +129,14 @@
           </div>
         </div>
         @if (hasLocalProvider(account)) {
-          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="space-y-5">
-            <div class="grid gap-4 md:grid-cols-2">
-              <div class="space-y-2">
-                <app-label for="currentPassword">{{ 'account.security.change.currentLabel' | translate }}</app-label>
-                <app-input-field
-                  type="password"
-                  id="currentPassword"
-                  [value]="passwordForm.get('currentPassword')?.value"
-                  (valueChange)="passwordForm.get('currentPassword')?.setValue($event)"
-                  name="currentPassword"
-                  [placeholder]="'account.security.change.currentPlaceholder' | translate"
-                  [error]="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched"
-                ></app-input-field>
-                @if (passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched) {
-                  <p class="text-xs text-error-500">{{ 'account.security.change.currentError' | translate }}</p>
-                }
-              </div>
-              <div class="space-y-2">
-                <app-label for="newPassword">{{ 'account.security.change.newLabel' | translate }}</app-label>
-                <app-input-field
-                  type="password"
-                  id="newPassword"
-                  [value]="passwordForm.get('newPassword')?.value"
-                  (valueChange)="passwordForm.get('newPassword')?.setValue($event)"
-                  name="newPassword"
-                  [placeholder]="'account.security.change.newPlaceholder' | translate"
-                  [error]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
-                ></app-input-field>
-                @if (passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.hasError('required')) {
-                  <p class="text-xs text-error-500">{{ 'general.formErrors.required' | translate }}</p>
-                }
-              </div>
-              <div class="space-y-2 md:col-span-2">
-                <app-label for="confirmPassword">{{ 'account.security.change.confirmLabel' | translate }}</app-label>
-                <app-input-field
-                  type="password"
-                  id="confirmPassword"
-                  [value]="passwordForm.get('confirmPassword')?.value"
-                  (valueChange)="passwordForm.get('confirmPassword')?.setValue($event)"
-                  name="confirmPassword"
-                  [placeholder]="'account.security.change.confirmPlaceholder' | translate"
-                  [error]="passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched"
-                ></app-input-field>
-                @if (passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched) {
-                  <p class="text-xs text-error-500">
-                    {{ passwordForm.get('confirmPassword')?.hasError('mismatch')
-                    ? ('account.security.change.mismatch' | translate)
-                    : ('general.formErrors.required' | translate) }}
-                  </p>
-                }
-                <div class="mt-3 space-y-1" aria-live="polite">
-                  @for (rule of passwordRuleStates; track rule.label) {
-                    <div class="flex items-center gap-2 text-xs font-medium"
-                         [ngClass]="rule.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-error-500'">
-                      <i class="mdi mdi-16px"
-                         [ngClass]="rule.valid ? 'mdi-check-circle text-emerald-500 dark:text-emerald-400' : 'mdi-close-circle text-error-500'"></i>
-                      <span>{{ rule.label | translate }}</span>
-                    </div>
-                  }
-                </div>
-              </div>
-            </div>
-            @if ((passwordFormError$ | async); as passwordError) {
-              <p class="text-sm font-medium text-error-600" role="alert">{{ passwordError }}</p>
-            }
-            <div class="flex items-center justify-end gap-3">
-              <app-button
-                buttonType="submit"
-                className="inline-flex items-center justify-center gap-2"
-                [disabled]="loadingAction === 'password' || passwordForm.invalid"
-                [status]="passwordFormStatus$ | async"
-              >
-                @if (loadingAction === 'password') {
-                  <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                  </svg>
-                }
-                <span>
-                  {{ loadingAction === 'password'
-                    ? ('account.security.change.submitting' | translate)
-                    : ('account.security.change.submit' | translate) }}
-                </span>
-              </app-button>
-            </div>
-          </form>
+          <app-form-layout
+            [formGroup]="passwordForm"
+            [formObject]="passwordFormObject"
+            [submitError]="passwordFormError$ | async"
+            [isSubmitting]="loadingAction === 'password'"
+            [submitStatus]="passwordFormStatus$ | async"
+            (submitted)="changePassword()"
+          />
         } @else {
           <div class="space-y-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.security.createPassword.description' | translate }}</p>
@@ -397,63 +319,29 @@
       <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.fullName.title' | translate }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.modals.fullName.subtitle' | translate }}</p>
     </div>
-    <form [formGroup]="fullNameForm" (ngSubmit)="submitFullName()" class="space-y-4">
-      <div class="space-y-2">
-        <app-label for="modalFirstName">{{ 'account.modals.fullName.firstName' | translate }}</app-label>
-        <app-input-field
-          id="modalFirstName"
-          [value]="fullNameForm.get('firstName')?.value"
-          (valueChange)="fullNameForm.get('firstName')?.setValue($event)"
-          name="firstName"
-          [error]="fullNameForm.get('firstName')?.invalid && fullNameForm.get('firstName')?.touched"
-          [placeholder]="'account.modals.fullName.firstNamePlaceholder' | translate"
-        ></app-input-field>
-        @if (fullNameForm.get('firstName')?.invalid && fullNameForm.get('firstName')?.touched) {
-          <p class="text-xs text-error-500">
-            {{ fullNameForm.get('firstName')?.hasError('required') ? ('general.formErrors.required' | translate) : ('account.modals.fullName.maxLength' | translate) }}
-          </p>
-        }
-      </div>
-      <div class="space-y-2">
-        <app-label for="modalLastName">{{ 'account.modals.fullName.lastName' | translate }}</app-label>
-        <app-input-field
-          id="modalLastName"
-          [value]="fullNameForm.get('lastName')?.value"
-          (valueChange)="fullNameForm.get('lastName')?.setValue($event)"
-          name="lastName"
-          [error]="fullNameForm.get('lastName')?.invalid && fullNameForm.get('lastName')?.touched"
-          [placeholder]="'account.modals.fullName.lastNamePlaceholder' | translate"
-        ></app-input-field>
-        @if (fullNameForm.get('lastName')?.invalid && fullNameForm.get('lastName')?.touched) {
-          <p class="text-xs text-error-500">
-            {{ fullNameForm.get('lastName')?.hasError('required') ? ('general.formErrors.required' | translate) : ('account.modals.fullName.maxLength' | translate) }}
-          </p>
-        }
-      </div>
-      @if ((fullNameFormError$ | async); as fullNameError) {
-        <p class="text-sm font-medium text-error-600" role="alert">{{ fullNameError }}</p>
-      }
-      <app-button
-        buttonType="submit"
-        className="w-full inline-flex items-center justify-center gap-2"
-        [disabled]="loadingAction === 'fullname' || fullNameForm.invalid"
-        [status]="fullNameFormStatus$ | async"
-      >
-        @if (loadingAction === 'fullname') {
-          <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-          </svg>
-        }
-        <span>
-          {{ loadingAction === 'fullname'
-            ? ('account.modals.fullName.submitting' | translate)
-            : ('account.modals.fullName.submit' | translate) }}
-        </span>
-      </app-button>
-    </form>
+    <app-form-layout
+      [formGroup]="fullNameForm"
+      [formObject]="fullNameFormObject"
+      [submitError]="fullNameFormError$ | async"
+      [isSubmitting]="loadingAction === 'fullname'"
+      [submitStatus]="fullNameFormStatus$ | async"
+      (submitted)="submitFullName()"
+    />
   </div>
 </app-modal>
+
+<ng-template #passwordFormFooter>
+  <div class="mt-3 space-y-1" aria-live="polite">
+    @for (rule of passwordRuleStates; track rule.label) {
+      <div class="flex items-center gap-2 text-xs font-medium"
+           [ngClass]="rule.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-error-500'">
+        <i class="mdi mdi-16px"
+           [ngClass]="rule.valid ? 'mdi-check-circle text-emerald-500 dark:text-emerald-400' : 'mdi-close-circle text-error-500'"></i>
+        <span>{{ rule.label | translate }}</span>
+      </div>
+    }
+  </div>
+</ng-template>
 
 <app-modal [isOpen]="isEmailModalOpen" (close)="closeEmailModal()" className="max-w-lg mx-auto shadow-2xl">
   <div class="p-6 sm:p-8 space-y-6">
@@ -463,82 +351,38 @@
         {{ emailChangeStep === 'form' ? ('account.modals.email.subtitle' | translate) : ('account.modals.email.codeSubtitle' | translate) }}
       </p>
     </div>
-    <form [formGroup]="emailChangeForm" (ngSubmit)="submitEmailChange()" class="space-y-4">
-      <div class="space-y-2">
-        <app-label for="modalEmail">{{ 'account.modals.email.newEmail' | translate }}</app-label>
-        <app-input-field
-          id="modalEmail"
-          [value]="emailChangeForm.get('newEmail')?.value"
-          (valueChange)="emailChangeForm.get('newEmail')?.setValue($event)"
-          name="newEmail"
-          [disabled]="emailChangeStep === 'code'"
-          [error]="emailChangeForm.get('newEmail')?.invalid && emailChangeForm.get('newEmail')?.touched && emailChangeStep === 'form'"
-          [placeholder]="'account.modals.email.newEmailPlaceholder' | translate"
-        ></app-input-field>
-        @if (emailChangeStep === 'form' && emailChangeForm.get('newEmail')?.invalid && emailChangeForm.get('newEmail')?.touched) {
-          <p class="text-xs text-error-500">
-            {{
-              emailChangeForm.get('newEmail')?.hasError('sameEmail')
-                ? ('account.modals.email.sameError' | translate)
-                : ('account.modals.email.newEmailError' | translate)
-            }}
-          </p>
-        }
-      </div>
+    <app-form-layout
+      [formGroup]="emailChangeForm"
+      [formObject]="emailChangeFormObject"
+      [submitError]="changeEmailFormError$ | async"
+      [isSubmitting]="loadingAction === 'email-change'"
+      [submitStatus]="changeEmailFormStatus$ | async"
+      (submitted)="submitEmailChange()"
+    />
+    <ng-template #emailChangeFooter>
       @if (emailChangeStep === 'code') {
         <div class="space-y-2">
           <app-label for="emailCode">{{ 'account.modals.email.codeLabel' | translate }}</app-label>
-          <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(emailChangeForm, 'code', $event)"></ng-otp-input>
+          <div class="flex gap-2 sm:gap-4">
+            <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(emailChangeForm, 'code', $event)"></ng-otp-input>
+          </div>
           @if (emailChangeForm.get('code')?.invalid && emailChangeForm.get('code')?.touched) {
             <p class="text-xs text-error-500">{{ 'account.modals.email.codeError' | translate }}</p>
           }
         </div>
       }
-
       <p class="text-xs text-amber-600 dark:text-amber-400">
         {{ 'account.modals.email.warning' | translate }}
       </p>
-
-      @if ((changeEmailFormError$ | async); as emailChangeError) {
-        <p class="text-sm font-medium text-error-600" role="alert">{{ emailChangeError }}</p>
+      @if (emailChangeStep === 'code') {
+        <button type="button"
+                class="w-full btn-custom-secondary"
+                (click)="resetEmailChangeFlow()"
+                [disabled]="loadingAction === 'email-change'">
+          {{ 'account.modals.email.changeTarget' | translate }}
+        </button>
       }
-      <div class="space-y-2">
-        <app-button
-          buttonType="submit"
-          className="w-full inline-flex items-center justify-center gap-2"
-          [disabled]="loadingAction === 'email-change' || (emailChangeStep === 'form'
-            ? !!emailChangeForm.get('newEmail')?.invalid
-            : !!emailChangeForm.get('code')?.invalid)"
-          [status]="changeEmailFormStatus$ | async"
-        >
-          @if (loadingAction === 'email-change') {
-            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
-          }
-          <span>
-            {{
-              loadingAction === 'email-change'
-                ? (emailChangeStep === 'form'
-                  ? ('account.modals.email.requesting' | translate)
-                  : ('account.modals.email.confirming' | translate))
-                : (emailChangeStep === 'form'
-                  ? ('account.modals.email.request' | translate)
-                  : ('account.modals.email.confirm' | translate))
-            }}
-          </span>
-        </app-button>
-        @if (emailChangeStep === 'code') {
-          <button type="button"
-                  class="w-full btn-custom-secondary"
-                  (click)="resetEmailChangeFlow()"
-                  [disabled]="loadingAction === 'email-change'">
-            {{ 'account.modals.email.changeTarget' | translate }}
-          </button>
-        }
-      </div>
-    </form>
+    </ng-template>
   </div>
 </app-modal>
 
@@ -564,38 +408,27 @@
           </span>
         </div>
         @if (emailStep === 'code') {
-          <form [formGroup]="emailForm" (ngSubmit)="confirmEmailSetup()" class="mt-4 space-y-4">
-            <label class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-300">
-              {{ 'account.auth.manage.email.codeLabel' | translate }}
-            </label>
-            <div class="flex gap-2 sm:gap-4">
-              <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(emailForm, 'code', $event)"></ng-otp-input>
-            </div>
-            @if (emailForm.get('code')?.invalid && emailForm.get('code')?.touched) {
-              <p class="text-xs text-error-500">{{ 'account.auth.manage.email.codeError' | translate }}</p>
-            }
-            @if ((emailFormError$ | async); as emailSubmitError) {
-              <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailSubmitError }}</p>
-            }
-            <app-button
-              buttonType="submit"
-              className="w-full inline-flex items-center justify-center gap-2"
-              [disabled]="loadingAction === 'email' || emailForm.invalid"
-              [status]="emailFormStatus$ | async"
-            >
-              @if (loadingAction === 'email') {
-                <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                </svg>
+          <div class="mt-4 space-y-4">
+            <app-form-layout
+              [formGroup]="emailForm"
+              [formObject]="emailTwoFactorFormObject"
+              [submitError]="emailFormError$ | async"
+              [isSubmitting]="loadingAction === 'email'"
+              [submitStatus]="emailFormStatus$ | async"
+              (submitted)="confirmEmailSetup()"
+            />
+            <ng-template #emailOtpHeader>
+              <app-label>
+                {{ 'account.auth.manage.email.codeLabel' | translate }}
+              </app-label>
+              <div class="flex gap-2 sm:gap-4">
+                <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(emailForm, 'code', $event)"></ng-otp-input>
+              </div>
+              @if (emailForm.get('code')?.invalid && emailForm.get('code')?.touched) {
+                <p class="text-xs text-error-500">{{ 'account.auth.manage.email.codeError' | translate }}</p>
               }
-              <span>
-                {{ loadingAction === 'email'
-                  ? ('account.auth.manage.email.submitting' | translate)
-                  : ('account.auth.manage.email.confirm' | translate) }}
-              </span>
-            </app-button>
-          </form>
+            </ng-template>
+          </div>
         } @else {
           <div class="mt-4 space-y-4">
             <button type="button"
@@ -640,38 +473,23 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400 break-all">{{ googleSetup?.secret }}</p>
               </div>
             </div>
-            <form [formGroup]="googleForm" (ngSubmit)="confirmGoogleSetup()" class="space-y-4">
-              <label class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-300">
-                {{ 'account.auth.manage.google.codeLabel' | translate }}
-              </label>
+            <app-form-layout
+              [formGroup]="googleForm"
+              [formObject]="googleTwoFactorFormObject"
+              [submitError]="googleFormError$ | async"
+              [isSubmitting]="loadingAction === 'google'"
+              [submitStatus]="googleFormStatus$ | async"
+              (submitted)="confirmGoogleSetup()"
+            />
+            <ng-template #googleOtpHeader>
+              <app-label>{{ 'account.auth.manage.google.codeLabel' | translate }}</app-label>
               <div class="flex gap-2 sm:gap-4">
                 <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(googleForm, 'code', $event)"></ng-otp-input>
               </div>
               @if (googleForm.get('code')?.invalid && googleForm.get('code')?.touched) {
                 <p class="text-xs text-error-500">{{ 'account.auth.manage.google.codeError' | translate }}</p>
               }
-              @if ((googleFormError$ | async); as googleSubmitError) {
-                <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleSubmitError }}</p>
-              }
-              <app-button
-                buttonType="submit"
-                className="w-full inline-flex items-center justify-center gap-2"
-                [disabled]="loadingAction === 'google' || googleForm.invalid"
-                [status]="googleFormStatus$ | async"
-              >
-                @if (loadingAction === 'google') {
-                  <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                  </svg>
-                }
-                <span>
-                  {{ loadingAction === 'google'
-                    ? ('account.auth.manage.google.submitting' | translate)
-                    : ('account.auth.manage.google.confirm' | translate) }}
-                </span>
-              </app-button>
-            </form>
+            </ng-template>
           </div>
         } @else {
           <div class="mt-4 space-y-4">
@@ -743,82 +561,26 @@
       </div>
     </div>
 
-    <form [formGroup]="disableForm" (ngSubmit)="confirmDisable()" class="space-y-4">
-      @if (disableStep === 'idle') {
-        <div class="space-y-2">
-          <app-label>{{ 'account.auth.manage.disable.passwordLabel' | translate }}</app-label>
-          <app-input-field
-            type="password"
-            [value]="disableForm.get('password')?.value"
-            (valueChange)="disableForm.get('password')?.setValue($event)"
-            name="password"
-            class="form-input"
-            [placeholder]="'auth.form.placeholder.password' | translate"
-            [error]="!!disableForm.get('password')?.invalid && !!disableForm.get('password')?.touched"
-          ></app-input-field>
-          @if (disableForm.get('password')?.invalid && disableForm.get('password')?.touched) {
-            <p class="text-xs text-error-500">{{ 'account.auth.manage.disable.passwordError' | translate }}</p>
-          }
-          @if ((disableFormError$ | async); as disablePasswordError) {
-            <p class="text-sm font-medium text-error-600 mt-4 mb-2" role="alert">{{ disablePasswordError }}</p>
-          }
-          <button type="button"
-                  [ngClass]="{ 'mt-4': !(disableFormError$ | async) }"
-                  class="mt-4 w-full btn-custom-danger inline-flex items-center justify-center gap-2"
-                  [disabled]="!currentAccount?.twoFactor?.enabled || loadingAction === 'disable' || disableForm.get('password')?.invalid"
-                  (click)="confirmDisable()">
-            @if (loadingAction === 'disable') {
-              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-              </svg>
-            }
-            <span>
-              {{ loadingAction === 'disable'
-                ? ('account.auth.manage.disable.requesting' | translate)
-                : ('account.auth.manage.disable.request' | translate) }}
-            </span>
-          </button>
+    <div class="space-y-4">
+      <app-form-layout
+        [formGroup]="disableForm"
+        [formObject]="disableFormObject"
+        [submitError]="disableFormError$ | async"
+        [isSubmitting]="loadingAction === 'disable'"
+        [submitStatus]="disableFormStatus$ | async"
+        (submitted)="confirmDisable()"
+      />
+      <ng-template #disableCodeHeader>
+        <app-label>
+          {{ disableStep === 'google_code' ? ('account.auth.manage.disable.googleLabel' | translate) : ('account.auth.manage.disable.codeLabel' | translate) }}
+        </app-label>
+        <div class="flex gap-2 sm:gap-4">
+          <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(disableForm, 'code', $event)"></ng-otp-input>
         </div>
-      } @else {
-        <div class="space-y-2">
-          <label class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-300">
-            {{ disableStep === 'google_code' ? ('account.auth.manage.disable.googleLabel' | translate) : ('account.auth.manage.disable.codeLabel' | translate) }}
-          </label>
-          <div class="flex gap-2 sm:gap-4">
-            <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(disableForm, 'code', $event)"></ng-otp-input>
-          </div>
-          @if (disableForm.get('code')?.invalid && disableForm.get('code')?.touched) {
-            <p class="text-xs text-error-500">{{ 'account.auth.manage.disable.codeError' | translate }}</p>
-          }
-          @if ((disableFormError$ | async); as disableCodeError) {
-            <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ disableCodeError }}</p>
-          }
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button"
-                  class="btn-custom-danger inline-flex items-center justify-center gap-2"
-                  [disabled]="loadingAction === 'disable' || disableForm.get('code')?.invalid"
-                  (click)="confirmDisable()">
-            @if (loadingAction === 'disable') {
-              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-              </svg>
-            }
-            <span>
-              {{ loadingAction === 'disable'
-                ? ('account.auth.manage.disable.confirming' | translate)
-                : ('account.auth.manage.disable.confirm' | translate) }}
-            </span>
-          </button>
-          <button type="button"
-                  class="inline-flex items-center justify-center gap-2 rounded-lg transition px-4 py-3 text-sm shadow-theme-xs border border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-800/70"
-                  (click)="resetDisableFlow()">
-            {{ 'account.auth.manage.disable.cancel' | translate }}
-          </button>
-        </div>
-      }
-    </form>
+        @if (disableForm.get('code')?.invalid && disableForm.get('code')?.touched) {
+          <p class="text-xs text-error-500">{{ 'account.auth.manage.disable.codeError' | translate }}</p>
+        }
+      </ng-template>
+    </div>
   </div>
 </app-modal>

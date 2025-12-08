@@ -247,6 +247,7 @@ response:
           found: "Équipe introuvable."
       access:
         denied: "Accès refusé."
+      error: "Impossible de créer le coffre."
       success: "Coffre créé avec succès."
     update:
       not:
