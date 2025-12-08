@@ -37,7 +37,7 @@ export interface FormSubmit {
 
 export type FormLayoutContent = TemplateRef<unknown> | string | null | undefined;
 
-export interface AngularFormObject {
+export interface FormObject {
   fields: FormField[];
   recaptcha: boolean;
   submit: FormSubmit;

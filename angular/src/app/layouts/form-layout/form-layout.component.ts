@@ -7,7 +7,7 @@ import {InputFieldComponent} from '../../components/input/input-field.component'
 import {CheckboxComponent} from '../../components/input/checkbox.component';
 import {ButtonComponent} from '../../components/button/button.component';
 import {TranslatePipe} from '../../pipe/translate.pipe';
-import {AngularFormObject, FormField, FormLayoutContent} from '../../models/form.model';
+import {FormObject, FormField, FormLayoutContent} from '../../models/form.model';
 import {FormSubmitStatus} from '../../services/response.service';
 import {Subscription} from 'rxjs';
 
@@ -28,7 +28,7 @@ import {Subscription} from 'rxjs';
 export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input({required: true}) formGroup!: FormGroup;
-  @Input({required: true}) formObject!: AngularFormObject;
+  @Input({required: true}) formObject!: FormObject;
   @Input() submitError: string | null = null;
   @Input() isSubmitting = false;
   @Input() submitStatus: FormSubmitStatus | null = null;
@@ -43,8 +43,8 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
   constructor(private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
-    this.setSubmitStatus(this.submitStatus ?? null);
-    this.displayedSubmitError = this.submitError ?? null;
+    this.setSubmitStatus(null);
+    this.displayedSubmitError = null;
     this.subscribeToFormChanges();
   }
 
@@ -63,7 +63,9 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.formSubscription?.unsubscribe();
+    this.setSubmitStatus(null);
+    this.displayedSubmitError = null;
+    this.subscribeToFormChanges();
   }
 
   onSubmit(event?: Event) {

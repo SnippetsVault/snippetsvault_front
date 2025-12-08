@@ -18,7 +18,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {CommonModule, NgClass} from '@angular/common';
 import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
 import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
-import {AngularFormObject} from '../../../models/form.model';
+import {FormObject} from '../../../models/form.model';
 
 @Component({
   selector: 'app-social-callback',
@@ -112,7 +112,7 @@ export class SocialCallbackComponent implements OnInit, AfterViewInit {
     return this.otpHandler.otpConfig;
   }
 
-  get otpFormObject(): AngularFormObject {
+  get otpFormObject(): FormObject {
     const label = this.otpMode === 'backup'
       ? 'auth.twoStepVerification.verifyBackupCta'
       : 'auth.twoStepVerification.verifyCta';

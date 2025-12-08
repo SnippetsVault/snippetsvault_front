@@ -9,7 +9,7 @@ import {AuthService} from '../../../services/auth.service';
 import {FormErrorService} from '../../../services/form-error.service';
 import {RecaptchaService} from '../../../services/recaptcha.service';
 import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
-import {AngularFormObject, FormField, FORM_ERROR_KEYS} from '../../../models/form.model';
+import {FormObject, FormField, FORM_ERROR_KEYS} from '../../../models/form.model';
 import {Observable} from 'rxjs';
 
 @Component({
@@ -55,7 +55,7 @@ export class ForgotPasswordComponent implements AfterViewInit {
     this.cdr.detectChanges();
   }
 
-  get formObject(): AngularFormObject {
+  get formObject(): FormObject {
     return {
       fields: this.buildFields(),
       recaptcha: true,
