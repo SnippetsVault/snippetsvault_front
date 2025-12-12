@@ -16,6 +16,9 @@ auth:
       lastName: "Nom"
     forgotPasswordLink: "Mot de passe oublié ?"
     captchaError: "Impossible de vérifier le reCAPTCHA. Veuillez réessayer."
+    next: "Suivant"
+    back: "Retour"
+    step: "Étape"
   signin:
     title: "Connexion"
     subtitle: "Saisissez votre e-mail et votre mot de passe pour vous connecter."
@@ -34,6 +37,9 @@ auth:
     submitting: "Création du compte..."
     terms: "En créant un compte, vous acceptez les Conditions générales et la Politique de confidentialité."
     captchaError: "Impossible de vérifier le reCAPTCHA. Veuillez réessayer."
+    steps:
+      personalInfo: "Informations personnelles"
+      security: "Sécurité"
     emailSent:
       title: "Vérifiez votre boîte mail"
       descriptionPrefix: "Un lien de confirmation vient d'être envoyé à l'adresse email"
@@ -87,10 +93,3 @@ auth:
     error: "Le lien de confirmation est invalide ou expiré."
     cta: "Aller à la connexion"
     retry: "Créer un compte"
-  password:
-    rules:
-      length: "Au moins 8 caractères"
-      uppercase: "Au moins une majuscule"
-      number: "Au moins un chiffre"
-      special: "Au moins un caractère spécial"
-      match: "La confirmation correspond"

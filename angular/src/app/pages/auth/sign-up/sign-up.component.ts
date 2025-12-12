@@ -6,7 +6,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
-import {AsyncPipe, CommonModule, NgClass} from '@angular/common';
+import {AsyncPipe, CommonModule} from '@angular/common';
 import {RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
@@ -29,7 +29,6 @@ import {Observable} from 'rxjs';
     ReactiveFormsModule,
     TranslatePipe,
     FormLayoutComponent,
-    NgClass,
   ],
   templateUrl: './sign-up.component.html',
   styles: ``
@@ -40,11 +39,10 @@ export class SignUpComponent implements AfterViewInit {
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
+  readonly signupStepLabels = ['auth.signup.steps.personalInfo', 'auth.signup.steps.security'];
   private signUpHeaderTemplate?: TemplateRef<unknown>;
-  private signUpFooterTemplate?: TemplateRef<unknown>;
 
   @ViewChild('signUpFormHeader', {static: true}) signUpFormHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('signUpFormFooter', {static: true}) signUpFormFooterTpl?: TemplateRef<unknown>;
 
   constructor(
     private fb: FormBuilder,
@@ -60,7 +58,12 @@ export class SignUpComponent implements AfterViewInit {
     this.form = this.fb.group({
       firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
       lastName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
-      email: ['', [Validators.required, Validators.email]],
+      email: ['',
+        [
+          Validators.required,
+          Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/),
+        ],
+      ],
       password: ['', [Validators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
       confirmPassword: ['', [Validators.required, Validators.minLength(8)]],
       acceptTerms: [false, Validators.requiredTrue],
@@ -69,7 +72,6 @@ export class SignUpComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.signUpHeaderTemplate = this.signUpFormHeaderTpl ?? undefined;
-    this.signUpFooterTemplate = this.signUpFormFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -86,35 +88,7 @@ export class SignUpComponent implements AfterViewInit {
         iconPosition: 'end',
       },
       headerContent: this.signUpHeaderTemplate,
-      footerContent: this.signUpFooterTemplate,
     };
-  }
-
-  get passwordRuleStates() {
-    const password = this.form.get('password')?.value || '';
-    const confirmPassword = this.form.get('confirmPassword')?.value || '';
-    return [
-      {
-        label: 'auth.password.rules.length',
-        valid: password.length >= 8,
-      },
-      {
-        label: 'auth.password.rules.uppercase',
-        valid: /[A-Z]/.test(password),
-      },
-      {
-        label: 'auth.password.rules.number',
-        valid: /\d/.test(password),
-      },
-      {
-        label: 'auth.password.rules.special',
-        valid: /[^A-Za-z0-9]/.test(password),
-      },
-      {
-        label: 'auth.password.rules.match',
-        valid: !!password && password === confirmPassword,
-      },
-    ];
   }
 
   get socialLinks() {
@@ -177,6 +151,7 @@ export class SignUpComponent implements AfterViewInit {
         name: 'firstName',
         placeholder: 'auth.form.placeholder.firstName',
         type: 'text',
+        stepIndex: 0,
         required: true,
         value: this.form.get('firstName')?.value || '',
         valueChange: (value) => this.form.get('firstName')?.setValue(value),
@@ -190,6 +165,7 @@ export class SignUpComponent implements AfterViewInit {
         name: 'lastName',
         placeholder: 'auth.form.placeholder.lastName',
         type: 'text',
+        stepIndex: 0,
         required: true,
         value: this.form.get('lastName')?.value || '',
         valueChange: (value) => this.form.get('lastName')?.setValue(value),
@@ -203,6 +179,7 @@ export class SignUpComponent implements AfterViewInit {
         name: 'email',
         placeholder: 'auth.form.placeholder.email',
         type: 'email',
+        stepIndex: 0,
         required: true,
         value: this.form.get('email')?.value || '',
         valueChange: (value) => this.form.get('email')?.setValue(value),
@@ -216,6 +193,7 @@ export class SignUpComponent implements AfterViewInit {
         name: 'password',
         placeholder: 'auth.form.placeholder.password',
         type: 'password',
+        stepIndex: 1,
         required: true,
         value: this.form.get('password')?.value || '',
         valueChange: (value) => this.form.get('password')?.setValue(value),
@@ -230,6 +208,7 @@ export class SignUpComponent implements AfterViewInit {
         name: 'confirmPassword',
         placeholder: 'auth.form.placeholder.confirmPassword',
         type: 'password',
+        stepIndex: 1,
         required: true,
         value: this.form.get('confirmPassword')?.value || '',
         valueChange: (value) => this.form.get('confirmPassword')?.setValue(value),
@@ -244,6 +223,7 @@ export class SignUpComponent implements AfterViewInit {
         name: 'acceptTerms',
         placeholder: '',
         type: 'checkbox',
+        stepIndex: 1,
         required: true,
         value: this.form.get('acceptTerms')?.value || false,
         valueChange: (value) => this.form.get('acceptTerms')?.setValue(!!value),

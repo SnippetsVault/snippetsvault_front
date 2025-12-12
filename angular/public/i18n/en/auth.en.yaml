@@ -16,6 +16,9 @@ auth:
       lastName: "Last name"
     forgotPasswordLink: "Forgot password?"
     captchaError: "We couldn't verify the reCAPTCHA. Please try again."
+    next: "Next"
+    back: "Back"
+    step: "Step"
   signin:
     title: "Sign in"
     subtitle: "Enter your email and password to sign in."
@@ -34,6 +37,9 @@ auth:
     submitting: "Creating account..."
     terms: "By creating an account, you agree to the Terms and Conditions and Privacy Policy."
     captchaError: "We couldn't verify the reCAPTCHA. Please try again."
+    steps:
+      personalInfo: "Personal information"
+      security: "Security"
     emailSent:
       title: "Check your inbox"
       descriptionPrefix: "We’ve just sent a confirmation link to"

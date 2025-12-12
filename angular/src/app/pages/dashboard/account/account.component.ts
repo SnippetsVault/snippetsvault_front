@@ -35,7 +35,6 @@ export class AccountComponent {
   passwordForm: FormGroup;
   fullNameForm: FormGroup;
   emailChangeForm: FormGroup;
-  @ViewChild('passwordFormFooter') passwordFormFooterTpl?: TemplateRef<unknown>;
   @ViewChild('emailChangeFooter') emailChangeFooterTpl?: TemplateRef<unknown>;
   @ViewChild('emailOtpHeader') emailOtpHeaderTpl?: TemplateRef<unknown>;
   @ViewChild('googleOtpHeader') googleOtpHeaderTpl?: TemplateRef<unknown>;
@@ -116,7 +115,7 @@ export class AccountComponent {
       lastName: ['', [Validators.required, Validators.maxLength(100)]],
     });
     this.emailChangeForm = this.fb.group({
-      newEmail: ['', [Validators.required, Validators.email, this.sameEmailValidator]],
+      newEmail: ['', [Validators.required, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/), this.sameEmailValidator]],
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
     this.account$ = this.accountService.loadAccount().pipe(
@@ -589,33 +588,6 @@ export class AccountComponent {
     });
   }
 
-  get passwordRuleStates() {
-    const newPassword = this.passwordForm.get('newPassword')?.value || '';
-    const confirmPassword = this.passwordForm.get('confirmPassword')?.value || '';
-    return [
-      {
-        label: 'auth.password.rules.length',
-        valid: newPassword.length >= 8,
-      },
-      {
-        label: 'auth.password.rules.uppercase',
-        valid: /[A-Z]/.test(newPassword),
-      },
-      {
-        label: 'auth.password.rules.number',
-        valid: /\d/.test(newPassword),
-      },
-      {
-        label: 'auth.password.rules.special',
-        valid: /[^A-Za-z0-9]/.test(newPassword),
-      },
-      {
-        label: 'auth.password.rules.match',
-        valid: !!newPassword && newPassword === confirmPassword,
-      },
-    ];
-  }
-
   get passwordFormObject(): FormObject {
     const fields: FormField[] = [
       {
@@ -681,7 +653,6 @@ export class AccountComponent {
         iconPosition: 'end',
         className: 'w-auto inline-flex items-center justify-center gap-2',
       },
-      footerContent: this.passwordFormFooterTpl,
     };
   }
 

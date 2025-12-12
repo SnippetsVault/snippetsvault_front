@@ -5,22 +5,24 @@ import {booleanAttribute, Component, EventEmitter, Input, Output} from '@angular
   selector: 'app-input-field',
   imports: [CommonModule],
   template: `
-    <div class="relative">
-      <input
-        [type]="type"
-        [id]="id"
-        [name]="name"
-        [placeholder]="placeholder"
-        [value]="value"
-        [min]="min"
-        [max]="max"
-        [step]="step"
-        [disabled]="disabled"
-        [ngClass]="inputClasses"
-        (input)="onInput($event)"
-      />
+    <div class="space-y-1">
+      <div class="relative">
+        <input
+          [type]="type"
+          [id]="id"
+          [name]="name"
+          [placeholder]="placeholder"
+          [value]="value"
+          [min]="min"
+          [max]="max"
+          [step]="step"
+          [disabled]="disabled"
+          [ngClass]="inputClasses"
+          (input)="onInput($event)"
+        />
+      </div>
 
-      @if (hint) {
+      @if (!hideHint && hint) {
         <p class="mt-1.5 text-xs"
            [ngClass]="{
           'text-error-500': error,
@@ -47,6 +49,7 @@ export class InputFieldComponent {
   @Input() success: boolean = false;
   @Input({transform: booleanAttribute}) error: boolean = false;
   @Input() hint?: string;
+  @Input({transform: booleanAttribute}) hideHint = false;
   @Input() className: string = '';
 
   @Output() valueChange = new EventEmitter<string | number>();

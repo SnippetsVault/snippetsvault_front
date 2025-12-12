@@ -1,8 +1,8 @@
 import {AfterViewInit, ChangeDetectorRef, Component, TemplateRef, ViewChild} from '@angular/core';
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
-import {ActivatedRoute, Router, RouterModule} from '@angular/router';
+import {ActivatedRoute, RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {AsyncPipe, CommonModule, NgClass} from '@angular/common';
+import {AsyncPipe, CommonModule} from '@angular/common';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
 import {AuthService} from '../../../services/auth.service';
@@ -22,7 +22,6 @@ import {Observable} from 'rxjs';
     RouterModule,
     ReactiveFormsModule,
     TranslatePipe,
-    NgClass,
   ],
   templateUrl: './reset-password.component.html',
   styles: ``
@@ -35,10 +34,8 @@ export class ResetPasswordComponent implements AfterViewInit {
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
   private resetPasswordHeaderTemplate?: TemplateRef<unknown>;
-  private resetPasswordFooterTemplate?: TemplateRef<unknown>;
 
   @ViewChild('resetPasswordFormHeader', {static: true}) resetPasswordFormHeaderTpl?: TemplateRef<unknown>;
-  @ViewChild('resetPasswordFormFooter', {static: true}) resetPasswordFormFooterTpl?: TemplateRef<unknown>;
 
   constructor(
     route: ActivatedRoute,
@@ -47,7 +44,6 @@ export class ResetPasswordComponent implements AfterViewInit {
     private formErrorService: FormErrorService,
     private recaptchaService: RecaptchaService,
     private responseService: ResponseService,
-    private router: Router,
     private cdr: ChangeDetectorRef,
   ) {
     this.token = route.snapshot.paramMap.get('token');
@@ -61,7 +57,6 @@ export class ResetPasswordComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.resetPasswordHeaderTemplate = this.resetPasswordFormHeaderTpl ?? undefined;
-    this.resetPasswordFooterTemplate = this.resetPasswordFormFooterTpl ?? undefined;
     this.cdr.detectChanges();
   }
 
@@ -78,20 +73,7 @@ export class ResetPasswordComponent implements AfterViewInit {
         iconPosition: 'end',
       },
       headerContent: this.resetPasswordHeaderTemplate,
-      footerContent: this.resetPasswordFooterTemplate,
     };
-  }
-
-  get passwordRuleStates() {
-    const password = this.form.get('password')?.value || '';
-    const confirmPassword = this.form.get('confirmPassword')?.value || '';
-    return [
-      {label: 'auth.password.rules.length', valid: password.length >= 8},
-      {label: 'auth.password.rules.uppercase', valid: /[A-Z]/.test(password)},
-      {label: 'auth.password.rules.number', valid: /\d/.test(password)},
-      {label: 'auth.password.rules.special', valid: /[^A-Za-z0-9]/.test(password)},
-      {label: 'auth.password.rules.match', valid: !!password && password === confirmPassword},
-    ];
   }
 
   async onSubmit() {

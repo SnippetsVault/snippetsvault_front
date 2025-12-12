@@ -19,6 +19,7 @@ export interface FormField {
   visibleIf?: () => boolean;
   multiple?: boolean;
   disabled?: boolean;
+  stepIndex?: number;
   hint?: string;
   error?: boolean;
   allowPasswordToggle?: boolean;

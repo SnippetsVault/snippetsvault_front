@@ -34,6 +34,7 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
   @Input() submitError: string | null = null;
   @Input() isSubmitting = false;
   @Input() submitStatus: FormSubmitStatus | null = null;
+  @Input() stepLabels?: string[];
   @Output() submitted = new EventEmitter<void>();
 
   private passwordVisibility = new Map<string, boolean>();
@@ -41,6 +42,7 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
   currentSubmitStatus: FormSubmitStatus | null = null;
   private suppressStatusReset = false;
   displayedSubmitError: string | null = null;
+  currentStep = 0;
 
   constructor(private sanitizer: DomSanitizer) {}
 
@@ -61,6 +63,10 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
 
     if ('formGroup' in changes) {
       this.subscribeToFormChanges();
+    }
+
+    if ('formObject' in changes || 'stepLabels' in changes) {
+      this.clampCurrentStep();
     }
   }
 
@@ -85,7 +91,7 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   hasVisibleFields(): boolean {
-    return (this.formObject.fields || []).some((field) => this.fieldVisible(field));
+    return this.currentStepFields.length > 0;
   }
 
   fieldType(field: FormField): string {
@@ -210,6 +216,84 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
     }
     if (status === 'error' && this.shouldResetOnError()) {
       this.resetFormControls();
+    }
+  }
+
+  get currentStepFields(): FormField[] {
+    if (!this.formObject?.fields?.length) {
+      return [];
+    }
+
+    const fields = this.formObject.fields.filter((field) => this.fieldVisible(field));
+    if (!this.isMultiStep) {
+      return fields;
+    }
+    return fields.filter((field) => (field.stepIndex ?? 0) === this.currentStep);
+  }
+
+  get stepCount(): number {
+    const labelCount = this.stepLabels?.length ?? 0;
+    const maxStepIndex = this.formObject?.fields?.reduce(
+      (max, field) => Math.max(max, field.stepIndex ?? 0),
+      0
+    ) ?? 0;
+    const fieldSteps = maxStepIndex + 1;
+    return Math.max(1, labelCount, fieldSteps);
+  }
+
+  get isMultiStep(): boolean {
+    return this.stepCount > 1;
+  }
+
+  get isLastStep(): boolean {
+    return this.currentStep >= this.stepCount - 1;
+  }
+
+  get progressPercentage(): number {
+    const count = this.stepCount;
+    if (!count) return 0;
+    return ((this.currentStep + 1) / count) * 100;
+  }
+
+  get currentStepLabel(): string | undefined {
+    return this.stepLabels?.[this.currentStep];
+  }
+
+  previousStep() {
+    if (this.currentStep <= 0) {
+      return;
+    }
+    this.currentStep = Math.max(0, this.currentStep - 1);
+  }
+
+  nextStep() {
+    this.markCurrentStepTouched();
+    if (!this.isCurrentStepValid()) {
+      return;
+    }
+    if (this.currentStep < this.stepCount - 1) {
+      this.currentStep++;
+    }
+  }
+
+  private markCurrentStepTouched() {
+    this.currentStepFields.forEach((field) => {
+      const control = this.formGroup.get(field.name);
+      control?.markAsTouched();
+    });
+  }
+
+  private isCurrentStepValid(): boolean {
+    return this.currentStepFields.every((field) => {
+      const control = this.formGroup.get(field.name);
+      return !control || control.valid;
+    });
+  }
+
+  private clampCurrentStep() {
+    const lastIndex = Math.max(0, this.stepCount - 1);
+    if (this.currentStep > lastIndex) {
+      this.currentStep = lastIndex;
     }
   }
 

@@ -3,6 +3,7 @@
     <app-form-layout
       [formGroup]="form"
       [formObject]="formObject"
+      [stepLabels]="signupStepLabels"
       [submitError]="formErrorMessage$ | async"
       [isSubmitting]="isSubmitting"
       [submitStatus]="formStatus$ | async"
@@ -64,7 +65,7 @@
       </a>
     </div>
 
-    <div class="relative py-3 sm:py-5">
+    <div class="relative">
       <div class="absolute inset-0 flex items-center">
         <div class="w-full border-t border-gray-200 dark:border-gray-800"></div>
       </div>
@@ -73,19 +74,6 @@
           {{ 'auth.form.or' | translate }}
         </span>
       </div>
-    </div>
-  </ng-template>
-
-  <ng-template #signUpFormFooter>
-    <div class="mt-3 space-y-1" aria-live="polite">
-      @for (rule of passwordRuleStates; track rule.label) {
-        <div class="flex items-center gap-2 text-xs font-medium"
-             [ngClass]="rule.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-error-500'">
-          <i class="mdi mdi-16px"
-             [ngClass]="rule.valid ? 'mdi-check-circle text-emerald-500 dark:text-emerald-400' : 'mdi-close-circle text-error-500'"></i>
-          <span>{{ rule.label | translate }}</span>
-        </div>
-      }
     </div>
   </ng-template>
 </app-auth-layout>
