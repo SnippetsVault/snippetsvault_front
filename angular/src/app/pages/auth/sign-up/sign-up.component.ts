@@ -58,12 +58,7 @@ export class SignUpComponent implements AfterViewInit {
     this.form = this.fb.group({
       firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
       lastName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
-      email: ['',
-        [
-          Validators.required,
-          Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/),
-        ],
-      ],
+      email: ['', [Validators.required, this.formErrorService.strictEmail()]],
       password: ['', [Validators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
       confirmPassword: ['', [Validators.required, Validators.minLength(8)]],
       acceptTerms: [false, Validators.requiredTrue],

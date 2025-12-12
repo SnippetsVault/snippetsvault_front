@@ -30,14 +30,22 @@
         <div [ngClass]="['w-full', 'px-2', field.classes]">
         @switch (field.type) {
           @case ('checkbox') {
-            <div class="flex items-center gap-3">
-              <app-checkbox
-                [label]="field.label | translate"
-                [checked]="checkboxValue(field)"
-                (checkedChange)="field.valueChange?.($event)"
-                [disabled]="field.disabled ?? false"
-                [className]="field.inputClasses || ''"
-              />
+            <div [ngClass]="field.wrapperClasses || ''" class="flex flex-col gap-1">
+              <div class="flex items-center gap-3">
+                <app-checkbox
+                  [label]="field.label | translate"
+                  [checked]="checkboxValue(field)"
+                  (checkedChange)="field.valueChange?.($event)"
+                  [disabled]="field.disabled ?? false"
+                  [className]="field.inputClasses || ''"
+                  [error]="field.error || !!field.hint"
+                />
+              </div>
+              @if (field.hint) {
+                <p class="text-xs text-error-500">
+                  {{ field.hint }}
+                </p>
+              }
             </div>
           }
           @case ('textarea') {

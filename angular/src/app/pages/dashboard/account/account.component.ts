@@ -19,6 +19,7 @@ import {FormField, FormObject, FORM_ERROR_KEYS} from '../../../models/form.model
 import {TokenStorageService} from '../../../services/token-storage.service';
 import {UserService} from '../../../services/user.service';
 import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
+import {FormErrorService} from '../../../services/form-error.service';
 
 @Component({
   selector: 'app-account',
@@ -82,7 +83,8 @@ export class AccountComponent {
               private responseService: ResponseService,
               private tokenStorage: TokenStorageService,
               private userService: UserService,
-              private router: Router) {
+              private router: Router,
+              private formErrorService: FormErrorService) {
     this.emailFormError$ = this.responseService.formError$(this.emailFormErrorKey);
     this.googleFormError$ = this.responseService.formError$(this.googleFormErrorKey);
     this.disableFormError$ = this.responseService.formError$(this.disableFormErrorKey);
@@ -115,7 +117,7 @@ export class AccountComponent {
       lastName: ['', [Validators.required, Validators.maxLength(100)]],
     });
     this.emailChangeForm = this.fb.group({
-      newEmail: ['', [Validators.required, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/), this.sameEmailValidator]],
+      newEmail: ['', [Validators.required, this.formErrorService.strictEmail(), this.sameEmailValidator]],
       code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
     });
     this.account$ = this.accountService.loadAccount().pipe(

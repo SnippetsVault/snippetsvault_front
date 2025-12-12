@@ -90,7 +90,7 @@ export class SignInComponent implements AfterViewInit {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)]],
+      email: ['', [Validators.required, this.formErrorService.strictEmail()]],
       password: ['', [Validators.required]],
       remember: [false],
     });

@@ -54,6 +54,26 @@ export class FormErrorService {
     };
   }
 
+  email(): ValidatorFn {
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return (control: AbstractControl | null): ValidationErrors | null => {
+      if (!control) return null;
+      const value = control.value ?? '';
+      if (!value) return null;
+      return pattern.test(value) ? null : {email: true};
+    };
+  }
+
+  strictEmail(): ValidatorFn {
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    return (control: AbstractControl | null): ValidationErrors | null => {
+      if (!control) return null;
+      const value = control.value ?? '';
+      if (!value) return null;
+      return pattern.test(value) ? null : {email: true};
+    };
+  }
+
   private translateError(key: string, value: unknown): string {
     switch (key) {
       case 'required':

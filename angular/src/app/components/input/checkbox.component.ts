@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {booleanAttribute, Component, EventEmitter, Input, Output} from '@angular/core';
 
 @Component({
   selector: 'app-checkbox',
@@ -13,8 +13,8 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
         <input
           [id]="id"
           type="checkbox"
-          class="w-5 h-5 appearance-none cursor-pointer dark:border-gray-700 border border-gray-300 checked:border-transparent rounded-md checked:bg-brand-500 disabled:opacity-60"
-          [ngClass]="className"
+          class="w-5 h-5 appearance-none cursor-pointer rounded-md border checked:border-transparent checked:bg-brand-500 transition-colors disabled:opacity-60"
+          [ngClass]="checkboxStateClasses"
           [checked]="checked"
           (change)="onChange($event)"
           [disabled]="disabled"
@@ -78,7 +78,28 @@ export class CheckboxComponent {
   @Input() className = '';
   @Input() id?: string;
   @Input() disabled = false;
+  @Input({transform: booleanAttribute}) error = false;
   @Output() checkedChange = new EventEmitter<boolean>();
+
+  get checkboxStateClasses(): string {
+    const classes: string[] = [];
+    if (this.className?.trim()) {
+      classes.push(this.className.trim());
+    }
+
+    if (this.disabled) {
+      classes.push('cursor-not-allowed opacity-60 border-gray-300 dark:border-gray-700');
+      return classes.join(' ');
+    }
+
+    if (this.error) {
+      classes.push('border-error-500 focus:border-error-500 focus:ring-error-500/20 dark:border-error-500 dark:focus:border-error-800');
+    } else {
+      classes.push('border-gray-300 dark:border-gray-700 focus:border-brand-300 focus:ring-brand-500/20 dark:focus:border-brand-800');
+    }
+
+    return classes.join(' ');
+  }
 
   onChange(event: Event) {
     const input = event.target as HTMLInputElement;
