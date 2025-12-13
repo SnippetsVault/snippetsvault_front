@@ -10,6 +10,8 @@ import {ActivatedRoute, Router, RouterModule} from '@angular/router';
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
 import {TokenStorageService} from '../../../services/token-storage.service';
 import {SocialProvider, AuthService} from '../../../services/auth.service';
+import {RecaptchaService} from '../../../services/recaptcha.service';
+import {ResponseService} from '../../../services/response.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {NgOtpInputComponent, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/label/label.component';
@@ -43,6 +45,7 @@ export class SocialCallbackComponent implements OnInit, AfterViewInit {
   twoFactorRequired = false;
   twoFactorProvider = '';
   challenge = '';
+  isResendingCode = false;
   private activeProvider: SocialProvider | '' = '';
   private otpHandler: OtpController;
   private otpHeaderTemplate?: TemplateRef<unknown>;
@@ -61,6 +64,8 @@ export class SocialCallbackComponent implements OnInit, AfterViewInit {
     private router: Router,
     private tokenStorage: TokenStorageService,
     private authService: AuthService,
+    private recaptchaService: RecaptchaService,
+    private responseService: ResponseService,
     private otpService: OtpService,
     private cdr: ChangeDetectorRef,
   ) {
@@ -158,11 +163,42 @@ export class SocialCallbackComponent implements OnInit, AfterViewInit {
     return this.otpHandler.handleOtpSubmit();
   }
 
+  async resendCode() {
+    if (this.isResendingCode || this.twoFactorProvider !== 'email' || !this.twoFactorRequired || !this.challenge || !this.provider) {
+      return;
+    }
+
+    this.isResendingCode = true;
+    const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
+    if (!captchaToken) {
+      this.isResendingCode = false;
+      return;
+    }
+
+    this.responseService.clearFormError(this.otpHandler.otpFormErrorKey);
+    const payload: any = {
+      provider: 'email',
+      challenge: this.challenge,
+      oauth_provider: this.provider,
+      recaptchaToken: captchaToken,
+    };
+    this.authService.resendTwoFactorCode(payload).subscribe({
+      next: (response) => {
+        this.responseService.notifySuccess(response);
+      },
+      error: (error) => {
+        this.responseService.notifyError(error);
+      },
+    }).add(() => {
+      this.isResendingCode = false;
+    });
+  }
+
   private prepareOtpPayload(payload: any): boolean {
     if (!this.twoFactorRequired) {
       return false;
     }
-    const provider = this.assertProvider(this.twoFactorProvider || this.provider);
+    const provider = this.assertProvider(this.provider) || this.assertProvider(this.twoFactorProvider);
     if (!provider || !this.challenge) {
       return false;
     }
@@ -216,6 +252,9 @@ export class SocialCallbackComponent implements OnInit, AfterViewInit {
       this.challenge = storedChallenge.challenge;
       this.twoFactorProvider = storedChallenge.provider;
       this.status = 'working';
+      if (storedChallenge.socialProvider) {
+        this.provider = storedChallenge.socialProvider;
+      }
       return;
     }
 
@@ -272,11 +311,15 @@ export class SocialCallbackComponent implements OnInit, AfterViewInit {
 
   private persistChallenge(challenge: string, providerType: string) {
     if (typeof window === 'undefined') return;
-    const payload = JSON.stringify({challenge, provider: providerType || ''});
+    const payload = JSON.stringify({
+      challenge,
+      provider: providerType || '',
+      socialProvider: this.provider || '',
+    });
     window.sessionStorage.setItem(this.getStorageKey(), payload);
   }
 
-  private loadStoredChallenge(): {challenge: string; provider: string} | null {
+  private loadStoredChallenge(): {challenge: string; provider: string; socialProvider: SocialProvider | ''} | null {
     if (typeof window === 'undefined') return null;
     const raw = window.sessionStorage.getItem(this.getStorageKey());
     if (!raw) {
@@ -286,7 +329,12 @@ export class SocialCallbackComponent implements OnInit, AfterViewInit {
     try {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed.challenge === 'string') {
-        return {challenge: parsed.challenge, provider: parsed.provider || ''};
+        const socialProvider = this.isSupportedProvider(parsed.socialProvider) ? parsed.socialProvider : '';
+        return {
+          challenge: parsed.challenge,
+          provider: parsed.provider || '',
+          socialProvider,
+        };
       }
     } catch {
       return null;

@@ -188,13 +188,13 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
         fallback: 'Menu',
         items: this.navItems,
       },
-      {
-        id: 'vaults',
-        prefix: 'vaults',
-        titleKey: 'sidebar.groups.vault.title',
-        fallback: 'Vaults',
-        items: this.vaultNavItems,
-      },
+      // {
+      //   id: 'vaults',
+      //   prefix: 'vaults',
+      //   titleKey: 'sidebar.groups.vault.title',
+      //   fallback: 'Vaults',
+      //   items: this.vaultNavItems,
+      // },
     ];
   }
 

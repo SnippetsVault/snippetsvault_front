@@ -48,6 +48,14 @@ export interface ProviderTwoStepPayload {
 
 export type SocialProvider = 'google' | 'github' | 'gitlab';
 
+export interface ResendTwoFactorPayload {
+  provider: 'email';
+  email?: string;
+  challenge?: string;
+  oauth_provider?: SocialProvider;
+  recaptchaToken?: string | null;
+}
+
 @Injectable({providedIn: 'root'})
 export class AuthService {
 
@@ -95,6 +103,10 @@ export class AuthService {
       payload,
       this.withFormContext(formErrorKey)
     );
+  }
+
+  resendTwoFactorCode(payload: ResendTwoFactorPayload, formErrorKey?: FormErrorKey): Observable<unknown> {
+    return this.http.post(`${environment.apiAuthUrl}/2fa/resend`, payload, this.withFormContext(formErrorKey));
   }
 
   refresh(refresh_token: string): Observable<unknown> {

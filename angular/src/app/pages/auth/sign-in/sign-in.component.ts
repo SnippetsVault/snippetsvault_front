@@ -46,11 +46,12 @@ export class SignInComponent implements AfterViewInit {
   form: FormGroup;
   twoFactorRequired = false;
   twoFactorProvider = '';
-  lastCredentials: {email: string; password: string} | null = null;
+  lastCredentials: {email: string; password: string; remember: boolean} | null = null;
   formErrorKey = FORM_ERROR_KEYS.signIn;
   formErrorMessage$: Observable<string | null>;
   formStatus$: Observable<FormSubmitStatus | null>;
   isSubmitting = false;
+  isResendingCode = false;
   private signInHeaderTemplate?: TemplateRef<unknown>;
   private signInFooterTemplate?: TemplateRef<unknown>;
   private otpHandler: OtpController;
@@ -161,10 +162,14 @@ export class SignInComponent implements AfterViewInit {
       return;
     }
 
-    const creds = {email: this.form.value.email, password: this.form.value.password};
+    const creds = {
+      email: this.form.value.email,
+      password: this.form.value.password,
+      remember: this.form.get('remember')?.value ?? false,
+    };
     this.responseService.clearFormError(this.formErrorKey);
     const sub = this.authService
-      .signIn({...creds, remember: this.form.value.remember, recaptchaToken: captchaToken}, this.formErrorKey)
+      .signIn({...creds, recaptchaToken: captchaToken}, this.formErrorKey)
       .subscribe({
         next: (response: any) => {
           if (response?.two_factor_required) {
@@ -269,12 +274,42 @@ export class SignInComponent implements AfterViewInit {
     return this.otpHandler.handleOtpSubmit();
   }
 
+  async resendCode() {
+    if (this.isResendingCode || this.twoFactorProvider !== 'email' || !this.lastCredentials) {
+      return;
+    }
+
+    this.isResendingCode = true;
+    const captchaToken = await this.recaptchaService.execute('signin').catch(() => null);
+    if (!captchaToken) {
+      this.isResendingCode = false;
+      return;
+    }
+
+    this.responseService.clearFormError(this.otpHandler.otpFormErrorKey);
+    this.authService.resendTwoFactorCode({
+      provider: 'email',
+      email: this.lastCredentials.email,
+      recaptchaToken: captchaToken,
+    }).subscribe({
+      next: (response) => {
+        this.responseService.notifySuccess(response);
+      },
+      error: (error) => {
+        this.responseService.notifyError(error);
+      },
+    }).add(() => {
+      this.isResendingCode = false;
+    });
+  }
+
   private prepareOtpPayload(payload: any): boolean {
     if (!this.lastCredentials) {
       return false;
     }
     payload.email = this.lastCredentials.email;
     payload.password = this.lastCredentials.password;
+    payload.remember = this.lastCredentials.remember;
     return true;
   }
 

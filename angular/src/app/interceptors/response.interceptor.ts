@@ -26,6 +26,7 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
           if (formErrorKey) {
             responseService.clearFormError(formErrorKey);
             responseService.setFormStatus(formErrorKey, 'success');
+            responseService.notifySuccess(event.body);
           }
         }
       },

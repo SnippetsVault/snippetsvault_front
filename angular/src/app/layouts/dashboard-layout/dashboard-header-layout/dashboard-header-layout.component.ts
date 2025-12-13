@@ -11,7 +11,6 @@ import {
 } from '../dashboard-language-dropdown-layout/dashboard-language-dropdown-layout.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {UserAccount} from '../../../models/user.model';
-import {LayoutService} from '../../../services/layout.service';
 
 @Component({
   selector: 'app-dashboard-header-layout',
@@ -34,8 +33,7 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
   @ViewChild('headerElement') headerElement?: ElementRef<HTMLElement>;
   private resizeObserver?: ResizeObserver;
 
-  constructor(public sidebarService: SidebarService,
-              private layoutService: LayoutService) {
+  constructor(public sidebarService: SidebarService) {
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
   }
 
@@ -56,14 +54,12 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
 
   ngAfterViewInit() {
     document.addEventListener('keydown', this.handleKeyDown);
-    this.observeHeader();
     this.syncSidebarForViewport();
   }
 
   ngOnDestroy() {
     document.removeEventListener('keydown', this.handleKeyDown);
     this.resizeObserver?.disconnect();
-    this.layoutService.clearHeaderOffset();
   }
 
   handleKeyDown = (event: KeyboardEvent) => {
@@ -76,25 +72,6 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
   @HostListener('window:resize')
   handleWindowResize() {
     this.syncSidebarForViewport();
-  }
-
-  private observeHeader() {
-    const element = this.headerElement?.nativeElement;
-    if (!element) {
-      this.layoutService.clearHeaderOffset();
-      return;
-    }
-
-    const updateOffset = () => {
-      this.layoutService.setHeaderOffset(element.offsetHeight);
-    };
-
-    updateOffset();
-
-    if (typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(() => updateOffset());
-      this.resizeObserver.observe(element);
-    }
   }
 
   private syncSidebarForViewport() {
