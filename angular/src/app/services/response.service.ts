@@ -62,6 +62,10 @@ export class ResponseService {
     this.formStatusSubject.next(updated);
   }
 
+  notify(response: unknown, fallbackKey?: string, variant: NotificationVariant = 'info') {
+    this.notifyFromMessage(variant, this.extractMessageKey(response), fallbackKey);
+  }
+
   notifySuccess(response: unknown, fallbackKey?: string) {
     this.notifyFromMessage('success', this.extractMessageKey(response), fallbackKey);
   }

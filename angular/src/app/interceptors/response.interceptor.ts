@@ -2,6 +2,7 @@ import {HttpErrorResponse, HttpInterceptorFn, HttpResponse} from '@angular/commo
 import {inject} from '@angular/core';
 import {tap} from 'rxjs/operators';
 import {ResponseService} from '../services/response.service';
+import {NotificationVariant} from '../services/notification.service';
 import {environment} from '../../environments/environment';
 import {FORM_ERROR_CONTEXT} from '../models/form.model';
 
@@ -25,8 +26,17 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
         if (event instanceof HttpResponse) {
           if (formErrorKey) {
             responseService.clearFormError(formErrorKey);
-            responseService.setFormStatus(formErrorKey, 'success');
-            responseService.notifySuccess(event.body);
+
+            const payload: any = event.body;
+            const type = payload?.type;
+            const isVariant = type === 'success' || type === 'info' || type === 'warning' || type === 'error';
+            if (isVariant) {
+              if (type === 'success') {
+                responseService.setFormStatus(formErrorKey, 'success');
+              }
+
+              responseService.notify(payload, undefined, type);
+            }
           }
         }
       },
