@@ -1,5 +1,5 @@
 @if (notifications.length) {
-  <div class="fixed z-[2147483647] flex flex-col items-end gap-3 right-4 top-4 pointer-events-none">
+  <div class="fixed z-[2147483647] flex flex-col items-end gap-3 right-4 sm:right-6 top-4 pointer-events-none">
     @for (notification of notifications; track trackById($index, notification)) {
       <div class="pointer-events-auto">
         <div
