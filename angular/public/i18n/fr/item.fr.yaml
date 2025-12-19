@@ -1,0 +1,43 @@
+item:
+  list:
+    title: "Mes éléments"
+    create: "Créer un élément"
+    empty: "Aucun élément trouvé."
+    columns:
+      name: "Nom"
+      type: "Type"
+      tags: "Tags"
+      description: "Description"
+      created_at: "Créé le"
+      actions: "Actions"
+  detail:
+    title: "Détails de l'élément"
+    content: "Contenu"
+    tags: "Tags"
+    vault: "Coffre"
+  form:
+    titlePlaceholder: "Ex: Clé API Stripe"
+    contentPlaceholder: "Ex: sk_test_..."
+    descriptionPlaceholder: "Ex: Clé de test pour l'environnement de staging"
+  create:
+    title: "Nouvel élément"
+    success: "Élément créé avec succès."
+    validation:
+      failed: "Veuillez vérifier les champs."
+  update:
+    title: "Modifier l'élément"
+    not_found: "Élément introuvable."
+  delete:
+    confirm: "Supprimer cet élément ?"
+    success: "Élément supprimé."
+    not_found: "Élément introuvable."
+    access_denied: "Accès refusé."
+  archive:
+    confirm: "Archiver cet élément ?"
+    success: "Élément archivé."
+    not_found: "Élément introuvable."
+    access_denied: "Accès refusé."
+  restore:
+    success: "Élément restauré."
+    not_found: "Élément archivé introuvable."
+    access_denied: "Accès refusé."

@@ -7,7 +7,7 @@ text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r bor
     'xl:translate-x-0': true
   }"
 >
-  <div class="hidden xl:flex items-center shrink-0 h-auto xl:h-[80px] justify-start gap-4">
+  <div class="hidden xl:flex items-center shrink-0 h-auto xl:h-20 justify-start gap-4">
     <a routerLink="/" class="h-10 lg:h-11 w-10 lg:w-11">
       <img class="h-full w-full object-contain object-left" src="/images/logo/logo-icon.webp" alt="Logo"/>
     </a>
@@ -19,11 +19,11 @@ text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r bor
       <div class="flex flex-col gap-4">
         @for (group of navGroups; track group.id) {
           <div>
-            <div class="mb-2 text-xs uppercase flex leading-[20px] text-gray-400 items-center justify-between gap-2">
-              <h2 class="truncate">{{ t(group.titleKey, group.fallback) }}</h2>
+            <div class="mb-2 text-xs uppercase flex leading-5 text-gray-400 items-center justify-between gap-2">
+              <h2 class="truncate">{{ group.titleKey | translate }}</h2>
               @if (group.id === 'vaults') {
                 <button class="p-1 rounded-lg text-gray-400 transition-colors hover:text-brand-500 hover:bg-gray-100
-                        dark:hover:bg-gray-800" [attr.aria-label]="t('vault.add', 'New vault')"
+                        dark:hover:bg-gray-800" [attr.aria-label]="'vault.add' | translate"
                         type="button" (click)="openVaultModal()">
                   <i class="mdi mdi-plus mdi-18px"></i>
                 </button>
@@ -37,7 +37,7 @@ text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r bor
               }
               @if (group.id === 'vaults' && !isLoadingVaults && !group.items.length) {
                 <li class="px-4 py-3 text-sm text-gray-400 italic">
-                  {{ t('vault.empty', 'No vault yet') }}
+                  {{ 'vault.empty' | translate }}
                 </li>
               }
 
@@ -121,15 +121,15 @@ text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r bor
                           }"
                         ></i>
                       </span>
-                      <span class="menu-item-text">{{ t(nav.name, nav.fallback) }}</span>
+                      <span class="menu-item-text">{{ nav.name | translate }}</span>
                       </a>
                     } @else {
                       <div class="menu-item group px-4 py-3 cursor-default">
                         <span class="menu-item-icon-size menu-item-icon-inactive">
                           <i class="mdi {{ nav.icon }} text-[20px]"></i>
                         </span>
-                        <span class="menu-item-text truncate" [title]="t(nav.name, nav.fallback)">
-                          {{ t(nav.name, nav.fallback) }}
+                        <span class="menu-item-text truncate" [title]="nav.name | translate">
+                          {{ nav.name | translate }}
                         </span>
                       </div>
                     }

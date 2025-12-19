@@ -1,0 +1,66 @@
+<div>
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ 'vault.list.title' | translate }}</h1>
+    <app-button (click)="openCreateModal()" variant="primary">{{ 'vault.list.create' | translate }}</app-button>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+      <thead class="bg-gray-50 dark:bg-gray-700">
+      <tr>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+          {{ 'vault.list.columns.name' | translate }}
+        </th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+          {{ 'vault.list.columns.description' | translate }}
+        </th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+          {{ 'vault.list.columns.members' | translate }}
+        </th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+          {{ 'vault.list.columns.created_at' | translate }}
+        </th>
+        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+          {{ 'vault.list.columns.actions' | translate }}
+        </th>
+      </tr>
+      </thead>
+      <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+      @for (vault of vaults; track vault.id) {
+        <tr>
+          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+            {{ vault.name }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+            {{ vault.description || '-' }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+            {{ vault.members }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+            {{ vault.createdAt | date:'mediumDate' }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+            <a [routerLink]="[vault.id]" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">
+              {{ 'vault.list.columns.actions' | translate }}
+            </a>
+          </td>
+        </tr>
+      }
+      @if (vaults.length === 0) {
+        <tr>
+          <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+            {{ 'vault.list.empty' | translate }}
+          </td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-vault-create-modal
+  [isOpen]="isCreateModalOpen"
+  (close)="closeCreateModal()"
+  (created)="handleCreated()"
+></app-vault-create-modal>

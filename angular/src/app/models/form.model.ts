@@ -1,13 +1,18 @@
 import {TemplateRef} from '@angular/core';
 import {HttpContextToken} from '@angular/common/http';
 
-type Primitive = string | number | boolean;
+type Primitive = string | number | boolean | null;
 export type FormValueChange = (value: Primitive) => void;
+
+export interface FormOption {
+  label: string;
+  value: Primitive;
+}
 
 export interface FormField {
   label: string;
   name: string;
-  placeholder: string;
+  placeholder?: string;
   type: string;
   required?: boolean;
   validators?: any;
@@ -26,6 +31,7 @@ export interface FormField {
   wrapperClasses?: string;
   inputClasses?: string;
   rows?: number;
+  options?: FormOption[];
 }
 
 export interface FormSubmit {

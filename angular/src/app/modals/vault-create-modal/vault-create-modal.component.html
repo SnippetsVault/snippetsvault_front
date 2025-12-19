@@ -1,9 +1,9 @@
 <app-modal [isOpen]="isOpen" (close)="handleClose()" className="max-w-xl mx-auto w-full shadow-2xl">
   <div class="p-6 sm:p-8 space-y-6">
     <div>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('vault.add', 'New vault') }}</h3>
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ 'vault.create.title' | translate }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400">
-        {{ t('vault.subtitle', 'Organize your snippets inside dedicated vaults.') }}
+        {{ 'vault.create.subtitle' | translate }}
       </p>
     </div>
 

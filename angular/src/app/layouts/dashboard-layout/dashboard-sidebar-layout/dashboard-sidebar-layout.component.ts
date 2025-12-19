@@ -46,6 +46,24 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       fallback: "Dashboard",
       path: "/dashboard"
     },
+    {
+      icon: 'mdi-safe-square-outline',
+      name: "vault.list.title",
+      fallback: "Vaults",
+      path: "/dashboard/vaults"
+    },
+    {
+      icon: 'mdi-account-group-outline',
+      name: "team.list.title",
+      fallback: "Teams",
+      path: "/dashboard/teams"
+    },
+    {
+      icon: 'mdi-file-document-outline',
+      name: "item.list.title",
+      fallback: "Items",
+      path: "/dashboard/items"
+    },
   ];
 
   navGroups: NavGroup[] = [];
@@ -73,11 +91,6 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     this.isExpanded$ = this.sidebarService.isExpanded$;
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
     this.navGroups = this.buildNavGroups();
-  }
-
-  t(key: string, fallback: string): string {
-    const translated = this.translationService.translate(key);
-    return translated === key ? fallback : translated;
   }
 
   ngOnInit() {

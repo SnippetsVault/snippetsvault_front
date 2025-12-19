@@ -1,5 +1,6 @@
 import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, forwardRef, Input, Output} from '@angular/core';
+import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 
 
 @Component({
@@ -8,10 +9,12 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
   template: `
     <div class="relative">
       <textarea
+        [id]="id"
         [placeholder]="placeholder"
         [rows]="rows"
         [value]="value"
         (input)="onInput($event)"
+        (blur)="onTouched()"
         [disabled]="disabled"
         [ngClass]="textareaClasses"
       ></textarea>
@@ -24,10 +27,18 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
       }
     </div>
   `,
-  styles: ``
+  styles: ``,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => TextAreaComponent),
+      multi: true
+    }
+  ]
 })
-export class TextAreaComponent {
+export class TextAreaComponent implements ControlValueAccessor {
 
+  @Input() id?: string;
   @Input() placeholder = 'Enter your message';
   @Input() rows = 3;
   @Input() value = '';
@@ -38,8 +49,29 @@ export class TextAreaComponent {
 
   @Output() valueChange = new EventEmitter<string>();
 
+  onChange: any = () => {};
+  onTouched: any = () => {};
+
+  writeValue(value: any): void {
+    this.value = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled = isDisabled;
+  }
+
   onInput(event: Event) {
     const val = (event.target as HTMLTextAreaElement).value;
+    this.value = val;
+    this.onChange(val);
     this.valueChange.emit(val);
   }
 

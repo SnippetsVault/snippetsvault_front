@@ -1,12 +1,52 @@
 vault:
-  add: "Nouveau coffre"
-  empty: "Aucun coffre personnel pour l'instant."
-  subtitle: "Organisez vos snippets dans des coffres dédiés."
+  list:
+    title: "Mes coffres"
+    create: "Créer un coffre"
+    empty: "Aucun coffre trouvé."
+    columns:
+      name: "Nom"
+      description: "Description"
+      members: "Membres"
+      created_at: "Créé le"
+      actions: "Actions"
+  detail:
+    title: "Détails du coffre"
+    members: "Membres"
+    items: "Éléments"
+    empty_items: "Aucun élément dans ce coffre."
   form:
-    title: "Titre"
-    titlePlaceholder: "Mon coffre personnel"
+    title: "Nom du coffre"
+    titlePlaceholder: "Ex: Projets personnels"
     description: "Description"
-    descriptionPlaceholder: "Contexte optionnel pour ce coffre"
-    cancel: "Annuler"
-    submit: "Créer un coffre"
+    descriptionPlaceholder: "Ex: Mes projets de développement..."
+    submit: "Créer le coffre"
     submitting: "Création..."
+  create:
+    title: "Nouveau coffre"
+    subtitle: "Organisez vos snippets dans des coffres dédiés."
+    success: "Coffre créé avec succès."
+    validation:
+      failed: "Veuillez vérifier les champs."
+    team_not_found: "Équipe introuvable."
+    access_denied: "Accès refusé."
+  update:
+    title: "Modifier le coffre"
+    not_found: "Coffre introuvable."
+    access_denied: "Vous n'avez pas les droits pour modifier ce coffre."
+    default_denied: "Le coffre par défaut ne peut pas être modifié."
+  delete:
+    confirm: "Êtes-vous sûr de vouloir supprimer ce coffre ?"
+    success: "Coffre supprimé."
+    not_found: "Coffre introuvable."
+    access_denied: "Vous n'avez pas les droits pour supprimer ce coffre."
+    default_denied: "Le coffre par défaut ne peut pas être supprimé."
+  archive:
+    confirm: "Archiver ce coffre ?"
+    success: "Coffre archivé."
+    not_found: "Coffre introuvable."
+    access_denied: "Accès refusé."
+    default_denied: "Le coffre par défaut ne peut pas être archivé."
+  restore:
+    success: "Coffre restauré."
+    not_found: "Coffre archivé introuvable."
+    access_denied: "Accès refusé."

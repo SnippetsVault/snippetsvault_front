@@ -1,0 +1,7 @@
+common:
+  save: "Enregistrer"
+  cancel: "Annuler"
+  select: "Sélectionner"
+  loading: "Chargement..."
+  error: "Une erreur est survenue."
+  success: "Opération réussie."

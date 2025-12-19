@@ -1,8 +1,20 @@
-<label
-  [attr.for]="for"
-  [ngClass]="
-    'mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400 ' + className
-  "
->
+<span *ngIf="!for"
+      [ngClass]="{
+        'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300': variant === 'gray',
+        'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300': variant === 'red',
+        'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300': variant === 'green',
+        'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300': variant === 'blue',
+        'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300': variant === 'yellow',
+        'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300': variant === 'indigo',
+        'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300': variant === 'purple',
+        'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-300': variant === 'pink'
+      }"
+      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ className }}">
+  <ng-content></ng-content>
+</span>
+
+<label *ngIf="for"
+       [attr.for]="for"
+       [ngClass]="'mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400 ' + className">
   <ng-content></ng-content>
 </label>

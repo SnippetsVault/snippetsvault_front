@@ -8,6 +8,7 @@ export type LanguageCode = 'fr' | 'en';
 export class TranslationService {
   private readonly storageKey = 'language';
   private readonly translationFiles = [
+    'common',
     'general',
     'header',
     'sidebar',
@@ -15,7 +16,9 @@ export class TranslationService {
     'auth',
     'account',
     'response',
-    'vault'
+    'vault',
+    'team',
+    'item'
   ];
   private readonly translationsSubject = new BehaviorSubject<Record<string, string>>({});
   readonly translations$ = this.translationsSubject.asObservable();

@@ -58,7 +58,7 @@
               </app-label>
               <app-text-area
                 [rows]="field.rows || 3"
-                [placeholder]="field.placeholder | translate"
+                [placeholder]="(field.placeholder ?? '') | translate"
                 [value]="textValue(field)"
                 (valueChange)="field.valueChange?.($event)"
                 [disabled]="field.disabled ?? false"
@@ -66,6 +66,39 @@
                 [hint]="field.hint || ''"
                 [className]="field.inputClasses || ''"
               />
+            </div>
+          }
+          @case ('select') {
+            <div [ngClass]="field.wrapperClasses || ''">
+              <app-label>
+                {{ field.label | translate }}
+                @if (field.required) {
+                  <span class="text-error-500">*</span>
+                }
+              </app-label>
+              <div class="relative">
+                <select
+                  [id]="field.name"
+                  [formControlName]="field.name"
+                  class="h-11 w-full rounded-lg border appearance-none px-4 py-2.5 text-sm shadow-theme-xs placeholder:text-gray-400 focus:outline-hidden focus:ring-3 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 bg-transparent text-gray-800 border-gray-300 focus:border-brand-300 focus:ring-brand-500/20 dark:border-gray-700 dark:focus:border-brand-800"
+                  [ngClass]="field.inputClasses || ''"
+                >
+                  @for (option of field.options; track option.value) {
+                    <option [value]="option.value">{{ option.label | translate }}</option>
+                  }
+                </select>
+                @if (field.hint) {
+                  <p
+                    class="mt-1.5 text-xs"
+                    [ngClass]="{
+                      'text-error-500': field.error,
+                      'text-gray-500': !field.error
+                    }"
+                  >
+                    {{ field.hint }}
+                  </p>
+                }
+              </div>
             </div>
           }
           @default {
@@ -80,7 +113,7 @@
                     <app-input-field
                       [type]="fieldType(field)"
                       [name]="field.name"
-                      [placeholder]="field.placeholder | translate"
+                      [placeholder]="(field.placeholder ?? '') | translate"
                       [value]="inputValue(field)"
                       (valueChange)="field.valueChange?.($event)"
                       [min]="field.minValue"

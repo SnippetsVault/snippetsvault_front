@@ -1,12 +1,52 @@
 vault:
-  add: "New vault"
-  empty: "No personal vault yet."
-  subtitle: "Organize your snippets inside dedicated vaults."
+  list:
+    title: "My Vaults"
+    create: "Create Vault"
+    empty: "No vaults found."
+    columns:
+      name: "Name"
+      description: "Description"
+      members: "Members"
+      created_at: "Created At"
+      actions: "Actions"
+  detail:
+    title: "Vault Details"
+    members: "Members"
+    items: "Items"
+    empty_items: "No items in this vault."
   form:
-    title: "Title"
-    titlePlaceholder: "My personal vault"
+    title: "Vault Name"
+    titlePlaceholder: "Ex: Personal Projects"
     description: "Description"
-    descriptionPlaceholder: "Optional context for this vault"
-    cancel: "Cancel"
-    submit: "Create vault"
+    descriptionPlaceholder: "Ex: My development projects..."
+    submit: "Create Vault"
     submitting: "Creating..."
+  create:
+    title: "New Vault"
+    subtitle: "Organize your snippets inside dedicated vaults."
+    success: "Vault created successfully."
+    validation:
+      failed: "Please check the fields."
+    team_not_found: "Team not found."
+    access_denied: "Access denied."
+  update:
+    title: "Edit Vault"
+    not_found: "Vault not found."
+    access_denied: "You do not have permission to edit this vault."
+    default_denied: "Default vault cannot be edited."
+  delete:
+    confirm: "Are you sure you want to delete this vault?"
+    success: "Vault deleted."
+    not_found: "Vault not found."
+    access_denied: "You do not have permission to delete this vault."
+    default_denied: "Default vault cannot be deleted."
+  archive:
+    confirm: "Archive this vault?"
+    success: "Vault archived."
+    not_found: "Vault not found."
+    access_denied: "Access denied."
+    default_denied: "Default vault cannot be archived."
+  restore:
+    success: "Vault restored."
+    not_found: "Archived vault not found."
+    access_denied: "Access denied."

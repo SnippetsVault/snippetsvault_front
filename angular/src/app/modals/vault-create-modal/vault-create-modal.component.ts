@@ -11,6 +11,7 @@ import {finalize} from 'rxjs';
 import {FormLayoutComponent} from '../../layouts/form-layout/form-layout.component';
 import {FormField, FormObject} from '../../models/form.model';
 import {FormSubmitStatus} from '../../services/response.service';
+import {TranslatePipe} from '../../pipe/translate.pipe';
 
 @Component({
   selector: 'app-vault-create-modal',
@@ -20,6 +21,7 @@ import {FormSubmitStatus} from '../../services/response.service';
     ModalComponent,
     ReactiveFormsModule,
     FormLayoutComponent,
+    TranslatePipe,
   ],
   templateUrl: './vault-create-modal.component.html',
 })
@@ -51,11 +53,6 @@ export class VaultCreateModalComponent implements OnChanges {
     if (changes['isOpen'] && !changes['isOpen'].currentValue) {
       this.resetForm();
     }
-  }
-
-  t(key: string, fallback: string): string {
-    const translated = this.translationService.translate(key);
-    return translated === key ? fallback : translated;
   }
 
   handleClose() {

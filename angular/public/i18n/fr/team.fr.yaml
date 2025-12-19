@@ -1,0 +1,51 @@
+team:
+  list:
+    title: "Mes équipes"
+    create: "Créer une équipe"
+    empty: "Aucune équipe trouvée."
+    columns:
+      name: "Nom"
+      description: "Description"
+      members: "Membres"
+      created_at: "Créée le"
+      actions: "Actions"
+  detail:
+    title: "Détails de l'équipe"
+    owner: "Propriétaire"
+    members: "Membres"
+    vaults: "Coffres"
+    empty_vaults: "Aucun coffre associé."
+    invite: "Inviter des membres"
+  form:
+    titlePlaceholder: "Ex: Équipe Frontend"
+    descriptionPlaceholder: "Ex: Développeurs frontend..."
+  create:
+    title: "Nouvelle équipe"
+    subtitle: "Collaborez avec les membres de votre équipe."
+    success: "Équipe créée avec succès."
+    validation:
+      failed: "Veuillez vérifier les champs."
+  update:
+    title: "Modifier l'équipe"
+    not_found: "Équipe introuvable."
+    access_denied: "Accès refusé."
+  delete:
+    confirm: "Supprimer cette équipe ?"
+    success: "Équipe supprimée."
+    not_found: "Équipe introuvable."
+    access_denied: "Seul le propriétaire peut supprimer l'équipe."
+  invite:
+    title: "Inviter des membres"
+    emails_placeholder: "email1@example.com, email2@example.com"
+    success: "Invitations envoyées."
+    not_found: "Équipe introuvable."
+    invalid_emails: "Emails invalides."
+  archive:
+    confirm: "Archiver cette équipe ?"
+    success: "Équipe archivée."
+    not_found: "Équipe introuvable."
+    access_denied: "Accès refusé."
+  restore:
+    success: "Équipe restaurée."
+    not_found: "Équipe archivée introuvable."
+    access_denied: "Accès refusé."

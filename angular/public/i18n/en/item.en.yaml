@@ -1,0 +1,43 @@
+item:
+  list:
+    title: "My Items"
+    create: "Create Item"
+    empty: "No items found."
+    columns:
+      name: "Name"
+      type: "Type"
+      tags: "Tags"
+      description: "Description"
+      created_at: "Created At"
+      actions: "Actions"
+  detail:
+    title: "Item Details"
+    content: "Content"
+    tags: "Tags"
+    vault: "Vault"
+  form:
+    titlePlaceholder: "Ex: Stripe API Key"
+    contentPlaceholder: "Ex: sk_test_..."
+    descriptionPlaceholder: "Ex: Test key for staging environment"
+  create:
+    title: "New Item"
+    success: "Item created successfully."
+    validation:
+      failed: "Please check the fields."
+  update:
+    title: "Edit Item"
+    not_found: "Item not found."
+  delete:
+    confirm: "Delete this item?"
+    success: "Item deleted."
+    not_found: "Item not found."
+    access_denied: "Access denied."
+  archive:
+    confirm: "Archive this item?"
+    success: "Item archived."
+    not_found: "Item not found."
+    access_denied: "Access denied."
+  restore:
+    success: "Item restored."
+    not_found: "Archived item not found."
+    access_denied: "Access denied."

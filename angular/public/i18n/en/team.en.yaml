@@ -1,0 +1,51 @@
+team:
+  list:
+    title: "My Teams"
+    create: "Create Team"
+    empty: "No teams found."
+    columns:
+      name: "Name"
+      description: "Description"
+      members: "Members"
+      created_at: "Created At"
+      actions: "Actions"
+  detail:
+    title: "Team Details"
+    owner: "Owner"
+    members: "Members"
+    vaults: "Vaults"
+    empty_vaults: "No associated vaults."
+    invite: "Invite Members"
+  form:
+    titlePlaceholder: "Ex: Frontend Team"
+    descriptionPlaceholder: "Ex: Frontend developers..."
+  create:
+    title: "New Team"
+    subtitle: "Collaborate with your team members."
+    success: "Team created successfully."
+    validation:
+      failed: "Please check the fields."
+  update:
+    title: "Edit Team"
+    not_found: "Team not found."
+    access_denied: "Access denied."
+  delete:
+    confirm: "Delete this team?"
+    success: "Team deleted."
+    not_found: "Team not found."
+    access_denied: "Only the owner can delete the team."
+  invite:
+    title: "Invite Members"
+    emails_placeholder: "email1@example.com, email2@example.com"
+    success: "Invitations sent."
+    not_found: "Team not found."
+    invalid_emails: "Invalid emails."
+  archive:
+    confirm: "Archive this team?"
+    success: "Team archived."
+    not_found: "Team not found."
+    access_denied: "Access denied."
+  restore:
+    success: "Team restored."
+    not_found: "Archived team not found."
+    access_denied: "Access denied."
