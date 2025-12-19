@@ -5,3 +5,13 @@ common:
   loading: "Loading..."
   error: "An error occurred."
   success: "Operation successful."
+  table:
+    show: "Show"
+    entries: "entries"
+    search: "Search..."
+    loading: "Loading..."
+    empty: "No data found"
+    showing: "Showing"
+    to: "to"
+    of: "of"
+    actions: "Actions"

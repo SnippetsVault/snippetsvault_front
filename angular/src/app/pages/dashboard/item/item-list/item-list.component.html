@@ -4,61 +4,23 @@
     <app-button routerLink="create" variant="primary">{{ 'item.list.create' | translate }}</app-button>
   </div>
 
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
-    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-      <thead class="bg-gray-50 dark:bg-gray-700">
-      <tr>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-          {{ 'item.list.columns.name' | translate }}
-        </th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-          {{ 'item.list.columns.type' | translate }}
-        </th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-          {{ 'item.list.columns.tags' | translate }}
-        </th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-          {{ 'item.list.columns.created_at' | translate }}
-        </th>
-        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-          {{ 'item.list.columns.actions' | translate }}
-        </th>
-      </tr>
-      </thead>
-      <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-      @for (item of items; track item.id) {
-        <tr>
-          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
-            {{ item.name }}
-          </td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-            <app-label [variant]="'gray'">{{ item.type }}</app-label>
-          </td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-            <div class="flex flex-wrap gap-1">
-              @for (tag of item.tags; track tag.id) {
-                <app-label [variant]="'blue'">{{ tag.name }}</app-label>
-              }
-            </div>
-          </td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-            {{ item.createdAt | date:'mediumDate' }}
-          </td>
-          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-            <a [routerLink]="[item.id]" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">
-              {{ 'item.list.columns.actions' | translate }}
-            </a>
-          </td>
-        </tr>
+  <ng-template #typeTemplate let-item>
+    <app-label [variant]="'gray'">{{ item.type }}</app-label>
+  </ng-template>
+
+  <ng-template #tagsTemplate let-item>
+    <div class="flex flex-wrap gap-1">
+      @for (tag of item.tags; track tag.id) {
+        <app-label [variant]="'blue'">{{ tag.name }}</app-label>
       }
-      @if (items.length === 0) {
-        <tr>
-          <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
-            {{ 'item.list.empty' | translate }}
-          </td>
-        </tr>
-      }
-      </tbody>
-    </table>
-  </div>
+    </div>
+  </ng-template>
+
+  <app-data-table
+    [data]="items"
+    [columns]="columns"
+    [actions]="actions"
+    [totalItems]="items.length"
+    [isLoading]="isLoading"
+  ></app-data-table>
 </div>

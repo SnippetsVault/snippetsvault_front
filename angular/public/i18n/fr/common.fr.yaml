@@ -5,3 +5,13 @@ common:
   loading: "Chargement..."
   error: "Une erreur est survenue."
   success: "Opération réussie."
+  table:
+    show: "Afficher"
+    entries: "entrées"
+    search: "Rechercher..."
+    loading: "Chargement..."
+    empty: "Aucune donnée trouvée"
+    showing: "Affichage de"
+    to: "à"
+    of: "sur"
+    actions: "Actions"

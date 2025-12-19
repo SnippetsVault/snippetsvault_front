@@ -1,0 +1,125 @@
+<div class="overflow-hidden bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+  <div class="flex flex-col gap-4 px-6 py-4 border-b border-gray-100 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3">
+      <span class="text-sm text-gray-500 dark:text-gray-400">{{ 'common.table.show' | translate }}</span>
+      <div class="relative">
+        <select
+          [(ngModel)]="itemsPerPage"
+          (ngModelChange)="onItemsPerPageChange()"
+          class="w-full py-1.5 pl-3 pr-8 text-sm text-gray-700 bg-white border border-gray-300 rounded-lg appearance-none dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+        >
+          @for (value of [5, 10, 25, 50]; track $index) {
+            <option [value]="value">{{ value }}</option>
+          }
+        </select>
+        <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+          <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+      </div>
+      <span class="text-sm text-gray-500 dark:text-gray-400">{{ 'common.table.entries' | translate }}</span>
+    </div>
+
+    <div class="relative">
+      <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        [placeholder]="'common.table.search' | translate"
+        class="block w-full py-2 pl-10 pr-3 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-brand-500 focus:border-brand-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-brand-500 dark:focus:border-brand-500"
+      />
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+      <tr>
+        @for (column of columns; track column.field) {
+          <th scope="col" class="px-6 py-3 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600" (click)="handleSort(column.field)">
+            <div class="flex items-center gap-1">
+              {{ column.header | translate }}
+              <div class="flex flex-col">
+                <svg class="w-3 h-3" [class.text-brand-500]="sortKey === column.field && sortOrder === 'asc'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+                <svg class="w-3 h-3 -mt-1" [class.text-brand-500]="sortKey === column.field && sortOrder === 'desc'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
+            </div>
+          </th>
+        }
+        @if (actions.length > 0) {
+          <th scope="col" class="px-6 py-3 text-right">{{ 'common.table.actions' | translate }}</th>
+        }
+      </tr>
+      </thead>
+      <tbody>
+        @if (isLoading) {
+          <tr>
+            <td [attr.colspan]="columns.length + (actions.length > 0 ? 1 : 0)" class="px-6 py-4 text-center">
+              {{ 'common.table.loading' | translate }}
+            </td>
+          </tr>
+        } @else if (currentData.length === 0) {
+          <tr>
+            <td [attr.colspan]="columns.length + (actions.length > 0 ? 1 : 0)" class="px-6 py-4 text-center">
+              {{ 'common.table.empty' | translate }}
+            </td>
+          </tr>
+        } @else {
+          @for (row of currentData; track $index) {
+            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+              @for (column of columns; track column.field) {
+                <td class="px-6 py-4" [ngClass]="column.className || ''">
+                  @if (column.type === 'template' && column.template) {
+                    <ng-container *ngTemplateOutlet="column.template; context: { $implicit: row }"></ng-container>
+                  } @else if (column.type === 'date') {
+                    {{ parseDate(getCellValue(row, column.field)) | date:'mediumDate' }}
+                  } @else {
+                    @if (column.isMain) {
+                      <span class="font-medium text-gray-900 dark:text-white">{{ getCellValue(row, column.field) }}</span>
+                    } @else {
+                      {{ getCellValue(row, column.field) }}
+                    }
+                  }
+                </td>
+              }
+              @if (actions.length > 0) {
+                <td class="px-6 py-4 text-right">
+                  <div class="flex justify-end gap-2">
+                    @for (action of actions; track action.label) {
+                      @if (action.link) {
+                        <a [routerLink]="action.link(row)" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                          @if (action.icon) { <i [class]="action.icon"></i> } {{ action.label | translate }}
+                        </a>
+                      } @else {
+                        <button (click)="action.click && action.click(row)" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                          @if (action.icon) { <i [class]="action.icon"></i> } {{ action.label | translate }}
+                        </button>
+                      }
+                    }
+                  </div>
+                </td>
+              }
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex items-center justify-between px-6 py-4 border-t border-gray-100 dark:border-gray-700">
+    <span class="text-sm text-gray-700 dark:text-gray-400">
+      {{ 'common.table.showing' | translate }} <span class="font-semibold text-gray-900 dark:text-white">{{ startIndex + 1 }}</span> {{ 'common.table.to' | translate }} <span class="font-semibold text-gray-900 dark:text-white">{{ endIndex }}</span> {{ 'common.table.of' | translate }} <span class="font-semibold text-gray-900 dark:text-white">{{ totalItems }}</span> {{ 'common.table.entries' | translate }}
+    </span>
+    <app-pagination-with-icon
+      [totalPages]="totalPages"
+      [initialPage]="currentPage"
+      (pageChange)="handlePageChange($event)"
+    />
+  </div>
+</div>
