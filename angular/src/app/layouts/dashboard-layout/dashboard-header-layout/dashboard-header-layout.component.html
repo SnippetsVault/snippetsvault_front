@@ -2,9 +2,9 @@
   <header
     #headerElement
     class="sticky top-0 flex w-full bg-white border-gray-200 z-999 dark:border-gray-800 dark:bg-gray-900 xl:border-b h-[65px] xl:h-[80px]">
-    <div class="flex flex-col items-center justify-between grow xl:flex-row xl:px-4">
+    <div class="flex flex-col items-center justify-between grow xl:flex-row">
       <div
-        class="flex items-center justify-between w-full gap-2 px-3 py-3 border-b border-gray-200 dark:border-gray-800 sm:gap-4 xl:justify-normal xl:border-b-0 xl:px-0 lg:py-4 h-full">
+        class="flex items-center justify-between w-full gap-2 py-3 border-b border-gray-200 dark:border-gray-800 sm:gap-4 xl:justify-normal xl:border-b-0 lg:py-4 h-full px-4 md:px-6">
         <button
           class="items-center justify-center w-10 h-10 text-gray-500 border-gray-200 rounded-lg z-99999 dark:border-gray-800 flex dark:text-gray-400 lg:h-11 lg:w-11 xl:border xl:hidden"
           [ngClass]="{
@@ -43,7 +43,7 @@
         </div>
       </div>
       <div [ngClass]="isApplicationMenuOpen ? 'flex' : 'hidden'"
-           class="bg-white dark:bg-gray-900 items-center justify-between w-full gap-2 2xsm:gap-3 px-5 py-4 xl:flex border-b border-gray-200 dark:border-gray-800 xl:justify-end xl:px-0 xl:border-none">
+           class="bg-white dark:bg-gray-900 items-center justify-between w-full gap-2 2xsm:gap-3 py-4 xl:flex border-b border-gray-200 dark:border-gray-800 xl:justify-end xl:border-none px-4 md:px-6">
         <div class="flex items-center gap-2 2xsm:gap-3">
           <app-dashboard-language-dropdown-layout></app-dashboard-language-dropdown-layout>
           <app-theme-toggle-button
