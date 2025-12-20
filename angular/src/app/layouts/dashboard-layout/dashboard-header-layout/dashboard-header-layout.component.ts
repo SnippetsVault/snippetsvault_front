@@ -6,9 +6,6 @@ import {ThemeToggleButtonComponent} from '../../../components/common/theme-toggl
 import {
   DashboardUserDropdownLayoutComponent
 } from '../dashboard-user-dropdown-layout/dashboard-user-dropdown-layout.component';
-import {
-  DashboardLanguageDropdownLayoutComponent
-} from '../dashboard-language-dropdown-layout/dashboard-language-dropdown-layout.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {UserAccount} from '../../../models/user.model';
 
@@ -19,7 +16,6 @@ import {UserAccount} from '../../../models/user.model';
     RouterModule,
     ThemeToggleButtonComponent,
     DashboardUserDropdownLayoutComponent,
-    DashboardLanguageDropdownLayoutComponent,
     TranslatePipe,
   ],
   templateUrl: './dashboard-header-layout.component.html',

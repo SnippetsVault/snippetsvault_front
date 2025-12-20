@@ -1,5 +1,5 @@
-<span *ngIf="!for"
-      [ngClass]="{
+@if (!for) {
+  <span [ngClass]="{
         'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300': variant === 'gray',
         'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300': variant === 'red',
         'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300': variant === 'green',
@@ -9,12 +9,12 @@
         'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300': variant === 'purple',
         'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-300': variant === 'pink'
       }"
-      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ className }}">
+        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ className }}">
   <ng-content></ng-content>
 </span>
-
-<label *ngIf="for"
-       [attr.for]="for"
-       [ngClass]="'mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400 ' + className">
-  <ng-content></ng-content>
-</label>
+} @else {
+  <label [attr.for]="for"
+         [ngClass]="'mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400 ' + className">
+    <ng-content></ng-content>
+  </label>
+}

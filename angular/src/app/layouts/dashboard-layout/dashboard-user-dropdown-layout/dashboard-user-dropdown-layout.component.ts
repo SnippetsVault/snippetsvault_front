@@ -11,6 +11,7 @@ import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {ModalComponent} from '../../../components/modal/modal.component';
 import {UserAccount} from '../../../models/user.model';
 import {environment} from '../../../../environments/environment';
+import {LanguageCode, TranslationService} from '../../../services/translation.service';
 
 @Component({
   selector: 'app-dashboard-user-dropdown-layout',
@@ -20,17 +21,29 @@ import {environment} from '../../../../environments/environment';
 export class DashboardUserDropdownLayoutComponent implements OnDestroy {
   isOpen = false;
   private dropdownSub?: Subscription;
+  private langSub?: Subscription;
   @Input() user: UserAccount | null = null;
   showLogoutModal = false;
+  showLanguageModal = false;
+  currentLanguage: LanguageCode = 'fr';
+
+  readonly languages: {code: LanguageCode; labelKey: string}[] = [
+    {code: 'fr', labelKey: 'header.language.fr'},
+    {code: 'en', labelKey: 'header.language.en'},
+  ];
 
   constructor(
     private headerDropdownService: HeaderDropdownService,
     private authService: AuthService,
     private tokenStorage: TokenStorageService,
     private router: Router,
+    private translationService: TranslationService
   ) {
     this.dropdownSub = this.headerDropdownService.currentOpen$.subscribe((open) => {
       this.isOpen = open === 'user';
+    });
+    this.langSub = this.translationService.language$.subscribe((lang) => {
+      this.currentLanguage = lang;
     });
   }
 
@@ -50,6 +63,20 @@ export class DashboardUserDropdownLayoutComponent implements OnDestroy {
     this.showLogoutModal = false;
   }
 
+  openLanguageModal() {
+    this.showLanguageModal = true;
+    this.closeDropdown();
+  }
+
+  closeLanguageModal() {
+    this.showLanguageModal = false;
+  }
+
+  selectLanguage(code: LanguageCode) {
+    this.translationService.setLanguage(code);
+    this.closeLanguageModal();
+  }
+
   confirmLogout() {
     const refreshToken = this.tokenStorage.getRefreshToken() || '';
     this.authService.logout(refreshToken).pipe(
@@ -67,6 +94,7 @@ export class DashboardUserDropdownLayoutComponent implements OnDestroy {
 
   ngOnDestroy() {
     this.dropdownSub?.unsubscribe();
+    this.langSub?.unsubscribe();
   }
 
   get avatarUrl(): string {
