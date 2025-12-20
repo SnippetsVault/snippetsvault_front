@@ -14,7 +14,6 @@ import {CreatePasswordComponent} from './pages/auth/create-password/create-passw
 import {VaultListComponent} from './pages/dashboard/vault/vault-list/vault-list.component';
 import {TeamListComponent} from './pages/dashboard/team/team-list/team-list.component';
 import {ItemListComponent} from './pages/dashboard/item/item-list/item-list.component';
-import {ItemCreateComponent} from './pages/dashboard/item/item-create/item-create.component';
 import {VaultDetailComponent} from './pages/dashboard/vault/vault-detail/vault-detail.component';
 import {TeamDetailComponent} from './pages/dashboard/team/team-detail/team-detail.component';
 import {ItemDetailComponent} from './pages/dashboard/item/item-detail/item-detail.component';
@@ -40,7 +39,6 @@ export const routes: Routes = [
       {path: 'teams', component: TeamListComponent},
       {path: 'teams/:id', component: TeamDetailComponent},
       {path: 'items', component: ItemListComponent},
-      {path: 'items/create', component: ItemCreateComponent},
       {path: 'items/:id', component: ItemDetailComponent},
     ],
   },

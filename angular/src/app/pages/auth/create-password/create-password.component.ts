@@ -79,7 +79,6 @@ export class CreatePasswordComponent implements AfterViewInit {
 
   async onSubmit() {
     if (!this.token) {
-      console.error('Create token is missing');
       return;
     }
 

@@ -3,5 +3,5 @@ sidebar:
     menu:
       title: "Menu"
       dashboard: "Tableau de bord"
-    vault:
+    vaults:
       title: "Coffres"

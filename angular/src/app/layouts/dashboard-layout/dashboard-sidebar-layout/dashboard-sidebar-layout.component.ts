@@ -6,9 +6,9 @@ import {SidebarService} from '../../../services/sidebar.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {TranslationService} from '../../../services/translation.service';
 import {VaultService} from '../../../services/vault.service';
-import {VaultSummary} from '../../../models/vault.model';
 import {ResponseService} from '../../../services/response.service';
 import {VaultCreateModalComponent} from '../../../modals/vault-create-modal/vault-create-modal.component';
+import {WorkspaceService} from '../../../services/workspace.service';
 
 type NavItem = {
   name: string;
@@ -22,7 +22,8 @@ type NavItem = {
 type NavGroup = {
   id: string;
   prefix: string;
-  titleKey: string;
+  titleKey?: string;
+  title?: string;
   fallback: string;
   items: NavItem[];
 };
@@ -55,6 +56,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   isLoadingVaults = false;
 
   private vaultNavItems: NavItem[] = [];
+  private teamVaultGroups: NavGroup[] = [];
   private readonly vaultIcon = 'mdi-safe-square-outline';
 
   readonly isExpanded$: Observable<boolean>;
@@ -67,8 +69,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     private router: Router,
     private cdr: ChangeDetectorRef,
     private translationService: TranslationService,
-    private vaultService: VaultService,
-    private responseService: ResponseService,
+    private workspaceService: WorkspaceService,
   ) {
     this.isExpanded$ = this.sidebarService.isExpanded$;
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
@@ -89,8 +90,43 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       })
     );
 
+    this.subscription.add(
+      this.workspaceService.vaults$.subscribe(vaults => {
+        this.vaultNavItems = vaults.map((vault) => ({
+          icon: this.vaultIcon,
+          name: vault.name,
+          fallback: vault.name,
+          path: `/dashboard/vaults/${vault.id}`
+        }));
+        this.navGroups = this.buildNavGroups();
+      })
+    );
+
+    this.subscription.add(
+      this.workspaceService.teamVaults$.subscribe(teamGroups => {
+        this.teamVaultGroups = teamGroups.map(group => ({
+          id: `team-${group.teamId}`,
+          prefix: `team-${group.teamId}`,
+          title: group.teamName,
+          fallback: group.teamName,
+          items: group.vaults.map(vault => ({
+            icon: this.vaultIcon,
+            name: vault.name,
+            fallback: vault.name,
+            path: `/dashboard/vaults/${vault.id}`
+          }))
+        }));
+        this.navGroups = this.buildNavGroups();
+      })
+    );
+
+    this.subscription.add(
+      this.workspaceService.isLoadingVaults$.subscribe(isLoading => {
+        this.isLoadingVaults = isLoading;
+      })
+    );
+
     this.setActiveMenuFromRoute(this.router.url);
-    this.loadVaults();
   }
 
   ngOnDestroy() {
@@ -176,47 +212,33 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
 
   handleVaultCreated() {
     this.isVaultModalOpen = false;
-    this.loadVaults();
+    this.workspaceService.refreshVaults();
   }
 
   private buildNavGroups(): NavGroup[] {
-    return [
+    const groups: NavGroup[] = [
       {
         id: 'main',
         prefix: 'main',
         titleKey: 'sidebar.groups.menu.title',
         fallback: 'Menu',
         items: this.navItems,
-      },
-      {
+      }
+    ];
+
+    if (this.workspaceService.currentMode === 'PERSONAL' && this.vaultNavItems.length > 0) {
+      groups.push({
         id: 'vaults',
         prefix: 'vaults',
-        titleKey: 'sidebar.groups.vault.title',
+        titleKey: 'sidebar.groups.vaults.title',
         fallback: 'Vaults',
         items: this.vaultNavItems,
-      },
-    ];
-  }
-
-  private loadVaults() {
-    this.isLoadingVaults = true;
-    this.vaultService.getPersonalVaults()
-      .pipe(finalize(() => {
-        this.isLoadingVaults = false;
-      }))
-      .subscribe({
-        next: (vaults: VaultSummary[]) => {
-          this.vaultNavItems = vaults.map((vault) => ({
-            icon: this.vaultIcon,
-            name: vault.name,
-            fallback: vault.name,
-          }));
-          this.navGroups = this.buildNavGroups();
-        },
-        error: (error) => {
-          this.responseService.notifyError(error, 'response.vault.load.failed');
-        },
       });
+    } else if (this.workspaceService.currentMode === 'TEAMS' && this.teamVaultGroups.length > 0) {
+      groups.push(...this.teamVaultGroups);
+    }
+
+    return groups;
   }
 
 }

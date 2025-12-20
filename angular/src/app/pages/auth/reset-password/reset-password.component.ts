@@ -78,7 +78,6 @@ export class ResetPasswordComponent implements AfterViewInit {
 
   async onSubmit() {
     if (!this.token) {
-      console.error('Reset token is missing');
       return;
     }
 

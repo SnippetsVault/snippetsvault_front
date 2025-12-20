@@ -51,17 +51,17 @@
               [class.bg-white]="currentMode === 'PERSONAL'"
               [class.dark:bg-gray-700]="currentMode === 'PERSONAL'"
               [class.shadow-sm]="currentMode === 'PERSONAL'"
-              class="px-5 py-2 text-sm font-medium rounded-md transition-all duration-200"
+              class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200"
               [ngClass]="currentMode === 'PERSONAL' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'">
               {{ 'header.mode.personal' | translate }}
             </button>
             <button
-              (click)="setMode('TEAM')"
-              [class.bg-white]="currentMode === 'TEAM'"
-              [class.dark:bg-gray-700]="currentMode === 'TEAM'"
-              [class.shadow-sm]="currentMode === 'TEAM'"
-              class="px-5 py-2 text-sm font-medium rounded-md transition-all duration-200"
-              [ngClass]="currentMode === 'TEAM' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'">
+              (click)="setMode('TEAMS')"
+              [class.bg-white]="currentMode === 'TEAMS'"
+              [class.dark:bg-gray-700]="currentMode === 'TEAMS'"
+              [class.shadow-sm]="currentMode === 'TEAMS'"
+              class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200"
+              [ngClass]="currentMode === 'TEAMS' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'">
               {{ 'header.mode.team' | translate }}
             </button>
           </div>
