@@ -43,15 +43,15 @@
         </div>
       </div>
       <div [ngClass]="isApplicationMenuOpen ? 'flex' : 'hidden'"
-           class="bg-white dark:bg-gray-900 items-center justify-between w-full gap-2 2xsm:gap-3 py-4 xl:flex border-b border-gray-200 dark:border-gray-800 xl:justify-end xl:border-none px-4 md:px-6">
-        <div class="flex items-center gap-2 2xsm:gap-3">
-          <div class="flex items-center bg-gray-100 dark:bg-gray-800 rounded-lg p-1 h-11">
+           class="bg-white dark:bg-gray-900 flex-col sm:flex-row items-end sm:items-center justify-between w-full gap-2 2xsm:gap-3 py-4 xl:flex border-b border-gray-200 dark:border-gray-800 xl:justify-end xl:border-none px-4 md:px-6">
+        <div class="flex items-center gap-2 2xsm:gap-3 w-full sm:w-auto">
+          <div class="flex items-center justify-between sm:justify-start w-full sm:w-auto bg-gray-100 dark:bg-gray-800 rounded-lg p-1 h-11">
             <button
               (click)="setMode('PERSONAL')"
               [class.bg-white]="currentMode === 'PERSONAL'"
               [class.dark:bg-gray-700]="currentMode === 'PERSONAL'"
               [class.shadow-sm]="currentMode === 'PERSONAL'"
-              class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200"
+              class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200 w-full sm:w-auto"
               [ngClass]="currentMode === 'PERSONAL' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'">
               {{ 'header.mode.personal' | translate }}
             </button>
@@ -60,21 +60,31 @@
               [class.bg-white]="currentMode === 'TEAMS'"
               [class.dark:bg-gray-700]="currentMode === 'TEAMS'"
               [class.shadow-sm]="currentMode === 'TEAMS'"
-              class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200"
+              class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200 w-full sm:w-auto"
               [ngClass]="currentMode === 'TEAMS' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'">
               {{ 'header.mode.team' | translate }}
             </button>
           </div>
+          <div class="flex sm:hidden">
+            <app-button (click)="openItemCreateModal()"
+                        [className]="'lg:min-w-[150px] h-11'"
+                        [startIcon]="'mdi-plus'"
+                        [responsive]="true"
+            >
+              {{ 'header.new' | translate }}
+            </app-button>
+          </div>
         </div>
         <div class="flex items-center gap-2 2xsm:gap-3">
-          <app-button (click)="openItemCreateModal()"
-                      [className]="'lg:min-w-[150px] h-11'"
-                      [startIcon]="'mdi-plus'"
-                      [responsive]="true"
-          >
-            {{ 'header.new' | translate }}
-          </app-button>
-
+          <div class="hidden sm:flex">
+            <app-button (click)="openItemCreateModal()"
+                        [className]="'lg:min-w-[150px] h-11'"
+                        [startIcon]="'mdi-plus'"
+                        [responsive]="true"
+            >
+              {{ 'header.new' | translate }}
+            </app-button>
+          </div>
           <app-theme-toggle-button className="h-11 w-11 relative flex items-center justify-center text-gray-500 transition-colors bg-white border border-gray-200 rounded-full hover:text-dark-900 hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"></app-theme-toggle-button>
           <app-dashboard-user-dropdown-layout [user]="user"></app-dashboard-user-dropdown-layout>
         </div>
