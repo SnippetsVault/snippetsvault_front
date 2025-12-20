@@ -36,6 +36,10 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
               }
 
               responseService.notify(payload, undefined, type);
+            } else if (type === 'none') {
+              if (payload?.token) {
+                responseService.setFormStatus(formErrorKey, 'success');
+              }
             }
           }
         }
