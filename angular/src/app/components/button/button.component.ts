@@ -22,13 +22,14 @@ export class ButtonComponent {
   @Input() startIcon?: string;
   @Input() endIcon?: string;
   @Input() status: ButtonStatus = null;
+  @Input() responsive: boolean = false;
 
   @Output() btnClick = new EventEmitter<Event>();
 
   get sizeClasses(): string {
     return this.size === 'sm'
       ? 'px-4 py-3 text-sm'
-      : 'px-5 py-3.5 text-sm';
+      : 'px-5 py-3.5 text-sm inline-flex items-center justify-center';
   }
 
   get variantClasses(): string {

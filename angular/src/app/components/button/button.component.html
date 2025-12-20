@@ -1,21 +1,36 @@
 <button
   [attr.type]="buttonType"
-  [ngClass]="buttonClasses"
   [disabled]="disabled"
   (click)="onClick($event)"
+  [ngClass]="buttonClasses"
+  [class.aspect-square]="responsive && (startIcon || endIcon)"
+  [class.!px-0]="responsive && (startIcon || endIcon)"
 >
   @if (startIcon) {
     <span class="flex items-center">
       <i class="mdi mdi-18px" [ngClass]="startIcon"></i>
     </span>
   }
-  <ng-content></ng-content>
-  <span *ngIf="status === 'success'" class="flex items-center text-white leading-none">
-    <i class="mdi mdi-18px mdi-check-circle-outline"></i>
-  </span>
-  <span *ngIf="status === 'error'" class="flex items-center text-white leading-none">
-    <i class="mdi mdi-18px mdi-close-circle-outline"></i>
-  </span>
+
+  <div class="items-center justify-center gap-2" [ngClass]="{
+  'hidden lg:inline-flex': responsive && (startIcon || endIcon),
+  'inline-flex': !responsive
+  }">
+    <ng-content></ng-content>
+  </div>
+
+  @if (status === 'success') {
+    <span class="flex items-center text-white leading-none">
+      <i class="mdi mdi-18px mdi-check-circle-outline"></i>
+    </span>
+  }
+
+  @if (status === 'error') {
+    <span class="flex items-center text-white leading-none">
+      <i class="mdi mdi-18px mdi-close-circle-outline"></i>
+    </span>
+  }
+
   @if (endIcon) {
     <span class="flex items-center">
       <i class="mdi mdi-18px" [ngClass]="endIcon"></i>
