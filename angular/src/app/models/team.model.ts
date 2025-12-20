@@ -29,6 +29,7 @@ export interface TeamVault {
   name: string;
   createdAt: string;
   updatedAt: string;
+  isDefault?: boolean;
 }
 
 export interface CreateTeamPayload {

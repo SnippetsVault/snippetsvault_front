@@ -3,6 +3,6 @@ sidebar:
     menu:
       title: "Menu"
       dashboard: "Dashboard"
-    vaults:
-      title: "Vaults"
+    vault: "Vault"
+    vaults: "Vaults"
 

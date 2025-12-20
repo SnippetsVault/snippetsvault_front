@@ -26,6 +26,7 @@ type NavGroup = {
   title?: string;
   fallback: string;
   items: NavItem[];
+  teamId?: string;
 };
 
 @Component({
@@ -54,6 +55,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   subMenuHeights: { [key: string]: number } = {};
   isVaultModalOpen = false;
   isLoadingVaults = false;
+  selectedTeamId: string | null = null;
 
   private vaultNavItems: NavItem[] = [];
   private teamVaultGroups: NavGroup[] = [];
@@ -94,7 +96,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       this.workspaceService.vaults$.subscribe(vaults => {
         this.vaultNavItems = vaults.map((vault) => ({
           icon: this.vaultIcon,
-          name: vault.name,
+          name: vault.isDefault ? 'vault.default_personal' : vault.name,
           fallback: vault.name,
           path: `/dashboard/vaults/${vault.id}`
         }));
@@ -109,9 +111,10 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
           prefix: `team-${group.teamId}`,
           title: group.teamName,
           fallback: group.teamName,
+          teamId: group.teamId,
           items: group.vaults.map(vault => ({
             icon: this.vaultIcon,
-            name: vault.name,
+            name: vault.isDefault ? 'vault.default_team' : vault.name,
             fallback: vault.name,
             path: `/dashboard/vaults/${vault.id}`
           }))
@@ -202,16 +205,19 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     }).unsubscribe();
   }
 
-  openVaultModal() {
+  openVaultModal(teamId?: string) {
+    this.selectedTeamId = teamId || null;
     this.isVaultModalOpen = true;
   }
 
   closeVaultModal() {
     this.isVaultModalOpen = false;
+    this.selectedTeamId = null;
   }
 
   handleVaultCreated() {
     this.isVaultModalOpen = false;
+    this.selectedTeamId = null;
     this.workspaceService.refreshVaults();
   }
 
@@ -230,7 +236,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       groups.push({
         id: 'vaults',
         prefix: 'vaults',
-        titleKey: 'sidebar.groups.vaults.title',
+        titleKey: 'sidebar.groups.vaults',
         fallback: 'Vaults',
         items: this.vaultNavItems,
       });

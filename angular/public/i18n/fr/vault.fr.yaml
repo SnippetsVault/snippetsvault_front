@@ -1,4 +1,6 @@
 vault:
+  default_personal: "Privé"
+  default_team: "Général"
   list:
     title: "Mes coffres"
     create: "Créer un coffre"

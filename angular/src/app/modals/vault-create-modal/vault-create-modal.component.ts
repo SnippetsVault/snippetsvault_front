@@ -28,6 +28,7 @@ import {TranslatePipe} from '../../pipe/translate.pipe';
 export class VaultCreateModalComponent implements OnChanges {
 
   @Input() isOpen = false;
+  @Input() teamId: string | null = null;
   @Output() close = new EventEmitter<void>();
   @Output() created = new EventEmitter<void>();
 
@@ -70,6 +71,7 @@ export class VaultCreateModalComponent implements OnChanges {
     const payload: CreateVaultPayload = {
       name,
       description: description || undefined,
+      teamId: this.teamId,
     };
 
     this.isCreatingVault = true;

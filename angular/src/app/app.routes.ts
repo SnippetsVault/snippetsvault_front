@@ -34,12 +34,12 @@ export const routes: Routes = [
     children: [
       {path: '', component: DashboardComponent},
       {path: 'account', component: AccountComponent},
-      {path: 'vaults', component: VaultListComponent},
-      {path: 'vaults/:id', component: VaultDetailComponent},
-      {path: 'teams', component: TeamListComponent},
-      {path: 'teams/:id', component: TeamDetailComponent},
-      {path: 'items', component: ItemListComponent},
-      {path: 'items/:id', component: ItemDetailComponent},
+      // {path: 'vaults', component: VaultListComponent},
+      // {path: 'vaults/:id', component: VaultDetailComponent},
+      // {path: 'teams', component: TeamListComponent},
+      // {path: 'teams/:id', component: TeamDetailComponent},
+      // {path: 'items', component: ItemListComponent},
+      // {path: 'items/:id', component: ItemDetailComponent},
     ],
   },
 

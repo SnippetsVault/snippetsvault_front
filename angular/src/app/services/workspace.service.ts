@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {BehaviorSubject, Observable, of, switchMap, tap, shareReplay, forkJoin, map} from 'rxjs';
+import {BehaviorSubject, combineLatest, map} from 'rxjs';
 import {VaultService} from './vault.service';
 import {VaultSummary} from '../models/vault.model';
 import {TeamService} from './team.service';
@@ -20,11 +20,8 @@ export class WorkspaceService {
   private readonly modeSubject = new BehaviorSubject<WorkspaceMode>('PERSONAL');
   readonly mode$ = this.modeSubject.asObservable();
 
-  private readonly vaultsSubject = new BehaviorSubject<VaultSummary[]>([]);
-  readonly vaults$ = this.vaultsSubject.asObservable();
-
-  private readonly teamVaultsSubject = new BehaviorSubject<TeamVaultGroup[]>([]);
-  readonly teamVaults$ = this.teamVaultsSubject.asObservable();
+  readonly vaults$;
+  readonly teamVaults$;
 
   private readonly isLoadingVaultsSubject = new BehaviorSubject<boolean>(false);
   readonly isLoadingVaults$ = this.isLoadingVaultsSubject.asObservable();
@@ -39,13 +36,31 @@ export class WorkspaceService {
     }
 
     this.refreshVaults();
+
+    this.vaults$ = combineLatest([
+      this.mode$,
+      this.vaultService.personalVaults$
+    ]).pipe(
+      map(([mode, vaults]) => mode === 'PERSONAL' ? vaults : [])
+    );
+
+    this.teamVaults$ = combineLatest([
+      this.mode$,
+      this.teamService.teamsWithDetails$
+    ]).pipe(
+      map(([mode, teams]) => {
+        if (mode === 'TEAMS') {
+          return this.mapTeamsToGroups(teams);
+        }
+        return [];
+      })
+    );
   }
 
   setMode(mode: WorkspaceMode) {
     if (this.modeSubject.value !== mode) {
       this.modeSubject.next(mode);
       localStorage.setItem('workspace_mode', mode);
-      this.refreshVaults();
     }
   }
 
@@ -55,60 +70,26 @@ export class WorkspaceService {
 
   refreshVaults() {
     this.isLoadingVaultsSubject.next(true);
-    this.vaultsSubject.next([]);
-    this.teamVaultsSubject.next([]);
 
-    const mode = this.currentMode;
+    this.vaultService.loadPersonalVaults();
+    this.teamService.loadTeamsWithDetails();
 
-    if (mode === 'PERSONAL') {
-      this.vaultService.getPersonalVaults().pipe(
-        tap(vaults => {
-          this.vaultsSubject.next(vaults);
-          this.teamVaultsSubject.next([]);
-          this.isLoadingVaultsSubject.next(false);
-        }),
-        shareReplay(1)
-      ).subscribe({
-        error: () => {
-          this.vaultsSubject.next([]);
-          this.isLoadingVaultsSubject.next(false);
-        }
-      });
-    } else {
-      this.teamService.getTeams().pipe(
-        switchMap(teams => {
-          if (teams.length === 0) {
-            return of([]);
-          }
-          const teamDetails$ = teams.map(team => this.teamService.getTeam(team.id));
-          return forkJoin(teamDetails$);
-        }),
-        map((teamsDetails: TeamDetail[]) => {
-          return teamsDetails.map(team => ({
-            teamName: team.name,
-            teamId: team.id,
-            vaults: team.vaults.map(v => ({
-              id: v.id,
-              name: v.name,
-              description: null,
-              members: 0,
-              createdAt: v.createdAt,
-              updatedAt: v.updatedAt
-            }))
-          }));
-        }),
-        tap((teamGroups: TeamVaultGroup[]) => {
-          this.teamVaultsSubject.next(teamGroups);
-          this.vaultsSubject.next([]);
-          this.isLoadingVaultsSubject.next(false);
-        }),
-        shareReplay(1)
-      ).subscribe({
-        error: () => {
-          this.teamVaultsSubject.next([]);
-          this.isLoadingVaultsSubject.next(false);
-        }
-      });
-    }
+    setTimeout(() => this.isLoadingVaultsSubject.next(false), 500);
+  }
+
+  private mapTeamsToGroups(teams: TeamDetail[]): TeamVaultGroup[] {
+    return teams.map(team => ({
+      teamName: team.name,
+      teamId: team.id,
+      vaults: team.vaults.map(v => ({
+        id: v.id,
+        name: v.name,
+        description: null,
+        members: 0,
+        createdAt: v.createdAt,
+        updatedAt: v.updatedAt,
+        isDefault: v.isDefault
+      }))
+    }));
   }
 }
