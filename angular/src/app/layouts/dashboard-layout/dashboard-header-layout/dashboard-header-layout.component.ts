@@ -8,6 +8,8 @@ import {
 } from '../dashboard-user-dropdown-layout/dashboard-user-dropdown-layout.component';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {UserAccount} from '../../../models/user.model';
+import {ItemCreateModalComponent} from '../../../modals/item-create-modal/item-create-modal.component';
+import {ButtonComponent} from '../../../components/button/button.component';
 
 @Component({
   selector: 'app-dashboard-header-layout',
@@ -17,6 +19,8 @@ import {UserAccount} from '../../../models/user.model';
     ThemeToggleButtonComponent,
     DashboardUserDropdownLayoutComponent,
     TranslatePipe,
+    ItemCreateModalComponent,
+    ButtonComponent,
   ],
   templateUrl: './dashboard-header-layout.component.html',
 })
@@ -24,6 +28,8 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
   @Input() user: UserAccount | null = null;
   isApplicationMenuOpen = false;
   readonly isMobileOpen$;
+  isItemCreateModalOpen = false;
+  currentMode: 'PERSONAL' | 'TEAM' = 'PERSONAL';
 
   @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
   @ViewChild('headerElement') headerElement?: ElementRef<HTMLElement>;
@@ -74,5 +80,18 @@ export class DashboardHeaderLayoutComponent implements AfterViewInit, OnDestroy 
     if (window.innerWidth >= 1280) {
       this.sidebarService.setMobileOpen(false);
     }
+  }
+
+  openItemCreateModal() {
+    this.isItemCreateModalOpen = true;
+  }
+
+  closeItemCreateModal() {
+    this.isItemCreateModalOpen = false;
+  }
+
+  setMode(mode: 'PERSONAL' | 'TEAM') {
+    this.currentMode = mode;
+    // TODO: Implement logic to update dashboard based on mode
   }
 }
