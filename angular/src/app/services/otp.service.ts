@@ -48,7 +48,7 @@ export class OtpController {
   otpConfig: NgOtpInputConfig = {
     length: 6,
     inputClass:
-      'dark:bg-dark-900 otp-input !h-[60px] !w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-center text-xl !font-semibold text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/60 dark:focus:border-brand-800'
+      'dark:bg-dark-900 otp-input !h-10 !w-full rounded-lg border border-gray-300 bg-transparent px-2 py-2 text-center text-lg !font-semibold text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/60 dark:focus:border-brand-800 md:!h-[60px] md:px-4 md:py-2.5 md:text-xl'
   };
   private otpInput?: NgOtpInputComponent;
 
