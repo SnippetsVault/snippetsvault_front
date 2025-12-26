@@ -1,14 +1,12 @@
 import {CommonModule} from '@angular/common';
-import {Component, ChangeDetectorRef, OnInit, OnDestroy} from '@angular/core';
+import {ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import {NavigationEnd, Router, RouterModule} from '@angular/router';
-import {Subscription, Observable, finalize} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {SidebarService} from '../../../services/sidebar.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {TranslationService} from '../../../services/translation.service';
-import {VaultService} from '../../../services/vault.service';
-import {ResponseService} from '../../../services/response.service';
 import {VaultCreateModalComponent} from '../../../modals/vault-create-modal/vault-create-modal.component';
-import {WorkspaceService} from '../../../services/workspace.service';
+import {WorkspaceMode, WorkspaceService} from '../../../services/workspace.service';
 
 type NavItem = {
   name: string;
@@ -56,6 +54,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   isVaultModalOpen = false;
   isLoadingVaults = false;
   selectedTeamId: string | null = null;
+  currentMode: WorkspaceMode = 'PERSONAL';
 
   private vaultNavItems: NavItem[] = [];
   private teamVaultGroups: NavGroup[] = [];
@@ -93,33 +92,8 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     );
 
     this.subscription.add(
-      this.workspaceService.vaults$.subscribe(vaults => {
-        this.vaultNavItems = vaults.map((vault) => ({
-          icon: this.vaultIcon,
-          name: vault.isDefault ? 'vault.default_personal' : vault.name,
-          fallback: vault.name,
-          path: `/dashboard/vaults/${vault.id}`
-        }));
-        this.navGroups = this.buildNavGroups();
-      })
-    );
-
-    this.subscription.add(
-      this.workspaceService.teamVaults$.subscribe(teamGroups => {
-        this.teamVaultGroups = teamGroups.map(group => ({
-          id: `team-${group.teamId}`,
-          prefix: `team-${group.teamId}`,
-          title: group.teamName,
-          fallback: group.teamName,
-          teamId: group.teamId,
-          items: group.vaults.map(vault => ({
-            icon: this.vaultIcon,
-            name: vault.isDefault ? 'vault.default_team' : vault.name,
-            fallback: vault.name,
-            path: `/dashboard/vaults/${vault.id}`
-          }))
-        }));
-        this.navGroups = this.buildNavGroups();
+      this.workspaceService.mode$.subscribe(mode => {
+        this.currentMode = mode;
       })
     );
 
@@ -222,7 +196,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   }
 
   private buildNavGroups(): NavGroup[] {
-    const groups: NavGroup[] = [
+    return [
       {
         id: 'main',
         prefix: 'main',
@@ -231,20 +205,10 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
         items: this.navItems,
       }
     ];
+  }
 
-    if (this.workspaceService.currentMode === 'PERSONAL' && this.vaultNavItems.length > 0) {
-      groups.push({
-        id: 'vaults',
-        prefix: 'vaults',
-        titleKey: 'sidebar.groups.vaults',
-        fallback: 'Vaults',
-        items: this.vaultNavItems,
-      });
-    } else if (this.workspaceService.currentMode === 'TEAMS' && this.teamVaultGroups.length > 0) {
-      groups.push(...this.teamVaultGroups);
-    }
-
-    return groups;
+  setMode(mode: WorkspaceMode) {
+    this.workspaceService.setMode(mode);
   }
 
 }

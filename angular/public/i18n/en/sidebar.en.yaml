@@ -1,4 +1,8 @@
 sidebar:
+  mode:
+    space: "Spaces"
+    personal: "Personal"
+    team: "My Teams"
   groups:
     menu:
       title: "Menu"

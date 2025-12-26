@@ -1,8 +1,5 @@
 header:
   new: "Nouveau"
-  mode:
-    personal: "Personnel"
-    team: "Équipes"
   search:
     placeholder: "Rechercher ou taper une commande..."
   notifications:

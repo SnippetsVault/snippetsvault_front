@@ -1,8 +1,5 @@
 header:
   new: "New"
-  mode:
-    personal: "Personal"
-    team: "Teams"
   search:
     placeholder: "Search or type a command..."
   notifications:
