@@ -1,0 +1,32 @@
+dashboard:
+  stats:
+    snippets: "Code Snippets"
+    commands: "Command Lines"
+    variables: "Variables & Secrets"
+    this_week: "+{count} this week"
+  personal:
+    vaults:
+      title: "My Vaults"
+      new: "New Vault"
+      create_card: "Create Vault"
+      elements_count: "{count} Elements"
+  teams:
+    title: "My Teams"
+    subtitle: "Manage your teams and collaborators."
+    new: "New Team"
+    create_card: "Create Team"
+    roles:
+      admin: "Admin"
+      member: "Member"
+    updated_at: "Updated {date}"
+  recent:
+    title: "Recent uses"
+    name: "ITEM NAME"
+    preview: "PREVIEW"
+    type: "TYPE"
+    action: "ACTION"
+    copy: "Copy"
+    time_ago:
+      minutes: "{count} min ago"
+      hours: "{count} hours ago"
+      yesterday: "Yesterday"

@@ -18,7 +18,8 @@ export class TranslationService {
     'response',
     'vault',
     'team',
-    'item'
+    'item',
+    'dashboard'
   ];
   private readonly translationsSubject = new BehaviorSubject<Record<string, string>>({});
   readonly translations$ = this.translationsSubject.asObservable();
@@ -48,9 +49,15 @@ export class TranslationService {
     this.loadLanguage(language);
   }
 
-  translate(key: string): string {
+  translate(key: string, params: Record<string, any> = {}): string {
     const translations = this.translationsSubject.value;
-    return translations[key] ?? key;
+    let translation = translations[key] ?? key;
+
+    Object.keys(params).forEach(param => {
+      translation = translation.replace(new RegExp(`{${param}}`, 'g'), params[param]);
+    });
+
+    return translation;
   }
 
   getCurrentLanguage(): LanguageCode {

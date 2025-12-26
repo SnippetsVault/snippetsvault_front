@@ -1,7 +1,7 @@
-<div *ngIf="workspaceService.mode$ | async as mode">
+<div *ngIf="workspaceService.mode$ | async as mode" class="space-y-6">
 
   @if (mode === 'PERSONAL') {
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div *ngFor="let stat of personalStats"
            class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#1e293b] md:p-6">
         <div class="flex items-start justify-between mb-4">
@@ -20,14 +20,14 @@
           }
 
           <span class="inline-flex items-center px-2.5 py-0.5 justify-center gap-1 rounded-full font-medium text-sm bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-white/80">
-            {{ stat.trend }}
+            {{ stat.trend | translate:{count: stat.trendCount} }}
           </span>
         </div>
 
         <div class="flex items-end justify-between mt-5">
           <div>
             <h4 class="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">{{ stat.value }}</h4>
-            <span class="text-sm text-gray-500 dark:text-gray-400">{{ stat.label }}</span>
+            <span class="text-sm text-gray-500 dark:text-gray-400">{{ stat.label | translate }}</span>
           </div>
         </div>
       </div>
@@ -35,12 +35,12 @@
 
     <div>
       <div class="flex justify-between items-center mb-8">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Mes Coffres</h2>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ 'dashboard.personal.vaults.title' | translate }}</h2>
         <app-button [className]="'lg:min-w-[150px] h-11'"
                     [startIcon]="'mdi-plus'"
                     [responsive]="true"
         >
-          Nouveau coffre
+          {{ 'dashboard.personal.vaults.new' | translate }}
         </app-button>
       </div>
 
@@ -63,45 +63,55 @@
           <h3 class="text-lg font-bold text-gray-800 dark:text-white/90 mb-1">{{ vault.name }}</h3>
           <p class="text-slate-500 text-sm mb-6">{{ vault.description }}</p>
           <div class="flex items-center gap-4">
-            <span class="text-slate-400 text-sm font-medium">{{ vault.count }} Elements</span>
+            <span class="text-slate-400 text-sm font-medium">{{ 'dashboard.personal.vaults.elements_count' | translate:{count: vault.count} }}</span>
           </div>
         </div>
 
         <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-transparent p-5 dark:border-gray-800 md:p-6 h-full min-h-[225px] max-h-[265px] cursor-pointer">
           <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4 border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#1e293b]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-500" fill="none" viewBox="0 0 24 24"
-                 stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
+            <span class="mdi mdi-plus mdi-24px text-slate-500"></span>
           </div>
-          <span class="text-sm font-medium text-slate-400">Créer un coffre</span>
+          <span class="text-sm font-medium text-slate-400">{{ 'dashboard.personal.vaults.create_card' | translate }}</span>
         </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">{{ 'dashboard.recent.title' | translate }}</h2>
+
+      <div class="bg-white dark:bg-[#1e293b] rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+        <app-data-table
+          [data]="recentItems"
+          [columns]="recentColumns"
+          [totalItems]="recentItems.length"
+          [isLoading]="false"
+          [actions]="[]"
+          [showHeader]="false"
+          [showFooter]="false"
+        ></app-data-table>
       </div>
     </div>
   } @else {
     <div>
       <div class="flex justify-between items-center mb-8">
         <div>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Mes Équipes</h2>
-          <p class="text-slate-400">Gérez vos équipes et collaborateurs.</p>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ 'dashboard.teams.title' | translate }}</h2>
+          <p class="text-slate-400">{{ 'dashboard.teams.subtitle' | translate }}</p>
         </div>
         <app-button [className]="'lg:min-w-[150px] h-11'"
                     [startIcon]="'mdi-plus'"
                     [responsive]="true"
         >
-          Nouvelle équipe
+          {{ 'dashboard.teams.new' | translate }}
         </app-button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-transparent p-5 dark:border-gray-800 md:p-6 h-full min-h-[265px] max-h-[300px] cursor-pointer">
           <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4 border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#1e293b]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-500" fill="none" viewBox="0 0 24 24"
-                 stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
+            <span class="mdi mdi-plus mdi-24px text-slate-500"></span>
           </div>
-          <span class="text-sm font-medium text-slate-400">Créer une équipe</span>
+          <span class="text-sm font-medium text-slate-400">{{ 'dashboard.teams.create_card' | translate }}</span>
         </div>
 
         <div *ngFor="let team of teamsList"
@@ -117,9 +127,9 @@
             <div class="flex flex-col items-end gap-2">
               <span
                 class="inline-flex items-center px-2.5 py-0.5 justify-center gap-1 rounded-full font-medium text-sm bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-white/80">
-                {{ team.role }}
+                {{ team.role | translate }}
               </span>
-              <span class="text-xs text-slate-500">{{ team.updatedAt }}</span>
+              <span class="text-xs text-slate-500">{{ team.updatedAt | translate:{date: team.updatedAtDate} }}</span>
             </div>
           </div>
           <h3 class="text-lg font-bold text-gray-800 dark:text-white/90 mb-4">{{ team.name }}</h3>
@@ -147,3 +157,32 @@
     </div>
   }
 </div>
+
+<ng-template #itemNameTemplate let-item>
+  <div class="flex items-center gap-3">
+    <div class="flex items-center justify-center w-10 h-10 rounded-lg {{ item.bgColor }}">
+      <span class="mdi {{ item.icon }} mdi-18px {{ item.iconColor }}"></span>
+    </div>
+    <span class="font-bold text-gray-800 dark:text-white/90">{{ item.name }}</span>
+  </div>
+</ng-template>
+
+<ng-template #itemPreviewTemplate let-item>
+  <code class="px-3 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 font-mono text-sm">
+    {{ item.preview }}
+  </code>
+</ng-template>
+
+<ng-template #itemTypeTemplate let-item>
+  <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+    <span class="mdi mdi-clock-outline mdi-18px"></span>
+    <span>{{ item.type | translate:{count: item.typeCount} }}</span>
+  </div>
+</ng-template>
+
+<ng-template #itemActionTemplate let-item>
+  <button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors ml-auto">
+    <span class="mdi mdi-content-copy mdi-18px"></span>
+    <span class="text-sm font-medium">{{ 'dashboard.recent.copy' | translate }}</span>
+  </button>
+</ng-template>

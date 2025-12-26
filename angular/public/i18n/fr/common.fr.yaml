@@ -15,17 +15,3 @@ common:
     to: "à"
     of: "sur"
     actions: "Actions"
-dashboard:
-  stats:
-    snippets: "Extraits de code"
-    commands: "Lignes de commandes"
-    variables: "Variables & Secrets"
-  personal:
-    vaults:
-      title: "Mes coffres"
-      new: "Nouveau coffre"
-      create_card: "Créer un coffre"
-  teams:
-    title: "Mes équipes"
-    new: "Nouvelle équipe"
-    create_card: "Créer une équipe"

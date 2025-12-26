@@ -27,6 +27,8 @@ export class DataTableComponent {
   @Input() itemsPerPage: number = 10;
   @Input() currentPage: number = 1;
   @Input() isLoading: boolean = false;
+  @Input() showHeader: boolean = true;
+  @Input() showFooter: boolean = true;
 
   @Output() pageChange = new EventEmitter<number>();
   @Output() itemsPerPageChange = new EventEmitter<number>();

@@ -1,4 +1,5 @@
 <div class="overflow-hidden bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+@if (showHeader) {
   <div class="flex flex-col gap-4 px-6 py-4 border-b border-gray-100 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between">
     <div class="flex items-center gap-3">
       <span class="text-sm text-gray-500 dark:text-gray-400">{{ 'common.table.show' | translate }}</span>
@@ -32,6 +33,7 @@
       />
     </div>
   </div>
+}
 
   <div class="overflow-x-auto">
     <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
@@ -108,6 +110,7 @@
     </table>
   </div>
 
+@if (showFooter) {
   <div class="flex items-center justify-between px-6 py-4 border-t border-gray-100 dark:border-gray-700">
     <span class="text-sm text-gray-700 dark:text-gray-400">
       {{ 'common.table.showing' | translate }} <span class="font-semibold text-gray-900 dark:text-white">{{ startIndex + 1 }}</span> {{ 'common.table.to' | translate }} <span class="font-semibold text-gray-900 dark:text-white">{{ endIndex }}</span> {{ 'common.table.of' | translate }} <span class="font-semibold text-gray-900 dark:text-white">{{ totalItems }}</span> {{ 'common.table.entries' | translate }}
@@ -118,4 +121,5 @@
       (pageChange)="handlePageChange($event)"
     />
   </div>
+}
 </div>

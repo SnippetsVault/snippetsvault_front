@@ -1,0 +1,32 @@
+dashboard:
+  stats:
+    snippets: "Extraits de code"
+    commands: "Lignes de commandes"
+    variables: "Variables & Secrets"
+    this_week: "+{count} cette semaine"
+  personal:
+    vaults:
+      title: "Mes coffres"
+      new: "Nouveau coffre"
+      create_card: "Créer un coffre"
+      elements_count: "{count} Éléments"
+  teams:
+    title: "Mes équipes"
+    subtitle: "Gérez vos équipes et collaborateurs."
+    new: "Nouvelle équipe"
+    create_card: "Créer une équipe"
+    roles:
+      admin: "Admin"
+      member: "Membre"
+    updated_at: "Mis à jour {date}"
+  recent:
+    title: "Dernières utilisations"
+    name: "NOM DE L'ÉLÉMENT"
+    preview: "APERÇU"
+    type: "TYPE"
+    action: "ACTION"
+    copy: "Copier"
+    time_ago:
+      minutes: "Il y a {count} min"
+      hours: "Il y a {count} heures"
+      yesterday: "Hier"
