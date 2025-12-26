@@ -3,15 +3,9 @@
     class="sticky top-0 z-999 flex w-full h-[65px] xl:h-20 bg-white border-b border-gray-200 dark:border-gray-800 dark:bg-gray-900 transition-colors">
 
     <div class="relative flex items-center justify-between w-full px-4 md:px-6">
-
-      <a routerLink="/dashboard" class="xl:hidden flex items-center justify-center w-full h-full absolute left-0 top-0 z-0 gap-2">
-        <img class="h-[35px]" src="/images/logo/logo-icon.webp" alt="Logo"/>
-        <h1 class="text-md font-semibold text-gray-900 dark:text-white">SnippetsVault</h1>
-      </a>
-
-      <div class="relative z-10 flex items-center">
+      <div class="relative z-10 items-center gap-2 xl:hidden flex">
         <button
-          class="xl:hidden flex items-center justify-center w-10 h-10 text-gray-500 rounded-lg border border-gray-200 dark:border-gray-800 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          class="flex items-center justify-center w-10 h-10 text-gray-500 rounded-lg border border-gray-200 dark:border-gray-800 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           (click)="handleToggle()"
           aria-label="Toggle Sidebar">
           @if (isMobileOpen$ | async) {
@@ -20,6 +14,7 @@
             <i class="mdi mdi-menu mdi-18px"></i>
           }
         </button>
+        <img class="w-10 h-10 border border-gray-200 dark:border-gray-800 rounded-lg" src="/images/logo/logo-icon.webp" alt="Logo"/>
       </div>
 
       <div class="hidden xl:flex items-center justify-end grow mr-4 relative z-10">
