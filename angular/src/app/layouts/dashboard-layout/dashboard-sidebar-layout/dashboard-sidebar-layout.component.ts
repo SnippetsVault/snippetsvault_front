@@ -56,10 +56,6 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   selectedTeamId: string | null = null;
   currentMode: WorkspaceMode = 'PERSONAL';
 
-  private vaultNavItems: NavItem[] = [];
-  private teamVaultGroups: NavGroup[] = [];
-  private readonly vaultIcon = 'mdi-safe-square-outline';
-
   readonly isExpanded$: Observable<boolean>;
   readonly isMobileOpen$: Observable<boolean>;
 

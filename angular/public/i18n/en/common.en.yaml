@@ -15,3 +15,17 @@ common:
     to: "to"
     of: "of"
     actions: "Actions"
+dashboard:
+  stats:
+    snippets: "Code Snippets"
+    commands: "Command Lines"
+    variables: "Variables & Secrets"
+  personal:
+    vaults:
+      title: "My Vaults"
+      new: "New Vault"
+      create_card: "Create Vault"
+  teams:
+    title: "My Teams"
+    new: "New Team"
+    create_card: "Create Team"

@@ -1,5 +1,4 @@
 header:
-  new: "Nouveau"
   search:
     placeholder: "Rechercher ou taper une commande..."
   notifications:
