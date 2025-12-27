@@ -7,5 +7,21 @@ sidebar:
     menu:
       title: "Menu"
       dashboard: "Tableau de bord"
+    personal:
+      title: "Personnel"
+    team:
+      title: "Équipe"
     vault: "Coffre"
     vaults: "Coffres"
+  menu:
+    dashboard: "Tableau de bord"
+    my_vaults: "Mes coffres"
+    recent_activity: "Activité récente"
+    team:
+      overview: "Vue d'ensemble"
+      shared_vaults: "Coffres partagés"
+      members: "Membres"
+      audit: "Audit & Logs"
+      settings: "Paramètres de l'équipe"
+  teams:
+    select_team_message: "Sélectionnez une équipe pour voir le menu."

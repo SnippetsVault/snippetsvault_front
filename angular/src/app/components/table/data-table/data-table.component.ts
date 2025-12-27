@@ -40,11 +40,6 @@ export class DataTableComponent {
   searchTerm: string = '';
 
   get filteredAndSortedData() {
-    // Note: This local filtering/sorting logic might need to be adjusted
-    // if data is paginated from the backend.
-    // Assuming 'data' passed here is the full dataset or the current page data.
-    // If 'data' is only the current page, filtering/sorting here only affects the current page.
-
     let processedData = [...this.data];
 
     if (this.searchTerm) {
@@ -90,30 +85,17 @@ export class DataTableComponent {
     return Math.min(this.startIndex + this.itemsPerPage, this.totalItems);
   }
 
-  // If data is already paginated from parent, we might just want to return data.
-  // But keeping the logic consistent with the previous implementation:
   get currentData() {
-      // If the data length matches itemsPerPage (or less for last page) and totalItems is larger,
-      // it implies server-side pagination might be in place or intended.
-      // However, the original component did client-side pagination.
-      // Let's assume client-side pagination for now based on the inputs.
-
-      // If we are receiving ALL data:
       if (this.data.length > this.itemsPerPage) {
           return this.filteredAndSortedData.slice(this.startIndex, this.endIndex);
       }
 
-      // If we are receiving only the CURRENT PAGE data (server-side pagination pattern),
-      // we should just return the filtered/sorted data.
-      // Since the user didn't specify, and the previous code did slicing,
-      // I will stick to slicing ONLY IF the data array is larger than itemsPerPage.
-      // This is a heuristic.
       return this.filteredAndSortedData;
   }
 
   handlePageChange(page: number) {
     this.pageChange.emit(page);
-    this.currentPage = page; // Update local state as well
+    this.currentPage = page;
   }
 
   handleSort(key: string) {
@@ -140,23 +122,18 @@ export class DataTableComponent {
     return field.split('.').reduce((obj, key) => obj?.[key], row);
   }
 
-  // Helper to safely parse dates that might be in non-standard formats
   parseDate(dateString: string): Date | null {
       if (!dateString) return null;
 
-      // Try standard parsing first
       let date = new Date(dateString);
       if (!isNaN(date.getTime())) return date;
 
-      // Handle dd/MM/yyyy HH:mm:ss format
-      // Example: "19/12/2025 21:04:23"
       const parts = dateString.split(' ');
       if (parts.length >= 1) {
           const dateParts = parts[0].split('/');
           if (dateParts.length === 3) {
-              // Assumes dd/MM/yyyy
               const day = parseInt(dateParts[0], 10);
-              const month = parseInt(dateParts[1], 10) - 1; // Months are 0-indexed
+              const month = parseInt(dateParts[1], 10) - 1;
               const year = parseInt(dateParts[2], 10);
 
               let hours = 0, minutes = 0, seconds = 0;

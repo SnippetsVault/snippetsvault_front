@@ -1,0 +1,46 @@
+<div>
+  <div class="flex justify-between items-center mb-8">
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ 'dashboard.personal.vaults.title' | translate }}</h2>
+      <p class="text-slate-400">{{ 'dashboard.personal.vaults.subtitle' | translate }}</p>
+    </div>
+    <app-button [className]="'lg:min-w-[150px] h-11'"
+                [startIcon]="'mdi-plus'"
+                [responsive]="true"
+    >
+      {{ 'dashboard.personal.vaults.new' | translate }}
+    </app-button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div *ngFor="let vault of personalVaults"
+         class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#1e293b] md:p-6 max-h-[250px] cursor-pointer">
+      <div class="flex justify-between items-start mb-8">
+        <div [ngClass]="{
+          'bg-blue-500/10 text-blue-400': vault.color === 'blue',
+          'bg-emerald-500/10 text-emerald-400': vault.color === 'emerald',
+          'bg-amber-500/10 text-amber-400': vault.color === 'amber',
+          'bg-purple-500/10 text-purple-400': vault.color === 'purple'
+        }" class="flex items-center justify-center w-12 h-12 rounded-xl">
+          <span class="mdi {{ vault.icon }} mdi-24px"></span>
+        </div>
+        <button class="text-slate-500 hover:text-slate-300">
+          <span class="mdi mdi-dots-vertical mdi-24px"></span>
+        </button>
+      </div>
+      <h3 class="text-lg font-bold text-gray-800 dark:text-white/90 mb-1">{{ vault.name }}</h3>
+      <p class="text-slate-500 text-sm mb-6">{{ vault.description }}</p>
+      <div class="flex items-center justify-start gap-1">
+        <span class="text-slate-400 mdi mdi-layers-outline mdi-24px"></span>
+        <span class="text-slate-400 text-sm font-medium">{{ 'dashboard.personal.vaults.elements_count' | translate:{count: vault.count} }}</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-transparent p-5 dark:border-gray-800 md:p-6 h-full min-h-[250px] max-h-[265px] cursor-pointer">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+        <span class="mdi mdi-plus mdi-24px text-gray-400"></span>
+      </div>
+      <span class="text-sm font-medium text-slate-400">{{ 'dashboard.personal.vaults.create_card' | translate }}</span>
+    </div>
+  </div>
+</div>

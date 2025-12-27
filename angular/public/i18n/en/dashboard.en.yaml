@@ -7,6 +7,7 @@ dashboard:
   personal:
     vaults:
       title: "My Vaults"
+      subtitle: "Manage your vaults and snippets."
       new: "New Vault"
       create_card: "Create Vault"
       elements_count: "{count} Elements"
@@ -23,7 +24,7 @@ dashboard:
     title: "Recent uses"
     name: "ITEM NAME"
     preview: "PREVIEW"
-    type: "TYPE"
+    date: "DATE OF USE"
     action: "ACTION"
     copy: "Copy"
     time_ago:

@@ -7,6 +7,7 @@ dashboard:
   personal:
     vaults:
       title: "Mes coffres"
+      subtitle: "Gérez vos collections de secrets et snippets."
       new: "Nouveau coffre"
       create_card: "Créer un coffre"
       elements_count: "{count} Éléments"
@@ -23,7 +24,7 @@ dashboard:
     title: "Dernières utilisations"
     name: "NOM DE L'ÉLÉMENT"
     preview: "APERÇU"
-    type: "TYPE"
+    date: "DATE DE L'UTILISATION"
     action: "ACTION"
     copy: "Copier"
     time_ago:

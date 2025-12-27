@@ -7,6 +7,8 @@ import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {TranslationService} from '../../../services/translation.service';
 import {VaultCreateModalComponent} from '../../../modals/vault-create-modal/vault-create-modal.component';
 import {WorkspaceMode, WorkspaceService} from '../../../services/workspace.service';
+import {TeamService} from '../../../services/team.service';
+import {TeamDetail} from '../../../models/team.model';
 
 type NavItem = {
   name: string;
@@ -39,15 +41,6 @@ type NavGroup = {
 })
 export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
 
-  navItems: NavItem[] = [
-    {
-      icon: 'mdi-view-grid-outline',
-      name: "sidebar.groups.menu.dashboard",
-      fallback: "Dashboard",
-      path: "/dashboard"
-    },
-  ];
-
   navGroups: NavGroup[] = [];
   openSubmenu: string | null | number = null;
   subMenuHeights: { [key: string]: number } = {};
@@ -55,6 +48,9 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   isLoadingVaults = false;
   selectedTeamId: string | null = null;
   currentMode: WorkspaceMode = 'PERSONAL';
+  activeTeamId: string | null = null;
+  activeTeamName: string | null = null;
+  teams: TeamDetail[] = [];
 
   readonly isExpanded$: Observable<boolean>;
   readonly isMobileOpen$: Observable<boolean>;
@@ -67,10 +63,10 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private translationService: TranslationService,
     private workspaceService: WorkspaceService,
+    private teamService: TeamService
   ) {
     this.isExpanded$ = this.sidebarService.isExpanded$;
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
-    this.navGroups = this.buildNavGroups();
   }
 
   t(key: string, fallback: string): string {
@@ -82,6 +78,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     this.subscription.add(
       this.router.events.subscribe(event => {
         if (event instanceof NavigationEnd) {
+          this.checkActiveTeamFromUrl(this.router.url);
           this.setActiveMenuFromRoute(this.router.url);
         }
       })
@@ -90,6 +87,14 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     this.subscription.add(
       this.workspaceService.mode$.subscribe(mode => {
         this.currentMode = mode;
+        if (mode === 'PERSONAL') {
+          this.activeTeamId = null;
+          this.activeTeamName = null;
+          if (this.router.url.includes('/teams/')) {
+            this.router.navigate(['/dashboard']);
+          }
+        }
+        this.updateNavGroups();
       })
     );
 
@@ -99,6 +104,16 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       })
     );
 
+    this.subscription.add(
+      this.teamService.teamsWithDetails$.subscribe(teams => {
+        this.teams = teams;
+        this.updateActiveTeamName();
+        this.updateNavGroups();
+      })
+    );
+
+    this.checkActiveTeamFromUrl(this.router.url);
+    this.updateNavGroups();
     this.setActiveMenuFromRoute(this.router.url);
   }
 
@@ -106,12 +121,42 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     this.subscription.unsubscribe();
   }
 
+  private checkActiveTeamFromUrl(url: string) {
+    const match = url.match(/\/teams\/([^\/]+)/);
+    if (match) {
+      this.activeTeamId = match[1];
+      this.updateActiveTeamName();
+      if (this.currentMode !== 'TEAMS') {
+        this.workspaceService.setMode('TEAMS');
+      }
+    } else if (this.currentMode === 'TEAMS' && !url.includes('/teams')) {
+        if (url === '/dashboard' || url === '/') {
+             this.activeTeamId = null;
+             this.activeTeamName = null;
+        }
+    }
+    this.updateNavGroups();
+  }
+
+  private updateActiveTeamName() {
+    if (this.activeTeamId && this.teams.length > 0) {
+      const team = this.teams.find(t => t.id === this.activeTeamId);
+      this.activeTeamName = team ? team.name : null;
+    } else {
+      this.activeTeamName = null;
+    }
+  }
+
   isActive(path?: string): boolean {
     if (!path) {
       return false;
     }
 
-    return this.router.url === path;
+    if (path === '/dashboard') {
+      return this.router.url === path || this.router.url.startsWith(path + '?');
+    }
+
+    return this.router.url === path || this.router.url.startsWith(path + '/');
   }
 
   toggleSubmenu(section: string, index: number) {
@@ -191,20 +236,92 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
     this.workspaceService.refreshVaults();
   }
 
+  private updateNavGroups() {
+    this.navGroups = this.buildNavGroups();
+  }
+
   private buildNavGroups(): NavGroup[] {
-    return [
-      {
-        id: 'main',
-        prefix: 'main',
-        titleKey: 'sidebar.groups.menu.title',
-        fallback: 'Menu',
-        items: this.navItems,
+    if (this.currentMode === 'PERSONAL') {
+      return [
+        {
+          id: 'personal',
+          prefix: 'personal',
+          titleKey: 'sidebar.groups.personal.title',
+          fallback: 'Personnel',
+          items: [
+            {
+              icon: 'mdi-view-dashboard-outline',
+              name: "sidebar.menu.dashboard",
+              fallback: "Tableau de bord",
+              path: "/dashboard"
+            },
+            {
+              icon: 'mdi-safe-square-outline',
+              name: "sidebar.menu.my_vaults",
+              fallback: "Mes coffres",
+              path: "/dashboard/vaults"
+            },
+            {
+              icon: 'mdi-history',
+              name: "sidebar.menu.recent_activity",
+              fallback: "Activité récente",
+              path: "/dashboard/activity"
+            }
+          ],
+        }
+      ];
+    } else {
+      if (!this.activeTeamId) {
+        return [];
       }
-    ];
+
+      const teamPrefix = `/dashboard/teams/${this.activeTeamId}`;
+      const teamTitle = this.activeTeamName ? `Équipe ${this.activeTeamName}` : 'Équipe';
+
+      return [
+        {
+          id: 'team',
+          prefix: 'team',
+          title: teamTitle,
+          fallback: 'Équipe',
+          items: [
+            {
+              icon: 'mdi-view-dashboard-variant-outline',
+              name: "sidebar.menu.team.overview",
+              fallback: "Vue d'ensemble",
+              path: `${teamPrefix}/overview`
+            },
+            {
+              icon: 'mdi-safe-square-outline',
+              name: "sidebar.menu.team.shared_vaults",
+              fallback: "Coffres partagés",
+              path: `${teamPrefix}/vaults`
+            },
+            {
+              icon: 'mdi-account-group-outline',
+              name: "sidebar.menu.team.members",
+              fallback: "Membres",
+              path: `${teamPrefix}/members`
+            },
+            {
+              icon: 'mdi-file-document-outline',
+              name: "sidebar.menu.team.audit",
+              fallback: "Audit & Logs",
+              path: `${teamPrefix}/audit`
+            },
+            {
+              icon: 'mdi-cog-outline',
+              name: "sidebar.menu.team.settings",
+              fallback: "Paramètres de l'équipe",
+              path: `${teamPrefix}/settings`
+            }
+          ],
+        }
+      ];
+    }
   }
 
   setMode(mode: WorkspaceMode) {
     this.workspaceService.setMode(mode);
   }
-
 }

@@ -7,6 +7,21 @@ sidebar:
     menu:
       title: "Menu"
       dashboard: "Dashboard"
+    personal:
+      title: "Personal"
+    team:
+      title: "Team"
     vault: "Vault"
     vaults: "Vaults"
-
+  menu:
+    dashboard: "Dashboard"
+    my_vaults: "My Vaults"
+    recent_activity: "Recent Activity"
+    team:
+      overview: "Overview"
+      shared_vaults: "Shared Vaults"
+      members: "Members"
+      audit: "Audit & Logs"
+      settings: "Team Settings"
+  teams:
+    select_team_message: "Select a team to view the menu."
