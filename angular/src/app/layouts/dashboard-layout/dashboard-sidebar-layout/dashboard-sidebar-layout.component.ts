@@ -286,7 +286,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
           fallback: 'Équipe',
           items: [
             {
-              icon: 'mdi-view-dashboard-variant-outline',
+              icon: 'mdi-view-dashboard-outline',
               name: "sidebar.menu.team.overview",
               fallback: "Vue d'ensemble",
               path: `${teamPrefix}/overview`
