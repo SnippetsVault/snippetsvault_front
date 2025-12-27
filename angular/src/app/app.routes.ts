@@ -42,7 +42,15 @@ export const routes: Routes = [
         children: [
           {path: '', redirectTo: 'overview', pathMatch: 'full'},
           {path: 'overview', component: TeamDetailComponent},
-          {path: 'vaults', component: TeamDetailComponent},
+          {path: 'vaults', component: VaultListComponent},
+          {
+            path: 'vaults/:id',
+            children: [
+              {path: '', component: VaultDetailComponent},
+              {path: 'items', component: ItemListComponent},
+              {path: 'items/:id', component: ItemDetailComponent},
+            ]
+          },
           {path: 'members', component: TeamDetailComponent},
           {path: 'audit', component: TeamDetailComponent},
           {path: 'settings', component: TeamDetailComponent}

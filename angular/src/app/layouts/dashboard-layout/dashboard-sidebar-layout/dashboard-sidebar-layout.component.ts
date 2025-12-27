@@ -75,6 +75,9 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this.currentMode = this.workspaceService.currentMode;
+    this.checkActiveTeamFromUrl(this.router.url);
+
     this.subscription.add(
       this.router.events.subscribe(event => {
         if (event instanceof NavigationEnd) {
@@ -112,7 +115,6 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       })
     );
 
-    this.checkActiveTeamFromUrl(this.router.url);
     this.updateNavGroups();
     this.setActiveMenuFromRoute(this.router.url);
   }
@@ -123,17 +125,29 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
 
   private checkActiveTeamFromUrl(url: string) {
     const match = url.match(/\/teams\/([^\/]+)/);
+    const isTeamsRoute = url.includes('/dashboard/teams');
+
     if (match) {
       this.activeTeamId = match[1];
       this.updateActiveTeamName();
       if (this.currentMode !== 'TEAMS') {
         this.workspaceService.setMode('TEAMS');
       }
-    } else if (this.currentMode === 'TEAMS' && !url.includes('/teams')) {
-        if (url === '/dashboard' || url === '/') {
-             this.activeTeamId = null;
-             this.activeTeamName = null;
+    } else if (isTeamsRoute) {
+      this.activeTeamId = null;
+      this.activeTeamName = null;
+      if (this.currentMode !== 'TEAMS') {
+        this.workspaceService.setMode('TEAMS');
+      }
+    } else {
+      if (this.currentMode === 'TEAMS') {
+        const path = url.split('?')[0];
+        if (path !== '/dashboard' && path !== '/') {
+          this.workspaceService.setMode('PERSONAL');
         }
+      }
+      this.activeTeamId = null;
+      this.activeTeamName = null;
     }
     this.updateNavGroups();
   }
@@ -322,6 +336,9 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
   }
 
   setMode(mode: WorkspaceMode) {
-    this.workspaceService.setMode(mode);
+    if (this.currentMode !== mode) {
+      this.workspaceService.setMode(mode);
+      this.router.navigate(['/dashboard']);
+    }
   }
 }
