@@ -27,7 +27,6 @@ export class DashboardHeaderLayoutComponent implements OnInit, AfterViewInit, On
   readonly isMobileOpen$;
 
   @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
-  @ViewChild('headerElement') headerElement?: ElementRef<HTMLElement>;
   private resizeObserver?: ResizeObserver;
   private subscription = new Subscription();
 

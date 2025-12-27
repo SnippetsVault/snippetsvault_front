@@ -19,9 +19,9 @@ export class DashboardComponent implements OnInit {
   @ViewChild('itemActionTemplate', { static: true }) itemActionTemplate!: TemplateRef<any>;
 
   personalStats = [
-    { label: 'dashboard.stats.snippets', value: 142, trend: 'dashboard.stats.this_week', trendCount: 12, icon: 'code', color: 'blue' },
-    { label: 'dashboard.stats.commands', value: 28, trend: 'dashboard.stats.this_week', trendCount: 5, icon: 'terminal', color: 'emerald' },
-    { label: 'dashboard.stats.variables', value: 64, trend: 'dashboard.stats.this_week', trendCount: 3, icon: 'braces', color: 'amber' }
+    { label: 'dashboard.stats.snippets', value: 142, trend: 'dashboard.stats.this_week', trendCount: 12, icon: 'mdi-code-tags', type: 'code', color: 'blue' },
+    { label: 'dashboard.stats.commands', value: 28, trend: 'dashboard.stats.this_week', trendCount: 5, icon: 'mdi-console-line', type: 'terminal', color: 'emerald' },
+    { label: 'dashboard.stats.variables', value: 64, trend: 'dashboard.stats.this_week', trendCount: 3, icon: 'mdi-code-braces', type: 'variable', color: 'amber' }
   ];
 
   personalVaults = [

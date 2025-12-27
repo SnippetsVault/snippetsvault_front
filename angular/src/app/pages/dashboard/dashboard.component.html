@@ -5,17 +5,17 @@
       <div *ngFor="let stat of personalStats"
            class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#1e293b] md:p-6">
         <div class="flex items-start justify-between mb-4">
-          @if (stat.icon === 'code') {
+          @if (stat.type === 'code') {
             <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-purple-500/10 group-hover:bg-purple-500 group-hover:text-white">
-              <span class="mdi mdi-code-tags mdi-24px text-purple-400"></span>
+              <span class="mdi {{ stat.icon }} mdi-24px text-purple-400"></span>
             </div>
-          } @else if (stat.icon === 'terminal') {
+          } @else if (stat.type === 'terminal') {
             <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/10 group-hover:bg-emerald-500 group-hover:text-white">
-              <span class="mdi mdi-console-line mdi-24px text-emerald-400"></span>
+              <span class="mdi {{ stat.icon }} mdi-24px text-emerald-400"></span>
             </div>
           } @else {
             <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-amber-500/10 group-hover:bg-amber-500 group-hover:text-white">
-              <span class="mdi mdi-code-braces mdi-24px text-amber-400"></span>
+              <span class="mdi {{ stat.icon }} mdi-24px text-amber-400"></span>
             </div>
           }
 
