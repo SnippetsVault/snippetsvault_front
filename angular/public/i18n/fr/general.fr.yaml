@@ -19,6 +19,15 @@ general:
     audit: "Audit & Logs"
     settings: "Paramètres de l'équipe"
 
+  titles:
+    signin: "Connexion"
+    signup: "Créer un compte"
+    forgotPassword: "Mot de passe oublié"
+    resetPassword: "Réinitialiser le mot de passe"
+    createPassword: "Créer un mot de passe"
+    confirmEmail: "Confirmation d'email"
+    socialCallback: "Connexion sociale"
+
   formErrors:
     required: "Ce champ est obligatoire."
     email: "Adresse e-mail invalide."

@@ -41,7 +41,7 @@ export class AppComponent implements OnInit {
       this.updateTitle();
     });
 
-    this.translationService.language$.subscribe(() => {
+    this.translationService.translations$.subscribe(() => {
       this.updateTitle();
     });
   }

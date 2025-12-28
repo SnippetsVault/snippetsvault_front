@@ -19,14 +19,14 @@ import {TeamDetailComponent} from './pages/dashboard/team/team-detail/team-detai
 import {ItemDetailComponent} from './pages/dashboard/item/item-detail/item-detail.component';
 
 export const routes: Routes = [
-  {path: 'signin', component: SignInComponent, data: {titleKey: 'auth.signin.title'}},
-  {path: 'signup', component: SignUpComponent, data: {titleKey: 'auth.signup.title'}},
-  {path: 'forgot-password', component: ForgotPasswordComponent, data: {titleKey: 'auth.forgotPassword.title'}},
-  {path: 'reset-password/:token', component: ResetPasswordComponent, data: {titleKey: 'auth.resetPassword.title'}},
-  {path: 'create-password/:token', component: CreatePasswordComponent, data: {titleKey: 'auth.createPassword.title'}},
-  {path: 'confirm-email/:token', component: ConfirmEmailComponent, data: {titleKey: 'auth.confirmEmail.title'}},
-  {path: 'oauth/callback/:provider', component: SocialCallbackComponent, data: {titleKey: 'auth.socialCallback.title'}},
-  {path: 'oauth/connect/:provider', component: SocialConnectComponent, data: {titleKey: 'auth.socialCallback.title'}},
+  {path: 'signin', component: SignInComponent, data: {titleKey: 'general.titles.signin'}},
+  {path: 'signup', component: SignUpComponent, data: {titleKey: 'general.titles.signup'}},
+  {path: 'forgot-password', component: ForgotPasswordComponent, data: {titleKey: 'general.titles.forgotPassword'}},
+  {path: 'reset-password/:token', component: ResetPasswordComponent, data: {titleKey: 'general.titles.resetPassword'}},
+  {path: 'create-password/:token', component: CreatePasswordComponent, data: {titleKey: 'general.titles.createPassword'}},
+  {path: 'confirm-email/:token', component: ConfirmEmailComponent, data: {titleKey: 'general.titles.confirmEmail'}},
+  {path: 'oauth/callback/:provider', component: SocialCallbackComponent, data: {titleKey: 'general.titles.socialCallback'}},
+  {path: 'oauth/connect/:provider', component: SocialConnectComponent, data: {titleKey: 'general.titles.socialCallback'}},
   {
     path: 'dashboard',
     component: DashboardLayoutComponent,

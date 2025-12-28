@@ -19,6 +19,15 @@ general:
     audit: "Audit & Logs"
     settings: "Team Settings"
 
+  titles:
+    signin: "Sign in"
+    signup: "Create an account"
+    forgotPassword: "Forgot password"
+    resetPassword: "Reset password"
+    createPassword: "Create password"
+    confirmEmail: "Email confirmation"
+    socialCallback: "Social login"
+
   formErrors:
     required: "This field is required."
     email: "Invalid email address."
