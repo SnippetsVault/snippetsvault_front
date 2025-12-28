@@ -3,7 +3,6 @@ general:
     slogan: "The vault built to protect your ideas and keep them always within reach."
 
   breadcrumb:
-    home: "Home"
     dashboard: "Dashboard"
     account: "My Account"
     vaults: "Vaults"
@@ -18,6 +17,7 @@ general:
     members: "Members"
     audit: "Audit & Logs"
     settings: "Team Settings"
+    recentActivity: "Recent activity"
 
   titles:
     signin: "Sign in"

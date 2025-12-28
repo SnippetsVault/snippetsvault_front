@@ -24,12 +24,13 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
     tap({
       next: (event) => {
         if (event instanceof HttpResponse) {
+          const payload: any = event.body;
+          const type = payload?.type;
+          const isVariant = type === 'success' || type === 'info' || type === 'warning' || type === 'error';
+
           if (formErrorKey) {
             responseService.clearFormError(formErrorKey);
 
-            const payload: any = event.body;
-            const type = payload?.type;
-            const isVariant = type === 'success' || type === 'info' || type === 'warning' || type === 'error';
             if (isVariant) {
               if (type === 'success') {
                 responseService.setFormStatus(formErrorKey, 'success');
@@ -41,6 +42,8 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
                 responseService.setFormStatus(formErrorKey, 'success');
               }
             }
+          } else if (isVariant) {
+            responseService.notify(payload, undefined, type);
           }
         }
       },
@@ -50,6 +53,11 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
           responseService.setFormStatus(formErrorKey, 'error');
           responseService.setFormError(formErrorKey, payload, 'general.notifications.defaults.error');
           return;
+        }
+
+        const type = payload?.type;
+        if (type === 'error') {
+           responseService.notify(payload, 'general.notifications.defaults.error', 'error');
         }
       },
     })

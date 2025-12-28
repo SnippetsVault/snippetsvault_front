@@ -17,6 +17,8 @@ import {ItemListComponent} from './pages/dashboard/item/item-list/item-list.comp
 import {VaultDetailComponent} from './pages/dashboard/vault/vault-detail/vault-detail.component';
 import {TeamDetailComponent} from './pages/dashboard/team/team-detail/team-detail.component';
 import {ItemDetailComponent} from './pages/dashboard/item/item-detail/item-detail.component';
+import {ActivityComponent} from './pages/dashboard/activity/activity.component';
+import {TeamAuditComponent} from './pages/dashboard/team/team-audit/team-audit.component';
 
 export const routes: Routes = [
   {path: 'signin', component: SignInComponent, data: {titleKey: 'general.titles.signin'}},
@@ -33,11 +35,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data: {titleKey: 'general.breadcrumb.dashboard'},
     children: [
-      {path: '', component: DashboardComponent, data: {titleKey: 'general.breadcrumb.home'}},
+      {path: '', component: DashboardComponent, data: {titleKey: 'general.breadcrumb.dashboard'}},
       {path: 'account', component: AccountComponent, data: {titleKey: 'general.breadcrumb.account'}},
       {path: 'vaults', component: VaultListComponent, data: {titleKey: 'general.breadcrumb.myVaults'}},
       {path: 'vaults/:id', component: VaultDetailComponent, data: {titleKey: 'general.breadcrumb.vaultDetail'}},
       {path: 'teams', component: TeamListComponent, data: {titleKey: 'general.breadcrumb.teams'}},
+      {path: 'activity', component: ActivityComponent, data: {titleKey: 'general.breadcrumb.recentActivity'}},
       {
         path: 'teams/:id',
         data: {titleKey: 'general.breadcrumb.teamDetail'},
@@ -55,7 +58,7 @@ export const routes: Routes = [
             ]
           },
           {path: 'members', component: TeamDetailComponent, data: {titleKey: 'general.breadcrumb.members'}},
-          {path: 'audit', component: TeamDetailComponent, data: {titleKey: 'general.breadcrumb.audit'}},
+          {path: 'audit', component: TeamAuditComponent, data: {titleKey: 'general.breadcrumb.audit'}},
           {path: 'settings', component: TeamDetailComponent, data: {titleKey: 'general.breadcrumb.settings'}},
         ]
       },

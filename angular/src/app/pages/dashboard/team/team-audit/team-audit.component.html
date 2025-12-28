@@ -1,0 +1,38 @@
+<div>
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ 'audit.team.title' | translate }}</h1>
+      <p class="text-gray-500 dark:text-gray-400">{{ 'audit.team.subtitle' | translate }}</p>
+    </div>
+  </div>
+
+  <ng-template #actionTemplate let-log>
+    {{ ('audit.actions.' + log.action) | translate }}
+  </ng-template>
+
+  <ng-template #resourceTemplate let-log>
+    <div class="flex flex-col">
+      <span class="font-medium text-gray-900 dark:text-white">{{ ('audit.resources.' + log.resourceType) | translate }}</span>
+      @if (log.resourceName) {
+        <span class="text-xs text-gray-500 dark:text-gray-400">{{ log.resourceName }}</span>
+      }
+    </div>
+  </ng-template>
+
+  <ng-template #actorTemplate let-log>
+    @if (log.actorName) {
+      {{ log.actorName }}
+    } @else if (log.actorEmail) {
+      {{ log.actorEmail }}
+    } @else {
+      {{ log.actorId }}
+    }
+  </ng-template>
+
+  <app-data-table
+    [data]="logs"
+    [columns]="columns"
+    [totalItems]="logs.length"
+    [isLoading]="isLoading"
+  ></app-data-table>
+</div>

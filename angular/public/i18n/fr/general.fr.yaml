@@ -3,7 +3,6 @@ general:
     slogan: "Le coffre-fort pensé pour protéger vos idées et les garder toujours à portée de main."
 
   breadcrumb:
-    home: "Accueil"
     dashboard: "Tableau de bord"
     account: "Mon compte"
     vaults: "Coffres"
@@ -18,6 +17,7 @@ general:
     members: "Membres"
     audit: "Audit & Logs"
     settings: "Paramètres de l'équipe"
+    recentActivity: "Activité récente"
 
   titles:
     signin: "Connexion"

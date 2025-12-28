@@ -19,7 +19,8 @@ export class TranslationService {
     'vault',
     'team',
     'item',
-    'dashboard'
+    'dashboard',
+    'audit'
   ];
   private readonly translationsSubject = new BehaviorSubject<Record<string, string>>({});
   readonly translations$ = this.translationsSubject.asObservable();
