@@ -14,23 +14,26 @@ import {Subscription} from 'rxjs';
 })
 export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
   personalVaults: DashboardVaultOverview[] = [];
-  isLoading = false;
+  isLoading = true;
   @Output() createVault = new EventEmitter<void>();
   private subscription?: Subscription;
+  private loadingSubscription?: Subscription;
 
   constructor(private dashboardService: DashboardService) {}
 
   ngOnInit(): void {
-    this.isLoading = true;
     this.subscription = this.dashboardService.personalVaults$.subscribe(vaults => {
       this.personalVaults = vaults;
-      this.isLoading = false;
+    });
+    this.loadingSubscription = this.dashboardService.isPersonalVaultsLoading$.subscribe(isLoading => {
+      this.isLoading = isLoading;
     });
     this.dashboardService.loadPersonalVaults();
   }
 
   ngOnDestroy(): void {
     this.subscription?.unsubscribe();
+    this.loadingSubscription?.unsubscribe();
   }
 
   onCreateClick(event: Event) {
@@ -39,7 +42,6 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
   }
 
   refreshVaults(): void {
-    this.isLoading = true;
     this.dashboardService.loadPersonalVaults(true);
   }
 }

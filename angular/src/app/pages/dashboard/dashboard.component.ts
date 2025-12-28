@@ -39,6 +39,7 @@ export class DashboardComponent implements OnInit {
   recentColumns: TableColumn[] = [];
   isVaultModalOpen = false;
   isTeamModalOpen = false;
+  isLoading = true;
 
   constructor(
     public workspaceService: WorkspaceService,
@@ -57,14 +58,17 @@ export class DashboardComponent implements OnInit {
   }
 
   private loadOverview(): void {
+    this.isLoading = true;
     this.dashboardService.getOverview().subscribe({
       next: (overview: DashboardOverviewResponse) => {
         this.personalStats = overview.personal.stats;
         this.recentItems = overview.personal.recentItems;
+        this.isLoading = false;
       },
       error: () => {
         this.personalStats = [];
         this.recentItems = [];
+        this.isLoading = false;
       }
     });
   }

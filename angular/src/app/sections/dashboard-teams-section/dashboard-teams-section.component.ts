@@ -15,23 +15,26 @@ import {Subscription} from 'rxjs';
 })
 export class DashboardTeamsSectionComponent implements OnInit, OnDestroy {
   teamsList: DashboardTeamOverview[] = [];
-  isLoading = false;
+  isLoading = true;
   @Output() createTeam = new EventEmitter<void>();
   private subscription?: Subscription;
+  private loadingSubscription?: Subscription;
 
   constructor(private router: Router, private dashboardService: DashboardService) {}
 
   ngOnInit(): void {
-    this.isLoading = true;
     this.subscription = this.dashboardService.teams$.subscribe(teams => {
       this.teamsList = teams;
-      this.isLoading = false;
+    });
+    this.loadingSubscription = this.dashboardService.isTeamsLoading$.subscribe(isLoading => {
+      this.isLoading = isLoading;
     });
     this.dashboardService.loadTeams();
   }
 
   ngOnDestroy(): void {
     this.subscription?.unsubscribe();
+    this.loadingSubscription?.unsubscribe();
   }
 
   navigateToTeam(teamId: string) {
@@ -44,7 +47,6 @@ export class DashboardTeamsSectionComponent implements OnInit, OnDestroy {
   }
 
   refreshTeams(): void {
-    this.isLoading = true;
     this.dashboardService.loadTeams(true);
   }
 
