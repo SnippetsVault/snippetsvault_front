@@ -11,6 +11,7 @@ dashboard:
       new: "Nouveau coffre"
       create_card: "Créer un coffre"
       elements_count: "{count} Éléments"
+      default_description: "Le coffre par défaut pour vos snippets et secrets."
   teams:
     title: "Mes équipes"
     subtitle: "Gérez vos équipes et collaborateurs."
@@ -28,6 +29,9 @@ dashboard:
     action: "ACTION"
     copy: "Copier"
     time_ago:
-      minutes: "Il y a {count} min"
-      hours: "Il y a {count} heures"
+      minutes: "il y a {count} min"
+      hours: "il y a {count} heures"
       yesterday: "Hier"
+      weeks: "il y a {count} semaine(s)"
+      months: "il y a {count} mois"
+      years: "il y a {count} an(s)"

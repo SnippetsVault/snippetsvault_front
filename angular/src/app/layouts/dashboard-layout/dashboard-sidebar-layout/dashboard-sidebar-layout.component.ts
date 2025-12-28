@@ -290,14 +290,14 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       }
 
       const teamPrefix = `/dashboard/teams/${this.activeTeamId}`;
-      const teamTitle = this.activeTeamName ? `Équipe ${this.activeTeamName}` : 'Équipe';
+      const teamTitle = this.activeTeamName ? this.activeTeamName : '';
 
       return [
         {
           id: 'team',
           prefix: 'team',
           title: teamTitle,
-          fallback: 'Équipe',
+          fallback: '',
           items: [
             {
               icon: 'mdi-view-dashboard-outline',

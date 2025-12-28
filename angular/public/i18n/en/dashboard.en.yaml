@@ -11,6 +11,7 @@ dashboard:
       new: "New Vault"
       create_card: "Create Vault"
       elements_count: "{count} Elements"
+      default_description: "Default vault for your snippets and secrets."
   teams:
     title: "My Teams"
     subtitle: "Manage your teams and collaborators."
@@ -31,3 +32,7 @@ dashboard:
       minutes: "{count} min ago"
       hours: "{count} hours ago"
       yesterday: "Yesterday"
+      days: "{count} days ago"
+      weeks: "{count} weeks ago"
+      months: "{count} months ago"
+      years: "{count} years ago"

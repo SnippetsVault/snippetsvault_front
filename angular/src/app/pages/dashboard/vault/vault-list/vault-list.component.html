@@ -1,1 +1,9 @@
-<app-dashboard-vaults-section></app-dashboard-vaults-section>
+<app-dashboard-vaults-section
+  (createVault)="openVaultModal()"
+></app-dashboard-vaults-section>
+
+<app-vault-create-modal
+  [isOpen]="isVaultModalOpen"
+  (close)="closeVaultModal()"
+  (created)="handleVaultCreated()"
+></app-vault-create-modal>
