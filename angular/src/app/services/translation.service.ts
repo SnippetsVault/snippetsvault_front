@@ -27,6 +27,7 @@ export class TranslationService {
 
   private readonly languageSubject = new BehaviorSubject<LanguageCode>('fr');
   readonly language$ = this.languageSubject.asObservable();
+  private pluralRules: Intl.PluralRules = new Intl.PluralRules('fr');
 
   constructor(private http: HttpClient) {
     const savedLanguage = localStorage.getItem(this.storageKey) as LanguageCode | null;
@@ -36,6 +37,7 @@ export class TranslationService {
     localStorage.setItem(this.storageKey, initialLanguage);
 
     this.updateDocumentLanguage(initialLanguage);
+    this.pluralRules = new Intl.PluralRules(initialLanguage);
     this.loadLanguage(initialLanguage);
   }
 
@@ -47,12 +49,24 @@ export class TranslationService {
     this.languageSubject.next(language);
     localStorage.setItem(this.storageKey, language);
     this.updateDocumentLanguage(language);
+    this.pluralRules = new Intl.PluralRules(language);
     this.loadLanguage(language);
   }
 
   translate(key: string, params: Record<string, any> = {}): string {
     const translations = this.translationsSubject.value;
-    let translation = translations[key] ?? key;
+    let translation = translations[key];
+
+    if (!translation && typeof params['count'] === 'number') {
+      const pluralKey = this.resolvePluralKey(key, params['count'], translations);
+      if (pluralKey) {
+        translation = translations[pluralKey];
+      }
+    }
+
+    if (!translation) {
+      translation = key;
+    }
 
     Object.keys(params).forEach(param => {
       translation = translation.replace(new RegExp(`{${param}}`, 'g'), params[param]);
@@ -140,5 +154,24 @@ export class TranslationService {
     }
 
     return result;
+  }
+
+  private resolvePluralKey(key: string, count: number, translations: Record<string, string>): string | null {
+    if (!Number.isFinite(count) || !this.pluralRules) {
+      return null;
+    }
+
+    const category = this.pluralRules.select(count);
+    const directKey = `${key}.${category}`;
+    if (translations[directKey]) {
+      return directKey;
+    }
+
+    const otherKey = `${key}.other`;
+    if (translations[otherKey]) {
+      return otherKey;
+    }
+
+    return null;
   }
 }

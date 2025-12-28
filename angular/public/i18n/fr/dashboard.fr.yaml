@@ -29,9 +29,22 @@ dashboard:
     action: "ACTION"
     copy: "Copier"
     time_ago:
-      minutes: "il y a {count} min"
-      hours: "il y a {count} heures"
+      minutes:
+        one: "il y a {count} minute"
+        other: "il y a {count} minutes"
+      hours:
+        one: "il y a {count} heure"
+        other: "il y a {count} heures"
       yesterday: "Hier"
-      weeks: "il y a {count} semaine(s)"
-      months: "il y a {count} mois"
-      years: "il y a {count} an(s)"
+      days:
+        one: "il y a {count} jour"
+        other: "il y a {count} jours"
+      weeks:
+        one: "il y a {count} semaine"
+        other: "il y a {count} semaines"
+      months:
+        one: "il y a {count} mois"
+        other: "il y a {count} mois"
+      years:
+        one: "il y a {count} an"
+        other: "il y a {count} ans"
