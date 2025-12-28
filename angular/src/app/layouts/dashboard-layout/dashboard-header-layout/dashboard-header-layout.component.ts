@@ -9,6 +9,7 @@ import {
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {UserAccount} from '../../../models/user.model';
 import {Subscription} from 'rxjs';
+import {BreadcrumbComponent} from '../../../components/common/breadcrumb/breadcrumb.component';
 
 @Component({
   selector: 'app-dashboard-header-layout',
@@ -18,6 +19,7 @@ import {Subscription} from 'rxjs';
     ThemeToggleButtonComponent,
     DashboardUserDropdownLayoutComponent,
     TranslatePipe,
+    BreadcrumbComponent
   ],
   templateUrl: './dashboard-header-layout.component.html',
 })

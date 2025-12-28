@@ -19,45 +19,48 @@ import {TeamDetailComponent} from './pages/dashboard/team/team-detail/team-detai
 import {ItemDetailComponent} from './pages/dashboard/item/item-detail/item-detail.component';
 
 export const routes: Routes = [
-  {path: 'signin', component: SignInComponent},
-  {path: 'signup', component: SignUpComponent},
-  {path: 'forgot-password', component: ForgotPasswordComponent},
-  {path: 'reset-password/:token', component: ResetPasswordComponent},
-  {path: 'create-password/:token', component: CreatePasswordComponent},
-  {path: 'confirm-email/:token', component: ConfirmEmailComponent},
-  {path: 'oauth/callback/:provider', component: SocialCallbackComponent},
-  {path: 'oauth/connect/:provider', component: SocialConnectComponent},
+  {path: 'signin', component: SignInComponent, data: {titleKey: 'auth.signin.title'}},
+  {path: 'signup', component: SignUpComponent, data: {titleKey: 'auth.signup.title'}},
+  {path: 'forgot-password', component: ForgotPasswordComponent, data: {titleKey: 'auth.forgotPassword.title'}},
+  {path: 'reset-password/:token', component: ResetPasswordComponent, data: {titleKey: 'auth.resetPassword.title'}},
+  {path: 'create-password/:token', component: CreatePasswordComponent, data: {titleKey: 'auth.createPassword.title'}},
+  {path: 'confirm-email/:token', component: ConfirmEmailComponent, data: {titleKey: 'auth.confirmEmail.title'}},
+  {path: 'oauth/callback/:provider', component: SocialCallbackComponent, data: {titleKey: 'auth.socialCallback.title'}},
+  {path: 'oauth/connect/:provider', component: SocialConnectComponent, data: {titleKey: 'auth.socialCallback.title'}},
   {
     path: 'dashboard',
     component: DashboardLayoutComponent,
     canActivate: [authGuard],
+    data: {titleKey: 'general.breadcrumb.dashboard'},
     children: [
-      {path: '', component: DashboardComponent},
-      {path: 'account', component: AccountComponent},
-      {path: 'vaults', component: VaultListComponent},
-      {path: 'vaults/:id', component: VaultDetailComponent},
-      {path: 'teams', component: TeamListComponent},
+      {path: '', component: DashboardComponent, data: {titleKey: 'general.breadcrumb.home'}},
+      {path: 'account', component: AccountComponent, data: {titleKey: 'general.breadcrumb.account'}},
+      {path: 'vaults', component: VaultListComponent, data: {titleKey: 'general.breadcrumb.myVaults'}},
+      {path: 'vaults/:id', component: VaultDetailComponent, data: {titleKey: 'general.breadcrumb.vaultDetail'}},
+      {path: 'teams', component: TeamListComponent, data: {titleKey: 'general.breadcrumb.teams'}},
       {
         path: 'teams/:id',
+        data: {titleKey: 'general.breadcrumb.teamDetail'},
         children: [
           {path: '', redirectTo: 'overview', pathMatch: 'full'},
-          {path: 'overview', component: TeamDetailComponent},
-          {path: 'vaults', component: VaultListComponent},
+          {path: 'overview', component: TeamDetailComponent, data: {titleKey: 'general.breadcrumb.overview'}},
+          {path: 'vaults', component: VaultListComponent, data: {titleKey: 'general.breadcrumb.sharedVaults'}},
           {
             path: 'vaults/:id',
+            data: {titleKey: 'general.breadcrumb.vaultDetail'},
             children: [
-              {path: '', component: VaultDetailComponent},
-              {path: 'items', component: ItemListComponent},
-              {path: 'items/:id', component: ItemDetailComponent},
+              {path: '', component: VaultDetailComponent, data: {titleKey: 'general.breadcrumb.overview'}},
+              {path: 'items', component: ItemListComponent, data: {titleKey: 'general.breadcrumb.items'}},
+              {path: 'items/:id', component: ItemDetailComponent, data: {titleKey: 'general.breadcrumb.itemDetail'}},
             ]
           },
-          {path: 'members', component: TeamDetailComponent},
-          {path: 'audit', component: TeamDetailComponent},
-          {path: 'settings', component: TeamDetailComponent}
+          {path: 'members', component: TeamDetailComponent, data: {titleKey: 'general.breadcrumb.members'}},
+          {path: 'audit', component: TeamDetailComponent, data: {titleKey: 'general.breadcrumb.audit'}},
+          {path: 'settings', component: TeamDetailComponent, data: {titleKey: 'general.breadcrumb.settings'}},
         ]
       },
-      {path: 'items', component: ItemListComponent},
-      {path: 'items/:id', component: ItemDetailComponent},
+      {path: 'items', component: ItemListComponent, data: {titleKey: 'general.breadcrumb.items'}},
+      {path: 'items/:id', component: ItemDetailComponent, data: {titleKey: 'general.breadcrumb.itemDetail'}},
     ],
   },
 

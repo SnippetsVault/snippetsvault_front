@@ -2,6 +2,23 @@ general:
   app:
     slogan: "The vault built to protect your ideas and keep them always within reach."
 
+  breadcrumb:
+    home: "Home"
+    dashboard: "Dashboard"
+    account: "My Account"
+    vaults: "Vaults"
+    myVaults: "My Vaults"
+    sharedVaults: "Shared Vaults"
+    vaultDetail: "Vault Detail"
+    teams: "Teams"
+    teamDetail: "Team Detail"
+    items: "Items"
+    itemDetail: "Item Detail"
+    overview: "Overview"
+    members: "Members"
+    audit: "Audit & Logs"
+    settings: "Team Settings"
+
   formErrors:
     required: "This field is required."
     email: "Invalid email address."

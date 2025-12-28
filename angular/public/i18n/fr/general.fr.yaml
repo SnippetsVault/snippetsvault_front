@@ -2,6 +2,23 @@ general:
   app:
     slogan: "Le coffre-fort pensé pour protéger vos idées et les garder toujours à portée de main."
 
+  breadcrumb:
+    home: "Accueil"
+    dashboard: "Tableau de bord"
+    account: "Mon compte"
+    vaults: "Coffres"
+    myVaults: "Mes coffres"
+    sharedVaults: "Coffres partagés"
+    vaultDetail: "Détail du coffre"
+    teams: "Équipes"
+    teamDetail: "Détail de l'équipe"
+    items: "Éléments"
+    itemDetail: "Détail de l'élément"
+    overview: "Vue d'ensemble"
+    members: "Membres"
+    audit: "Audit & Logs"
+    settings: "Paramètres de l'équipe"
+
   formErrors:
     required: "Ce champ est obligatoire."
     email: "Adresse e-mail invalide."

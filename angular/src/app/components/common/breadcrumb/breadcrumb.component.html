@@ -1,0 +1,21 @@
+<nav class="hidden xl:flex items-center text-sm font-medium text-gray-500 dark:text-gray-400" aria-label="Breadcrumb">
+  <ol class="inline-flex items-center space-x-1 md:space-x-2">
+    @for (crumb of breadcrumbs; track crumb.url; let first = $first; let last = $last) {
+      <li>
+        <div class="flex items-center">
+          @if (!first) {
+            <span class="mx-2 text-gray-400">/</span>
+          }
+          <a [routerLink]="crumb.url"
+             class="transition-colors"
+             [ngClass]="{
+                   'text-gray-800 hover:text-gray-900 dark:text-white dark:hover:text-gray-200': last,
+                   'hover:text-gray-700 dark:hover:text-white': !last
+                 }">
+            {{ crumb.labelKey | translate }}
+          </a>
+        </div>
+      </li>
+    }
+  </ol>
+</nav>
