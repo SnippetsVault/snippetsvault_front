@@ -4,6 +4,7 @@ import {VaultService} from './vault.service';
 import {VaultSummary} from '../models/vault.model';
 import {TeamService} from './team.service';
 import {TeamDetail} from '../models/team.model';
+import {DashboardService} from './dashboard.service';
 
 export type WorkspaceMode = 'PERSONAL' | 'TEAMS';
 
@@ -28,7 +29,8 @@ export class WorkspaceService {
 
   constructor(
     private vaultService: VaultService,
-    private teamService: TeamService
+    private teamService: TeamService,
+    private dashboardService: DashboardService
   ) {
     const savedMode = localStorage.getItem('workspace_mode') as WorkspaceMode;
     if (savedMode && (savedMode === 'PERSONAL' || savedMode === 'TEAMS')) {
@@ -73,6 +75,11 @@ export class WorkspaceService {
 
     this.vaultService.loadPersonalVaults();
     this.teamService.loadTeamsWithDetails();
+
+    // Refresh dashboard data if needed
+    this.dashboardService.loadPersonalVaults(true);
+    this.dashboardService.loadTeams(true);
+    this.dashboardService.loadOverview(true);
 
     setTimeout(() => this.isLoadingVaultsSubject.next(false), 500);
   }

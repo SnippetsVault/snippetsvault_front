@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { WorkspaceService } from '../../services/workspace.service';
 import {DashboardService} from '../../services/dashboard.service';
@@ -7,9 +7,10 @@ import {DataTableComponent} from '../../components/table/data-table/data-table.c
 import {TableColumn} from '../../components/table/table.model';
 import { DashboardVaultsSectionComponent } from '../../sections/dashboard-vaults-section/dashboard-vaults-section.component';
 import { DashboardTeamsSectionComponent } from '../../sections/dashboard-teams-section/dashboard-teams-section.component';
-import {DashboardOverviewResponse, DashboardRecentItem, DashboardStat} from '../../models/dashboard.model';
+import {DashboardRecentItem, DashboardStat} from '../../models/dashboard.model';
 import {VaultCreateModalComponent} from '../../modals/vault-create-modal/vault-create-modal.component';
 import {TeamCreateModalComponent} from '../../modals/team-create-modal/team-create-modal.component';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
@@ -25,7 +26,7 @@ import {TeamCreateModalComponent} from '../../modals/team-create-modal/team-crea
   ],
   templateUrl: './dashboard.component.html'
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, OnDestroy {
   @ViewChild('itemNameTemplate', { static: true }) itemNameTemplate!: TemplateRef<any>;
   @ViewChild('itemPreviewTemplate', { static: true }) itemPreviewTemplate!: TemplateRef<any>;
   @ViewChild('itemTypeTemplate', { static: true }) itemTypeTemplate!: TemplateRef<any>;
@@ -40,6 +41,8 @@ export class DashboardComponent implements OnInit {
   isVaultModalOpen = false;
   isTeamModalOpen = false;
   isLoading = true;
+  private overviewSubscription?: Subscription;
+  private loadingSubscription?: Subscription;
 
   constructor(
     public workspaceService: WorkspaceService,
@@ -54,23 +57,23 @@ export class DashboardComponent implements OnInit {
       { header: 'dashboard.recent.action', field: 'id', type: 'template', template: this.itemActionTemplate, className: 'text-right' }
     ];
 
-    this.loadOverview();
-  }
-
-  private loadOverview(): void {
-    this.isLoading = true;
-    this.dashboardService.getOverview().subscribe({
-      next: (overview: DashboardOverviewResponse) => {
+    this.overviewSubscription = this.dashboardService.overview$.subscribe(overview => {
+      if (overview) {
         this.personalStats = overview.personal.stats;
         this.recentItems = overview.personal.recentItems;
-        this.isLoading = false;
-      },
-      error: () => {
-        this.personalStats = [];
-        this.recentItems = [];
-        this.isLoading = false;
       }
     });
+
+    this.loadingSubscription = this.dashboardService.isOverviewLoading$.subscribe(isLoading => {
+      this.isLoading = isLoading;
+    });
+
+    this.dashboardService.loadOverview();
+  }
+
+  ngOnDestroy(): void {
+    this.overviewSubscription?.unsubscribe();
+    this.loadingSubscription?.unsubscribe();
   }
 
   openVaultModal(): void {
@@ -85,7 +88,7 @@ export class DashboardComponent implements OnInit {
     this.isVaultModalOpen = false;
     this.workspaceService.refreshVaults();
     this.vaultsSection?.refreshVaults();
-    this.loadOverview();
+    this.dashboardService.loadOverview(true);
   }
 
   openTeamModal(): void {
@@ -100,6 +103,6 @@ export class DashboardComponent implements OnInit {
     this.isTeamModalOpen = false;
     this.workspaceService.refreshVaults();
     this.teamsSection?.refreshTeams();
-    this.loadOverview();
+    this.dashboardService.loadOverview(true);
   }
 }
