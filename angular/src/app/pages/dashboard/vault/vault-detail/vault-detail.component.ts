@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {VaultService} from '../../../../services/vault.service';
 import {VaultDetail} from '../../../../models/vault.model';
 import {ButtonComponent} from '../../../../components/button/button.component';
@@ -19,6 +19,7 @@ export class VaultDetailComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private vaultService: VaultService
   ) {}
 
@@ -32,6 +33,7 @@ export class VaultDetailComponent implements OnInit {
         },
         error: () => {
           this.loading = false;
+          this.router.navigate(['/dashboard']);
         }
       });
     }

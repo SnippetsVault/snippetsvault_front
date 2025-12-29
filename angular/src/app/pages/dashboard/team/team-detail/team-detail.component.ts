@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {TeamService} from '../../../../services/team.service';
 import {TeamDetail} from '../../../../models/team.model';
 import {ButtonComponent} from '../../../../components/button/button.component';
@@ -19,6 +19,7 @@ export class TeamDetailComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private teamService: TeamService
   ) {}
 
@@ -32,6 +33,7 @@ export class TeamDetailComponent implements OnInit {
         },
         error: () => {
           this.loading = false;
+          this.router.navigate(['/dashboard']);
         }
       });
     }

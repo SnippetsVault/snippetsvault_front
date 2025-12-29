@@ -1,7 +1,8 @@
 import {Component, EventEmitter, OnDestroy, OnInit, Output} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TranslatePipe } from '../../pipe/translate.pipe';
-import { ButtonComponent } from '../../components/button/button.component';
+import {CommonModule} from '@angular/common';
+import {Router} from '@angular/router';
+import {TranslatePipe} from '../../pipe/translate.pipe';
+import {ButtonComponent} from '../../components/button/button.component';
 import {DashboardVaultOverview} from '../../models/dashboard.model';
 import {DashboardService} from '../../services/dashboard.service';
 import {Subscription} from 'rxjs';
@@ -19,7 +20,10 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
   private subscription?: Subscription;
   private loadingSubscription?: Subscription;
 
-  constructor(private dashboardService: DashboardService) {}
+  constructor(
+    private dashboardService: DashboardService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.subscription = this.dashboardService.personalVaults$.subscribe(vaults => {
@@ -43,5 +47,9 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
 
   refreshVaults(): void {
     this.dashboardService.loadPersonalVaults(true);
+  }
+
+  openVault(vaultId: string): void {
+    this.router.navigate(['/dashboard/vaults', vaultId]);
   }
 }

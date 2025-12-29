@@ -19,6 +19,8 @@ import {TeamDetailComponent} from './pages/dashboard/team/team-detail/team-detai
 import {ItemDetailComponent} from './pages/dashboard/item/item-detail/item-detail.component';
 import {ActivityComponent} from './pages/dashboard/activity/activity.component';
 import {TeamAuditComponent} from './pages/dashboard/team/team-audit/team-audit.component';
+import {ArchiveComponent} from './pages/dashboard/archive/archive.component';
+import {DeletedComponent} from './pages/dashboard/deleted/deleted.component';
 
 export const routes: Routes = [
   {path: 'signin', component: SignInComponent, data: {titleKey: 'general.titles.signin'}},
@@ -41,6 +43,8 @@ export const routes: Routes = [
       {path: 'vaults/:id', component: VaultDetailComponent, data: {titleKey: 'general.breadcrumb.vaultDetail'}},
       {path: 'teams', component: TeamListComponent, data: {titleKey: 'general.breadcrumb.teams'}},
       {path: 'activity', component: ActivityComponent, data: {titleKey: 'general.breadcrumb.recentActivity'}},
+      {path: 'archived', component: ArchiveComponent, data: {titleKey: 'general.breadcrumb.archived'}},
+      {path: 'deleted', component: DeletedComponent, data: {titleKey: 'general.breadcrumb.deleted'}},
       {
         path: 'teams/:id',
         data: {titleKey: 'general.breadcrumb.teamDetail'},
@@ -64,6 +68,7 @@ export const routes: Routes = [
       },
       {path: 'items', component: ItemListComponent, data: {titleKey: 'general.breadcrumb.items'}},
       {path: 'items/:id', component: ItemDetailComponent, data: {titleKey: 'general.breadcrumb.itemDetail'}},
+      {path: '**', redirectTo: ''}
     ],
   },
 

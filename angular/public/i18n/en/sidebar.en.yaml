@@ -17,6 +17,8 @@ sidebar:
     dashboard: "Dashboard"
     my_vaults: "My Vaults"
     recent_activity: "Recent Activity"
+    archived: "Archive"
+    deleted: "Recently deleted"
     team:
       overview: "Overview"
       shared_vaults: "Shared Vaults"

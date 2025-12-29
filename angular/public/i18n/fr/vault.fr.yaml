@@ -48,7 +48,15 @@ vault:
     not_found: "Coffre introuvable."
     access_denied: "Accès refusé."
     default_denied: "Le coffre par défaut ne peut pas être archivé."
+  archive_list:
+    title: "Coffres archivés"
+    subtitle: "Consultez vos coffres archivés."
+    empty: "Aucun coffre archivé."
   restore:
     success: "Coffre restauré."
     not_found: "Coffre archivé introuvable."
     access_denied: "Accès refusé."
+  deleted_list:
+    title: "Récemment supprimés"
+    subtitle: "Les coffres supprimés récemment s'affichent ici."
+    empty: "Aucun coffre récemment supprimé."

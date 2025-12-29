@@ -32,6 +32,8 @@ export interface DashboardVaultOverview {
   icon: string;
   color: string;
   isDefault: boolean;
+  updatedAt: string;
+  updatedAtDate: DashboardRelativeTime;
 }
 
 export interface DashboardTeamOverview {

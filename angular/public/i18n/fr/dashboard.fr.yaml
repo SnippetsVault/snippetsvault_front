@@ -13,6 +13,7 @@ dashboard:
       elements_count: "{count} Éléments"
       default_name: "Coffre par défaut"
       default_description: "Le coffre par défaut pour vos snippets et secrets."
+      updated_at: "Mis à jour {date}"
   teams:
     title: "Mes équipes"
     subtitle: "Gérez vos équipes et collaborateurs."

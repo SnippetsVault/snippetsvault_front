@@ -17,6 +17,8 @@ sidebar:
     dashboard: "Tableau de bord"
     my_vaults: "Mes coffres"
     recent_activity: "Activité récente"
+    archived: "Archive"
+    deleted: "Récemment supprimé"
     team:
       overview: "Vue d'ensemble"
       shared_vaults: "Coffres partagés"

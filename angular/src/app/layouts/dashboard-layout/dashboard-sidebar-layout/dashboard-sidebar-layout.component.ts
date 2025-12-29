@@ -166,7 +166,7 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
       return false;
     }
 
-    if (path === '/dashboard') {
+    if (path === '/dashboard' || path === '/dashboard/vaults') {
       return this.router.url === path || this.router.url.startsWith(path + '?');
     }
 
@@ -280,6 +280,18 @@ export class DashboardSidebarLayoutComponent implements OnInit, OnDestroy {
               name: "sidebar.menu.recent_activity",
               fallback: "Activité récente",
               path: "/dashboard/activity"
+            },
+            {
+              icon: 'mdi-archive-outline',
+              name: "sidebar.menu.archived",
+              fallback: "Archive",
+              path: "/dashboard/archived"
+            },
+            {
+              icon: 'mdi-trash-can-outline',
+              name: "sidebar.menu.deleted",
+              fallback: "Récemment supprimé",
+              path: "/dashboard/deleted"
             }
           ],
         }

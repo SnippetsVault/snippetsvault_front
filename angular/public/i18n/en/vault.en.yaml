@@ -48,7 +48,15 @@ vault:
     not_found: "Vault not found."
     access_denied: "Access denied."
     default_denied: "Default vault cannot be archived."
+  archive_list:
+    title: "Archived Vaults"
+    subtitle: "Review your archived vaults."
+    empty: "No archived vaults."
   restore:
     success: "Vault restored."
     not_found: "Archived vault not found."
     access_denied: "Access denied."
+  deleted_list:
+    title: "Recently deleted"
+    subtitle: "Vaults deleted recently will appear here."
+    empty: "No recently deleted vaults."

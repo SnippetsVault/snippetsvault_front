@@ -13,6 +13,7 @@ dashboard:
       elements_count: "{count} Elements"
       default_name: "Default Vault"
       default_description: "Default vault for your snippets and secrets."
+      updated_at: "Updated {date}"
   teams:
     title: "My Teams"
     subtitle: "Manage your teams and collaborators."

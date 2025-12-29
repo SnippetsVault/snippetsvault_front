@@ -52,13 +52,13 @@
               <span class="text-[24px] text-white">{{ team.name.charAt(0) }}</span>
             </div>
             <div class="flex flex-col items-end gap-2">
-          <span
-            class="inline-flex items-center px-2.5 py-0.5 justify-center gap-1 rounded-full font-medium text-sm bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-white/80">
-            {{ team.role | translate }}
-          </span>
+              <span
+                class="inline-flex items-center px-2.5 py-0.5 justify-center gap-1 rounded-full font-medium text-sm bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-white/80">
+                {{ team.role | translate }}
+              </span>
               <span class="text-xs text-slate-500">
-            {{ team.updatedAt | translate:{date: (team.updatedAtDate.key | translate:{count: team.updatedAtDate.count})} }}
-          </span>
+                {{ team.updatedAt | translate:{date: (team.updatedAtDate.key | translate:{count: team.updatedAtDate.count})} }}
+              </span>
             </div>
           </div>
           <h3 class="text-lg font-bold text-gray-800 dark:text-white/90 mb-4">{{ team.name }}</h3>

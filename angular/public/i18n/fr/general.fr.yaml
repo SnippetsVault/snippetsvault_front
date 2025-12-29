@@ -18,6 +18,8 @@ general:
     audit: "Audit & Logs"
     settings: "Paramètres de l'équipe"
     recentActivity: "Activité récente"
+    archived: "Archive"
+    deleted: "Récemment supprimé"
 
   titles:
     signin: "Connexion"
