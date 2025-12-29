@@ -11,6 +11,7 @@ dashboard:
       new: "New Vault"
       create_card: "Create Vault"
       elements_count: "{count} Elements"
+      default_name: "Default Vault"
       default_description: "Default vault for your snippets and secrets."
   teams:
     title: "My Teams"

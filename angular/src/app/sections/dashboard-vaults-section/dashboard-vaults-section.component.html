@@ -48,7 +48,9 @@
               <span class="mdi mdi-dots-vertical mdi-24px"></span>
             </button>
           </div>
-          <h3 class="text-lg font-bold text-gray-800 dark:text-white/90 mb-1">{{ vault.name }}</h3>
+          <h3 class="text-lg font-bold text-gray-800 dark:text-white/90 mb-1">
+            {{ vault.isDefault ? ('dashboard.personal.vaults.default_name' | translate) : vault.name }}
+          </h3>
           <p class="text-slate-500 text-sm mb-6 line-clamp-2 min-h-10">
             {{ vault.isDefault ? ('dashboard.personal.vaults.default_description' | translate) : vault.description }}
           </p>

@@ -11,6 +11,7 @@ dashboard:
       new: "Nouveau coffre"
       create_card: "Créer un coffre"
       elements_count: "{count} Éléments"
+      default_name: "Coffre par défaut"
       default_description: "Le coffre par défaut pour vos snippets et secrets."
   teams:
     title: "Mes équipes"
