@@ -91,11 +91,11 @@
                   <div class="flex justify-end gap-2">
                     @for (action of actions; track action.label) {
                       @if (action.link) {
-                        <a [routerLink]="action.link(row)" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                        <a [routerLink]="action.link(row)" class="flex gap-2 font-medium text-blue-600 dark:text-blue-500 hover:underline">
                           @if (action.icon) { <i [class]="action.icon"></i> } {{ action.label | translate }}
                         </a>
                       } @else {
-                        <button (click)="action.click && action.click(row)" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                        <button (click)="action.click && action.click(row)" class="flex gap-2 font-medium text-blue-600 dark:text-blue-500 hover:underline">
                           @if (action.icon) { <i [class]="action.icon"></i> } {{ action.label | translate }}
                         </button>
                       }
