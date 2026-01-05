@@ -128,6 +128,9 @@ export class ResponseService {
 
   private translateTitle(variant: NotificationVariant): string {
     const key = `general.notifications.titles.${variant}`;
-    return this.translationService.translate(key);
+    const translated = this.translationService.translate(key);
+    return translated === key
+      ? this.translationService.translate('general.notifications.titles.error')
+      : translated;
   }
 }
