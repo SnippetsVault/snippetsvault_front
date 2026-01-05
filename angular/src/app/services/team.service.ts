@@ -14,15 +14,7 @@ export class TeamService {
   constructor(private http: HttpClient) {}
 
   loadTeamsWithDetails(): void {
-    this.http.get<TeamSummary[]>(this.baseUrl).pipe(
-      switchMap(teams => {
-        if (teams.length === 0) {
-          return of([]);
-        }
-        const teamDetails$ = teams.map(team => this.getTeam(team.id));
-        return forkJoin(teamDetails$);
-      })
-    ).subscribe({
+    this.http.get<TeamDetail[]>(`${this.baseUrl}?details=true`).subscribe({
       next: (details) => this.teamsWithDetailsSubject.next(details),
       error: () => this.teamsWithDetailsSubject.next([])
     });

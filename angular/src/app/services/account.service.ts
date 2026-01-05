@@ -40,9 +40,9 @@ export class AccountService {
     formErrorKey?: FormErrorKey
   ): Observable<{message: string}> {
     const body = {
-      current_password: payload.currentPassword,
-      new_password: payload.newPassword,
-      confirm_password: payload.confirmPassword,
+      currentPassword: payload.currentPassword,
+      newPassword: payload.newPassword,
+      confirmPassword: payload.confirmPassword,
     };
 
     return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-password`, body, this.withFormContext(formErrorKey));
@@ -53,8 +53,8 @@ export class AccountService {
     formErrorKey?: FormErrorKey
   ): Observable<{message: string}> {
     const body = {
-      first_name: payload.firstName,
-      last_name: payload.lastName,
+      firstName: payload.firstName,
+      lastName: payload.lastName,
     };
 
     return this.http.put<{message: string}>(`${environment.apiUserUrl}/change-fullname`, body, this.withFormContext(formErrorKey));
