@@ -5,11 +5,11 @@
       <p class="text-slate-400">{{ 'dashboard.teams.subtitle' | translate }}</p>
     </div>
     <div class="flex items-center gap-2">
-      <div class="flex items-center justify-between sm:justify-start bg-gray-100 dark:bg-gray-800 rounded-lg p-1 h-11">
+      <div class="flex items-center justify-between sm:justify-start bg-gray-200 dark:bg-gray-700 rounded-lg p-1 h-11">
         <button
           type="button"
           class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200"
-          [ngClass]="viewMode === 'cards' ? 'bg-white dark:bg-gray-700 shadow-sm text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'"
+          [ngClass]="viewMode === 'cards' ? 'bg-white dark:bg-gray-900 shadow-sm text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'"
           (click)="setViewMode('cards')"
           [attr.aria-label]="'dashboard.view.cards' | translate"
           [attr.title]="'dashboard.view.cards' | translate"
@@ -19,7 +19,7 @@
         <button
           type="button"
           class="px-5 h-full text-sm font-medium rounded-md transition-all duration-200"
-          [ngClass]="viewMode === 'list' ? 'bg-white dark:bg-gray-700 shadow-sm text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'"
+          [ngClass]="viewMode === 'list' ? 'bg-white dark:bg-gray-900 shadow-sm text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'"
           (click)="setViewMode('list')"
           [attr.aria-label]="'dashboard.view.list' | translate"
           [attr.title]="'dashboard.view.list' | translate"
@@ -42,7 +42,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       @if (isLoading) {
         @for (i of [1]; track i) {
-          <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#1e293b] md:p-6 h-[300px] animate-pulse">
+          <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900 md:p-6 h-[300px] animate-pulse">
             <div class="flex justify-between items-start mb-8">
               <div class="w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-700"></div>
               <div class="flex flex-col items-end gap-2">
@@ -67,7 +67,7 @@
       } @else {
         @for (team of teamsList; track team.id) {
           <div (click)="navigateToTeam(team.id)"
-               class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-[#1e293b] md:p-6 max-h-[300px] cursor-pointer hover:border-brand-500 dark:hover:border-brand-500 transition-colors">
+               class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900 md:p-6 max-h-[300px] cursor-pointer hover:border-brand-500 dark:hover:border-brand-500 transition-colors">
             <div class="flex justify-between items-start mb-8">
               <div [ngClass]="{
           'bg-blue-500': team.color === 'blue',
@@ -114,7 +114,7 @@
         }
 
         <div
-          class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-transparent p-5 dark:border-gray-800 md:p-6 h-full min-h-[265px] max-h-[300px] cursor-pointer"
+          class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-transparent p-5 dark:border-gray-700 md:p-6 h-full min-h-[265px] max-h-[300px] cursor-pointer"
           (click)="createTeam.emit()">
           <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
             <span class="mdi mdi-plus mdi-24px text-gray-400"></span>

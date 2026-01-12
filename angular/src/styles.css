@@ -616,7 +616,7 @@ span.flatpickr-weekday,
 }
 
 .fc-button-group .fc-button {
-  @apply flex h-10 w-10 items-center justify-center !rounded-lg border border-gray-200 bg-transparent hover:border-gray-200 hover:bg-gray-50 focus:shadow-none active:!border-gray-200 active:!bg-transparent active:!shadow-none dark:border-gray-800 dark:hover:border-gray-800 dark:hover:bg-gray-900 dark:active:!border-gray-800 capitalize;
+  @apply flex h-10 w-10 items-center justify-center !rounded-lg border border-gray-200 bg-transparent hover:border-gray-200 hover:bg-gray-50 focus:shadow-none active:!border-gray-200 active:!bg-transparent active:!shadow-none dark:border-gray-700 dark:hover:border-gray-800 dark:hover:bg-gray-900 dark:active:!border-gray-800 capitalize;
 }
 
 .fc-button-group .fc-button.fc-prev-button:before {
@@ -685,7 +685,7 @@ span.flatpickr-weekday,
 }
 
 .fc .fc-daygrid-day.fc-day-today .fc-scrollgrid-sync-inner {
-  @apply rounded-sm bg-gray-100 dark:bg-[#1e293b];
+  @apply rounded-sm bg-gray-100 dark:bg-gray-900;
 }
 
 .fc .fc-daygrid-day-number {

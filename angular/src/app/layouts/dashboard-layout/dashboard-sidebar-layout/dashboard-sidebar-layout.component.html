@@ -1,4 +1,4 @@
-<aside class="pt-4 xl:pt-0 fixed flex flex-col top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800
+<aside class="pt-4 xl:pt-0 fixed flex flex-col top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-700
 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200 mt-[65px] xl:mt-0"
        [ngClass]="{
     'w-[290px]': true,
@@ -8,7 +8,7 @@ text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r bor
   }"
 >
   <div class="hidden xl:flex items-center shrink-0 h-auto xl:h-20 justify-start gap-4">
-    <a routerLink="/" class="h-10 lg:h-11 w-10 lg:w-11">
+    <a routerLink="/dashboard" class="h-10 lg:h-11 w-10 lg:w-11">
       <img class="h-full w-full object-contain object-left" src="/images/logo/logo-icon.webp" alt="Logo"/>
     </a>
     <h1 class="text-xl font-semibold text-gray-900 dark:text-white">SnippetsVault</h1>
@@ -191,7 +191,7 @@ text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r bor
       </div>
     </nav>
     @if ((isExpanded$ | async) || (isMobileOpen$ | async)) {
-      <!--      <div class="mx-auto mb-5 mx-0 w-full rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-[#1e293b] flex-0">-->
+      <!--      <div class="mx-auto mb-5 mx-0 w-full rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-gray-900 flex-0">-->
         <!--        <h3 class="mb-2 font-semibold text-gray-900 dark:text-white">-->
         <!--          #1 Tailwind CSS Dashboard-->
         <!--        </h3>-->
