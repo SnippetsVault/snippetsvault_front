@@ -41,7 +41,7 @@ export class AccountComponent {
   @ViewChild('googleOtpHeader') googleOtpHeaderTpl?: TemplateRef<unknown>;
   @ViewChild('disableCodeHeader') disableCodeHeaderTpl?: TemplateRef<unknown>;
   backupCodes: string[] = [];
-  googleSetup?: {secret: string; provisioningUri: string; qrDataUrl?: string};
+  googleSetup?: { secret: string; provisioningUri: string; qrDataUrl?: string };
   emailStep: 'idle' | 'code' = 'idle';
   googleStep: 'idle' | 'confirm' = 'idle';
   disableStep: 'idle' | 'email_code' | 'google_code' = 'idle';
@@ -203,7 +203,8 @@ export class AccountComponent {
         this.emailStep = 'code';
         this.backupCodes = [];
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -226,7 +227,8 @@ export class AccountComponent {
         this.emailForm.reset({code: ''});
         this.refreshAccount();
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -250,10 +252,12 @@ export class AccountComponent {
               this.googleSetup.qrDataUrl = dataUrl;
             }
           })
-          .catch(() => {});
+          .catch(() => {
+          });
         this.backupCodes = [];
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -274,7 +278,8 @@ export class AccountComponent {
         this.googleForm.reset({code: ''});
         this.refreshAccount();
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -287,7 +292,8 @@ export class AccountComponent {
         this.backupCodes = response?.backup_codes ?? [];
         this.refreshAccount();
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -328,7 +334,8 @@ export class AccountComponent {
             this.disableForm.get('code')?.reset('');
           }
         },
-        error: () => {},
+        error: () => {
+        },
       });
       return;
     }
@@ -344,13 +351,14 @@ export class AccountComponent {
     ).subscribe({
       next: (response) => {
         if (response?.message === 'auth.2fa.disable.disabled') {
-            this.onTwoFactorDisabled();
-            this.isDisableModalOpen = false;
-            return;
-          }
+          this.onTwoFactorDisabled();
+          this.isDisableModalOpen = false;
+          return;
+        }
         this.disableForm.get('code')?.reset('');
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -394,7 +402,8 @@ export class AccountComponent {
       next: () => {
         this.refreshAccount();
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -433,7 +442,8 @@ export class AccountComponent {
           this.emailChangeForm.get('code')?.reset('');
           this.emailChangeForm.get('newEmail')?.disable({emitEvent: false});
         },
-        error: () => {},
+        error: () => {
+        },
       });
       return;
     }
@@ -454,7 +464,8 @@ export class AccountComponent {
       next: () => {
         this.handleEmailChangeSuccess();
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 
@@ -586,7 +597,8 @@ export class AccountComponent {
           confirmPassword: ''
         });
       },
-      error: () => {},
+      error: () => {
+      },
     });
   }
 

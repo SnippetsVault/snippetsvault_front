@@ -19,8 +19,8 @@ export class ItemListComponent implements OnInit {
   items: ItemSummary[] = [];
   isLoading = true;
 
-  @ViewChild('typeTemplate', { static: true }) typeTemplate!: TemplateRef<any>;
-  @ViewChild('tagsTemplate', { static: true }) tagsTemplate!: TemplateRef<any>;
+  @ViewChild('typeTemplate', {static: true}) typeTemplate!: TemplateRef<any>;
+  @ViewChild('tagsTemplate', {static: true}) tagsTemplate!: TemplateRef<any>;
 
   columns: TableColumn[] = [];
   actions: TableAction[] = [
@@ -30,14 +30,15 @@ export class ItemListComponent implements OnInit {
     }
   ];
 
-  constructor(private itemService: ItemService) {}
+  constructor(private itemService: ItemService) {
+  }
 
   ngOnInit(): void {
     this.columns = [
-      { header: 'item.list.columns.name', field: 'name', isMain: true },
-      { header: 'item.list.columns.type', field: 'type', type: 'template', template: this.typeTemplate },
-      { header: 'item.list.columns.tags', field: 'tags', type: 'template', template: this.tagsTemplate },
-      { header: 'item.list.columns.created_at', field: 'createdAt', type: 'date' }
+      {header: 'item.list.columns.name', field: 'name', isMain: true},
+      {header: 'item.list.columns.type', field: 'type', type: 'template', template: this.typeTemplate},
+      {header: 'item.list.columns.tags', field: 'tags', type: 'template', template: this.tagsTemplate},
+      {header: 'item.list.columns.created_at', field: 'createdAt', type: 'date'}
     ];
 
     this.loadItems();
