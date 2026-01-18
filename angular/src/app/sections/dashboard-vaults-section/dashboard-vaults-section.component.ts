@@ -8,11 +8,12 @@ import {DashboardService} from '../../services/dashboard.service';
 import {Subscription} from 'rxjs';
 import {DataTableComponent} from '../../components/table/data-table/data-table.component';
 import {TableAction, TableColumn} from '../../components/table/table.model';
+import {TimeAgoPipe} from '../../pipe/time-ago.pipe';
 
 @Component({
   selector: 'app-dashboard-vaults-section',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ButtonComponent, DataTableComponent],
+  imports: [CommonModule, TranslatePipe, ButtonComponent, DataTableComponent, TimeAgoPipe],
   templateUrl: './dashboard-vaults-section.component.html'
 })
 export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {

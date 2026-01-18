@@ -102,7 +102,7 @@
 <ng-template #itemTypeTemplate let-item>
   <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
     <span class="mdi mdi-clock-outline mdi-18px"></span>
-    <span>{{ item.type | translate:{count: item.typeCount} }}</span>
+    <span>{{ item.updatedAt | timeAgo }}</span>
   </div>
 </ng-template>
 

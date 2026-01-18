@@ -82,7 +82,7 @@
                   {{ team.role | translate }}
                 </span>
                 <span class="text-xs text-slate-500">
-                  {{ team.updatedAt | translate:{date: (team.updatedAtDate.key | translate:{count: team.updatedAtDate.count})} }}
+                  {{ team.updatedAt | timeAgo }}
                 </span>
               </div>
             </div>
@@ -143,6 +143,6 @@
     {{ team.role | translate }}
   </ng-template>
   <ng-template #teamUpdatedTemplate let-team>
-    {{ team.updatedAt | translate:{date: (team.updatedAtDate.key | translate:{count: team.updatedAtDate.count})} }}
+    {{ team.updatedAt | timeAgo }}
   </ng-template>
 </div>

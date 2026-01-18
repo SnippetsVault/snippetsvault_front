@@ -13,15 +13,10 @@ export interface DashboardRecentItem {
   name: string;
   preview: string;
   type: string;
-  typeCount: number;
   icon: string;
   iconColor: string;
   bgColor: string;
-}
-
-export interface DashboardRelativeTime {
-  key: string;
-  count: number;
+  updatedAt: string;
 }
 
 export interface DashboardVaultOverview {
@@ -33,7 +28,6 @@ export interface DashboardVaultOverview {
   color: string;
   isDefault: boolean;
   updatedAt: string;
-  updatedAtDate: DashboardRelativeTime;
 }
 
 export interface DashboardTeamOverview {
@@ -41,7 +35,6 @@ export interface DashboardTeamOverview {
   name: string;
   role: string;
   updatedAt: string;
-  updatedAtDate: DashboardRelativeTime;
   description: string | null;
   members: number;
   vaultsCount: number;

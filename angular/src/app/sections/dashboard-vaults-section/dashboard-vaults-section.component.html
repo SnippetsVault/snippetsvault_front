@@ -71,7 +71,7 @@
                 <span class="mdi {{ vault.icon }} mdi-24px"></span>
               </div>
                 <span class="text-xs text-slate-500">
-                  {{ vault.updatedAt | translate:{date: (vault.updatedAtDate.key | translate:{count: vault.updatedAtDate.count})} }}
+                   {{ vault.updatedAt | timeAgo }}
                 </span>
             </div>
             <h3 class="text-lg font-bold text-gray-800 dark:text-white/90 mb-1">
@@ -119,6 +119,6 @@
     {{ 'dashboard.personal.vaults.elements_count' | translate:{count: vault.count} }}
   </ng-template>
   <ng-template #vaultUpdatedTemplate let-vault>
-    {{ vault.updatedAt | translate:{date: (vault.updatedAtDate.key | translate:{count: vault.updatedAtDate.count})} }}
+    {{ vault.updatedAt | timeAgo }}
   </ng-template>
 </div>

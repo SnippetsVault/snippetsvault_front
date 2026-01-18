@@ -18,6 +18,7 @@ export interface VaultDetail {
   members: VaultMember[];
   items: VaultItem[];
   createdAt: string;
+  isDefault: boolean;
   updatedAt: string;
 }
 

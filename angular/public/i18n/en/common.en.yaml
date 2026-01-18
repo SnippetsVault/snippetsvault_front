@@ -15,3 +15,23 @@ common:
     to: "to"
     of: "of"
     actions: "Actions"
+  time_ago:
+    minutes:
+      one: "{count} min ago"
+      other: "{count} mins ago"
+    hours:
+      one: "{count} hour ago"
+      other: "{count} hours ago"
+    yesterday: "Yesterday"
+    days:
+      one: "{count} day ago"
+      other: "{count} days ago"
+    weeks:
+      one: "{count} week ago"
+      other: "{count} weeks ago"
+    months:
+      one: "{count} month ago"
+      other: "{count} months ago"
+    years:
+      one: "{count} year ago"
+      other: "{count} years ago"

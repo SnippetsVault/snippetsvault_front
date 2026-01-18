@@ -11,6 +11,7 @@ import {DashboardRecentItem, DashboardStat} from '../../models/dashboard.model';
 import {VaultCreateModalComponent} from '../../modals/vault-create-modal/vault-create-modal.component';
 import {TeamCreateModalComponent} from '../../modals/team-create-modal/team-create-modal.component';
 import {Subscription} from 'rxjs';
+import {TimeAgoPipe} from '../../pipe/time-ago.pipe';
 
 @Component({
   selector: 'app-dashboard',
@@ -22,7 +23,8 @@ import {Subscription} from 'rxjs';
     DashboardVaultsSectionComponent,
     DashboardTeamsSectionComponent,
     VaultCreateModalComponent,
-    TeamCreateModalComponent
+    TeamCreateModalComponent,
+    TimeAgoPipe
   ],
   templateUrl: './dashboard.component.html'
 })
