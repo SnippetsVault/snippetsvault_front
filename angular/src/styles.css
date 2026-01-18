@@ -337,11 +337,11 @@
 }
 
 .apexcharts-tooltip-title {
-  @apply !mb-0 !border-b-0 !bg-transparent !p-0 !text-[10px] !leading-4 !text-gray-800 dark:!text-white/90;
+  @apply !mb-0 !border-b-0 !bg-transparent !p-0 !text-[10px] !leading-4 !text-gray-800 dark:!text-white;
 }
 
 .apexcharts-tooltip-text {
-  @apply !text-theme-xs !text-gray-700 dark:!text-white/90;
+  @apply !text-theme-xs !text-gray-700 dark:!text-white;
 }
 
 .apexcharts-tooltip-text-y-value {
@@ -396,7 +396,7 @@
 
 .stocks-slider-outer .swiper-button-next,
 .stocks-slider-outer .swiper-button-prev {
-  @apply !static mt-0 h-8 w-9 rounded-full border dark:hover:bg-white/[0.05] border-gray-200 !text-gray-700 transition hover:bg-gray-100 dark:border-white/[0.03] dark:bg-gray-800 dark:!text-gray-400  dark:hover:!text-white/90;
+  @apply !static mt-0 h-8 w-9 rounded-full border dark:hover:bg-white/[0.05] border-gray-200 !text-gray-700 transition hover:bg-gray-100 dark:border-white/[0.03] dark:bg-gray-800 dark:!text-gray-400  dark:hover:!text-white;
 }
 
 .stocks-slider-outer .swiper-button-next.swiper-button-disabled,
@@ -433,7 +433,7 @@
 
 .flatpickr-current-month .cur-month,
 .flatpickr-current-month input.cur-year {
-  @apply !h-auto !pt-0 !text-lg !font-medium !text-gray-800 dark:!text-white/90;
+  @apply !h-auto !pt-0 !text-lg !font-medium !text-gray-800 dark:!text-white;
 }
 
 .flatpickr-prev-month,
@@ -450,7 +450,7 @@
 }
 
 .flatpickr-day {
-  @apply !flex !items-center !text-theme-sm !font-medium !text-gray-800 dark:!text-white/90 dark:hover:!border-gray-300 dark:hover:!bg-gray-900;
+  @apply !flex !items-center !text-theme-sm !font-medium !text-gray-800 dark:!text-white dark:hover:!border-gray-300 dark:hover:!bg-gray-900;
 }
 
 .flatpickr-day.nextMonthDay,
@@ -646,7 +646,7 @@ span.flatpickr-weekday,
 }
 
 .fc-toolbar-title {
-  @apply !text-lg !font-medium text-gray-800 dark:text-white/90;
+  @apply !text-lg !font-medium text-gray-800 dark:text-white;
 }
 
 .fc-header-toolbar.fc-toolbar .fc-toolbar-chunk:last-child {
@@ -955,6 +955,14 @@ pre[class*="language-"].line-numbers {
 
   &:before {
     text-align: center !important;
+  }
+}
+
+.menu-item {
+  @apply text-gray-900 dark:text-white;
+
+  &.menu-item-active {
+    @apply bg-brand-50 !text-brand-500 dark:bg-brand-500
   }
 }
 

@@ -12,7 +12,7 @@
               <i class="mdi mdi-18px size-5" [ngClass]="getIcon(notification)"></i>
             </div>
             <div>
-              <h4 class="text-sm text-gray-800 sm:text-base dark:text-white/90">
+              <h4 class="text-sm text-gray-800 sm:text-base dark:text-white">
                 {{ notification.title }}
               </h4>
               @if (notification.description) {
@@ -24,7 +24,7 @@
           </div>
           <button
             (click)="handleClose(notification.id)"
-            class="text-gray-400 hover:text-gray-800 dark:hover:text-white/90"
+            class="text-gray-400 hover:text-gray-800 dark:hover:text-white"
             type="button"
           >
             <i class="mdi mdi-close size-6"></i>

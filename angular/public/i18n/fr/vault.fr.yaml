@@ -16,6 +16,24 @@ vault:
     members: "Membres"
     items: "Éléments"
     empty_items: "Aucun élément dans ce coffre."
+    back_to_vaults: "Retour aux coffres"
+    access_private: "Accès: Privé"
+    configure: "Configurer"
+    new_item: "Nouvel Item"
+    item_count:
+      one: "élément"
+      other: "éléments"
+    columns:
+      key: "Clé / Nom"
+      value: "Valeur"
+      type: "Type"
+      last_modified: "Dernière modif."
+      actions: "Actions"
+  item_type:
+    Variable: "Variable"
+    Secret: "Secret"
+    File: "Fichier"
+    Snippet: "Snippet"
   form:
     title: "Nom du coffre"
     titlePlaceholder: "Ex: Projets personnels"

@@ -16,6 +16,24 @@ vault:
     members: "Members"
     items: "Items"
     empty_items: "No items in this vault."
+    back_to_vaults: "Back to vaults"
+    access_private: "Access: Private"
+    configure: "Configure"
+    new_item: "New Item"
+    item_count:
+      one: "item"
+      other: "items"
+    columns:
+      key: "Key / Name"
+      value: "Value"
+      type: "Type"
+      last_modified: "Last Modified"
+      actions: "Actions"
+  item_type:
+    Variable: "Variable"
+    Secret: "Secret"
+    File: "File"
+    Snippet: "Snippet"
   form:
     title: "Vault Name"
     titlePlaceholder: "Ex: Personal Projects"
