@@ -1,7 +1,7 @@
 @if (vault) {
   <div>
     <div class="flex items-center justify-between mb-8">
-      <div class="flex-grow">
+      <div class="grow">
         <a routerLink="/dashboard/vaults" class="flex items-center text-sm text-gray-500 hover:text-gray-700 mb-4">
           <i class="mdi mdi-arrow-left mr-2"></i>
           {{ 'vault.detail.back_to_vaults' | translate }}
@@ -15,17 +15,23 @@
             <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
               {{ vault.isDefault ? ('dashboard.personal.vaults.default_name' | translate) : vault.name }}
             </h1>
-            <p class="text-gray-800 dark:text-white">
+            <p class="text-md text-gray-700 dark:text-gray-400">
               {{ vault.isDefault ? ('dashboard.personal.vaults.default_description' | translate) : vault.description }}
             </p>
 
-            <div class="flex items-center text-sm text-gray-500 mt-2">
-              <span class="flex items-center mr-4 capitalize"><i class="mdi mdi-file-document-outline mr-1"></i>
-                {{ vault.items.length }} {{ 'vault.detail.item_count' | translate: { count: vault.items.length } }}</span>
-              <span class="flex items-center mr-4"><i class="mdi mdi-update mr-1"></i>
+            <div class="flex items-center text-sm text-gray-700 dark:text-gray-400 mt-2">
+              <span class="flex items-center mr-4 capitalize text-md">
+                <i class="mdi mdi-18px  mdi-file-document-outline mr-1"></i>
+                {{ vault.items.length }} {{ 'vault.detail.item_count' | translate: {count: vault.items.length} }}
+              </span>
+              <span class="flex items-center mr-4 text-md">
+                <i class="mdi mdi-18px  mdi-update mr-1"></i>
                 {{ vault.updatedAt | timeAgo }}
               </span>
-              <span class="flex items-center"><i class="mdi mdi-lock-outline mr-1"></i> {{ 'vault.detail.access_private' | translate }}</span>
+              <span class="flex items-center">
+                <i class="mdi mdi-18px mdi-lock-outline mr-1"></i>
+                {{ 'vault.detail.access_private' | translate }}
+              </span>
             </div>
           </div>
         </div>
@@ -49,41 +55,11 @@
     </div>
     <div>
       <app-data-table
-        [data]="recentItems"
-        [columns]="recentColumns"
-        [totalItems]="recentItems.length"
+        [data]="vault.items"
+        [columns]="columns"
+        [totalItems]="vault.items.length"
         [isLoading]="isLoading"
       ></app-data-table>
-
-      <ng-template #keyTemplate let-item>
-        <a href="#" class="text-blue-600 hover:underline font-medium">{{ item.key }}</a>
-      </ng-template>
-
-      <ng-template #valueTemplate let-item>
-        <div class="flex items-center font-mono text-sm bg-gray-800 text-gray-200 rounded p-2 max-w-md">
-        <span class="flex-grow truncate mr-2">
-          {{ item.type === 'Secret' && !item.revealed ? '••••••••' : item.value }}
-        </span>
-          <i
-            *ngIf="item.type === 'Secret'"
-            class="mdi cursor-pointer hover:text-white"
-            [ngClass]="item.revealed ? 'mdi-eye-off' : 'mdi-eye'"
-            (click)="toggleSecret(item)"
-          ></i>
-        </div>
-      </ng-template>
-
-      <ng-template #typeTemplate let-item>
-        <app-label
-          [variant]="
-          item.type === 'Secret' ? 'yellow' :
-          item.type === 'Snippet' ? 'blue' :
-          item.type === 'Variable' ? 'indigo' :
-          'gray'
-        ">
-          {{ 'vault.item_type.' + item.type | translate }}
-        </app-label>
-      </ng-template>
 
       <ng-template #actionsTemplate let-item>
         <div class="flex items-center justify-end">

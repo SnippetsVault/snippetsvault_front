@@ -42,8 +42,8 @@
   --color-white: #ffffff;
   --color-black: #101828;
 
-  --color-brand-25:  #f3f8ff;
-  --color-brand-50:  #e7f0ff;
+  --color-brand-25: #f3f8ff;
+  --color-brand-50: #e7f0ff;
   --color-brand-100: #cddfff;
   --color-brand-200: #a4c6ff;
   --color-brand-300: #75a7ff;
@@ -55,8 +55,8 @@
   --color-brand-900: #002660;
   --color-brand-950: #00183c;
 
-  --color-blue-light-25:  #f3f8ff;
-  --color-blue-light-50:  #e7f0ff;
+  --color-blue-light-25: #f3f8ff;
+  --color-blue-light-50: #e7f0ff;
   --color-blue-light-100: #cddfff;
   --color-blue-light-200: #a4c6ff;
   --color-blue-light-300: #75a7ff;
@@ -961,8 +961,9 @@ pre[class*="language-"].line-numbers {
 .menu-item {
   @apply text-gray-900 dark:text-white;
 
-  &.menu-item-active {
-    @apply bg-brand-50 !text-brand-500 dark:bg-brand-500
+  &.menu-item-active,
+  &.menu-item-active i {
+    @apply bg-brand-500 text-white
   }
 }
 

@@ -1,6 +1,6 @@
-import {Component, EventEmitter, OnDestroy, OnInit, Output, TemplateRef, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {Router} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {TranslatePipe} from '../../pipe/translate.pipe';
 import {ButtonComponent} from '../../components/button/button.component';
 import {DashboardVaultOverview} from '../../models/dashboard.model';
@@ -28,12 +28,14 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
   isLoading = true;
   viewMode: 'cards' | 'list' = 'cards';
   @Output() createVault = new EventEmitter<void>();
+
   private subscription?: Subscription;
   private loadingSubscription?: Subscription;
 
   constructor(
     private dashboardService: DashboardService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -44,7 +46,7 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
       { header: 'dashboard.personal.vaults.columns.updated', field: 'updatedAt', type: 'template', template: this.vaultUpdatedTemplate }
     ];
     this.vaultActions = [
-      { label: 'dashboard.view.open', icon: 'mdi mdi-open-in-new', link: (row) => ['/dashboard/vaults', row.id] }
+      { label: 'dashboard.view.open', icon: 'mdi mdi-open-in-new', link: (row) => ['./', row.id] }
     ];
     this.subscription = this.dashboardService.personalVaults$.subscribe(vaults => {
       this.personalVaults = vaults;
@@ -74,6 +76,6 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
   }
 
   openVault(vaultId: string): void {
-    this.router.navigate(['/dashboard/vaults', vaultId]);
+    this.router.navigate(['./', vaultId], {relativeTo: this.route});
   }
 }
