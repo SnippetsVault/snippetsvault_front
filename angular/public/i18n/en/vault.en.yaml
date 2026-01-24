@@ -18,6 +18,7 @@ vault:
     empty_items: "No items in this vault."
     back_to_vaults: "Back to vaults"
     access_private: "Access: Private"
+    access_shared: "Access: {{count}} people"
     configure: "Configure"
     new_item: "New Item"
     item_count:

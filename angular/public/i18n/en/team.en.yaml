@@ -11,11 +11,28 @@ team:
       actions: "Actions"
   detail:
     title: "Team Details"
+    back_to_teams: "Back to teams"
+    no_description: "No description"
     owner: "Owner"
     members: "Members"
     vaults: "Vaults"
     empty_vaults: "No associated vaults."
     invite: "Invite Members"
+    configure: "Configure"
+    member_count:
+      one: "member"
+      other: "members"
+    vault_count:
+      one: "vault"
+      other: "vaults"
+    columns:
+      user: "User"
+      role: "Role"
+      status: "Status"
+      vault_name: "Vault Name"
+      created_at: "Created At"
+      updated_at: "Updated At"
+      actions: "Actions"
   form:
     titlePlaceholder: "Ex: Frontend Team"
     descriptionPlaceholder: "Ex: Frontend developers..."

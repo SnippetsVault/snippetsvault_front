@@ -7,11 +7,17 @@ export interface TeamSummary {
   updatedAt: string;
 }
 
+export interface TeamOwner {
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+}
+
 export interface TeamDetail {
   id: string;
   name: string;
   description: string | null;
-  owner: string;
+  owner: TeamOwner;
   members: TeamMember[];
   vaults: TeamVault[];
   createdAt: string;

@@ -1,72 +1,62 @@
 @if (vault) {
-  <div>
-    <div class="flex items-center justify-between mb-8">
-      <div class="grow">
-        <a routerLink="/dashboard/vaults" class="flex items-center text-sm text-gray-500 hover:text-gray-700 mb-4">
-          <i class="mdi mdi-arrow-left mr-2"></i>
-          {{ 'vault.detail.back_to_vaults' | translate }}
-        </a>
+<div>
+  <div class="flex items-center justify-between mb-8">
+    <div class="grow">
+      <a routerLink="/dashboard/vaults" class="flex items-center text-sm text-gray-500 hover:text-gray-700 mb-4">
+        <i class="mdi mdi-arrow-left mr-2"></i>
+        {{ 'vault.detail.back_to_vaults' | translate }}
+      </a>
 
-        <div class="flex items-start justify-start">
-          <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center mr-4">
-            <i class="mdi mdi-react text-4xl text-blue-500"></i>
-          </div>
-          <div>
-            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
-              {{ vault.isDefault ? ('dashboard.personal.vaults.default_name' | translate) : vault.name }}
-            </h1>
-            <p class="text-md text-gray-700 dark:text-gray-400">
-              {{ vault.isDefault ? ('dashboard.personal.vaults.default_description' | translate) : vault.description }}
-            </p>
+      <div class="flex items-start justify-start">
+        <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center mr-4">
+          <i class="mdi mdi-react text-4xl text-blue-500"></i>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+            {{ vault.isDefault ? ('dashboard.personal.vaults.default_name' | translate) : vault.name }}
+          </h1>
+          <p class="text-md text-gray-700 dark:text-gray-400">
+            {{ vault.isDefault ? ('dashboard.personal.vaults.default_description' | translate) : vault.description }}
+          </p>
 
-            <div class="flex items-center text-sm text-gray-700 dark:text-gray-400 mt-2">
-              <span class="flex items-center mr-4 capitalize text-md">
-                <i class="mdi mdi-18px  mdi-file-document-outline mr-1"></i>
-                {{ vault.items.length }} {{ 'vault.detail.item_count' | translate: {count: vault.items.length} }}
-              </span>
-              <span class="flex items-center mr-4 text-md">
-                <i class="mdi mdi-18px  mdi-update mr-1"></i>
-                {{ vault.updatedAt | timeAgo }}
-              </span>
-              <span class="flex items-center">
-                <i class="mdi mdi-18px mdi-lock-outline mr-1"></i>
-                {{ 'vault.detail.access_private' | translate }}
-              </span>
-            </div>
+          <div class="flex items-center text-sm text-gray-700 dark:text-gray-400 mt-2">
+            <span class="flex items-center mr-4 capitalize text-md">
+              <i class="mdi mdi-18px  mdi-file-document-outline mr-1"></i>
+              {{ vault.items.length }} {{ 'vault.detail.item_count' | translate: {count: vault.items.length} }}
+            </span>
+            <span class="flex items-center mr-4 text-md">
+              <i class="mdi mdi-18px  mdi-update mr-1"></i>
+              {{ vault.updatedAt | timeAgo }}
+            </span>
+            <span class="flex items-center">
+              <i class="mdi mdi-18px mdi-lock-outline mr-1"></i>
+              {{ getAccessLabel() }}
+            </span>
           </div>
         </div>
-      </div>
-
-      <div class="flex items-center space-x-4">
-        <app-button [className]="'lg:min-w-[150px] h-11'"
-                    [startIcon]="'mdi-cog-outline'"
-                    [responsive]="true"
-                    [variant]="'outline'"
-                    type="button">
-          {{ 'vault.detail.configure' | translate }}
-        </app-button>
-        <app-button [className]="'lg:min-w-[150px] h-11'"
-                    [startIcon]="'mdi-plus'"
-                    [responsive]="true"
-                    type="button">
-          {{ 'vault.detail.new_item' | translate }}
-        </app-button>
       </div>
     </div>
-    <div>
-      <app-data-table
-        [data]="vault.items"
-        [columns]="columns"
-        [totalItems]="vault.items.length"
-        [isLoading]="isLoading"
-      ></app-data-table>
 
-      <ng-template #actionsTemplate let-item>
-        <div class="flex items-center justify-end">
-          <button class="text-gray-500 hover:text-gray-700 mr-3"><i class="mdi mdi-pencil text-lg"></i></button>
-          <button class="text-red-500 hover:text-red-700"><i class="mdi mdi-delete text-lg"></i></button>
-        </div>
-      </ng-template>
+    <div class="flex items-center space-x-4">
+      <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-cog-outline'" [responsive]="true"
+        [variant]="'outline'" type="button">
+        {{ 'vault.detail.configure' | translate }}
+      </app-button>
+      <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-plus'" [responsive]="true" type="button">
+        {{ 'vault.detail.new_item' | translate }}
+      </app-button>
     </div>
   </div>
+  <div>
+    <app-data-table [data]="vault.items" [columns]="columns" [totalItems]="vault.items.length"
+      [isLoading]="isLoading"></app-data-table>
+
+    <ng-template #actionsTemplate let-item>
+      <div class="flex items-center justify-end">
+        <button class="text-gray-500 hover:text-gray-700 mr-3"><i class="mdi mdi-pencil text-lg"></i></button>
+        <button class="text-red-500 hover:text-red-700"><i class="mdi mdi-delete text-lg"></i></button>
+      </div>
+    </ng-template>
+  </div>
+</div>
 }

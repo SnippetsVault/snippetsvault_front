@@ -18,6 +18,7 @@ vault:
     empty_items: "Aucun élément dans ce coffre."
     back_to_vaults: "Retour aux coffres"
     access_private: "Accès: Privé"
+    access_shared: "Accès: {{count}} personnes"
     configure: "Configurer"
     new_item: "Nouvel Item"
     item_count:

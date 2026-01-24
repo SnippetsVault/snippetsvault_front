@@ -11,11 +11,28 @@ team:
       actions: "Actions"
   detail:
     title: "Détails de l'équipe"
+    back_to_teams: "Retour aux équipes"
+    no_description: "Aucune description"
     owner: "Propriétaire"
     members: "Membres"
     vaults: "Coffres"
     empty_vaults: "Aucun coffre associé."
     invite: "Inviter des membres"
+    configure: "Configurer"
+    member_count:
+      one: "membre"
+      other: "membres"
+    vault_count:
+      one: "coffre"
+      other: "coffres"
+    columns:
+      user: "Utilisateur"
+      role: "Rôle"
+      status: "Statut"
+      vault_name: "Nom du coffre"
+      created_at: "Créé le"
+      updated_at: "Mis à jour le"
+      actions: "Actions"
   form:
     titlePlaceholder: "Ex: Équipe Frontend"
     descriptionPlaceholder: "Ex: Développeurs frontend..."
