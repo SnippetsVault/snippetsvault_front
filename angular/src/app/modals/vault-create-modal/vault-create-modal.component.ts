@@ -1,17 +1,17 @@
-import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild} from '@angular/core';
-import {ReactiveFormsModule, FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {ModalComponent} from '../../components/modal/modal.component';
-import {TranslationService} from '../../services/translation.service';
-import {VaultService} from '../../services/vault.service';
-import {ResponseService} from '../../services/response.service';
-import {FormErrorService} from '../../services/form-error.service';
-import {CreateVaultPayload} from '../../models/vault.model';
-import {finalize} from 'rxjs';
-import {FormLayoutComponent} from '../../layouts/form-layout/form-layout.component';
-import {FormField, FormObject} from '../../models/form.model';
-import {FormSubmitStatus} from '../../services/response.service';
-import {TranslatePipe} from '../../pipe/translate.pipe';
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ModalComponent } from '../../components/modal/modal.component';
+import { TranslationService } from '../../services/translation.service';
+import { VaultService } from '../../services/vault.service';
+import { ResponseService } from '../../services/response.service';
+import { FormErrorService } from '../../services/form-error.service';
+import { CreateVaultPayload } from '../../models/vault.model';
+import { finalize } from 'rxjs';
+import { FormLayoutComponent } from '../../layouts/form-layout/form-layout.component';
+import { FormField, FormObject } from '../../models/form.model';
+import { FormSubmitStatus } from '../../services/response.service';
+import { TranslatePipe } from '../../pipe/translate.pipe';
 
 @Component({
   selector: 'app-vault-create-modal',
@@ -27,8 +27,8 @@ import {TranslatePipe} from '../../pipe/translate.pipe';
 })
 export class VaultCreateModalComponent implements OnChanges {
 
-  @Input() isOpen = false;
-  @Input() teamId: string | null = null;
+  @Input() isOpen = true;
+  @Input() defaultTeamId: string | null = null;
   @Output() close = new EventEmitter<void>();
   @Output() created = new EventEmitter<void>();
 
@@ -67,11 +67,11 @@ export class VaultCreateModalComponent implements OnChanges {
       return;
     }
 
-    const {name, description} = this.vaultForm.value;
+    const { name, description } = this.vaultForm.value;
     const payload: CreateVaultPayload = {
       name,
       description: description || undefined,
-      teamId: this.teamId,
+      teamId: this.defaultTeamId,
     };
 
     this.isCreatingVault = true;

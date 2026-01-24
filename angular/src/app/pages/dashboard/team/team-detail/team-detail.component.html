@@ -17,10 +17,10 @@
                         {{ team.name }}
                     </h1>
                     <p class="text-md text-gray-700 dark:text-gray-400">
-                        {{ team.description || ('team.detail.no_description' | translate) }}
+                        {{ team.description }}
                     </p>
 
-                    <div class="flex items-center text-sm text-gray-700 dark:text-gray-400 mt-2">
+                    <div class="items-center hidden lg:flex text-sm text-gray-700 dark:text-gray-400 mt-2">
                         <span class="flex items-center mr-4 capitalize text-md">
                             <i class="mdi mdi-18px mdi-account-multiple-outline mr-1"></i>
                             {{ team.members.length }} {{ 'team.detail.member_count' | translate: {count:
@@ -48,7 +48,7 @@
     </div>
 
     <div class="mb-12">
-        <app-dashboard-vaults-section [vaults]="team.vaults" [teamId]="team.id">
+        <app-dashboard-vaults-section [vaults]="team.vaults" [teamId]="team.id" (createVault)="openVaultModal()">
         </app-dashboard-vaults-section>
     </div>
 
@@ -56,6 +56,11 @@
         <app-dashboard-team-members-section [members]="team.members">
         </app-dashboard-team-members-section>
     </div>
+
+    @if (isVaultModalOpen) {
+    <app-vault-create-modal [defaultTeamId]="team.id" (close)="closeVaultModal()" (created)="handleVaultCreated()">
+    </app-vault-create-modal>
+    }
 
 </div>
 }

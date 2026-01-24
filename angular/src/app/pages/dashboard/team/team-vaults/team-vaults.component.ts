@@ -4,7 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TeamService } from '../../../../services/team.service';
 import { TeamDetail } from '../../../../models/team.model';
 import { DashboardVaultsSectionComponent } from '../../../../sections/dashboard-vaults-section/dashboard-vaults-section.component';
-import { TranslatePipe } from '../../../../pipe/translate.pipe';
+
+import { VaultCreateModalComponent } from '../../../../modals/vault-create-modal/vault-create-modal.component';
 
 @Component({
     selector: 'app-team-vaults',
@@ -12,7 +13,7 @@ import { TranslatePipe } from '../../../../pipe/translate.pipe';
     imports: [
         CommonModule,
         DashboardVaultsSectionComponent,
-        TranslatePipe
+        VaultCreateModalComponent
     ],
     templateUrl: './team-vaults.component.html'
 })
@@ -29,16 +30,37 @@ export class TeamVaultsComponent implements OnInit {
     ngOnInit(): void {
         const id = this.route.parent?.snapshot.paramMap.get('id');
         if (id) {
-            this.teamService.getTeam(id).subscribe({
-                next: (team) => {
-                    this.team = team;
-                    this.loading = false;
-                },
-                error: () => {
-                    this.loading = false;
-                    this.router.navigate(['/dashboard']);
-                }
-            });
+            this.loadTeam(id);
+        }
+    }
+
+    loadTeam(id: string): void {
+        this.teamService.getTeam(id).subscribe({
+            next: (team) => {
+                this.team = team;
+                this.loading = false;
+            },
+            error: () => {
+                this.loading = false;
+                this.router.navigate(['/dashboard']);
+            }
+        });
+    }
+
+    isVaultModalOpen = false;
+
+    openVaultModal(): void {
+        this.isVaultModalOpen = true;
+    }
+
+    closeVaultModal(): void {
+        this.isVaultModalOpen = false;
+    }
+
+    handleVaultCreated(): void {
+        this.isVaultModalOpen = false;
+        if (this.team?.id) {
+            this.loadTeam(this.team.id);
         }
     }
 }

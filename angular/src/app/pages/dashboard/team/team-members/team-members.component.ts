@@ -4,15 +4,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TeamService } from '../../../../services/team.service';
 import { TeamDetail } from '../../../../models/team.model';
 import { DashboardTeamMembersSectionComponent } from '../../../../sections/dashboard-team-members-section/dashboard-team-members-section.component';
-import { TranslatePipe } from '../../../../pipe/translate.pipe';
 
 @Component({
     selector: 'app-team-members',
     standalone: true,
     imports: [
         CommonModule,
-        DashboardTeamMembersSectionComponent,
-        TranslatePipe
+        DashboardTeamMembersSectionComponent
     ],
     templateUrl: './team-members.component.html'
 })

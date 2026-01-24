@@ -12,7 +12,6 @@ team:
   detail:
     title: "Team Details"
     back_to_teams: "Back to teams"
-    no_description: "No description"
     owner: "Owner"
     members: "Members"
     members_subtitle: "Manage your team members and their permissions."

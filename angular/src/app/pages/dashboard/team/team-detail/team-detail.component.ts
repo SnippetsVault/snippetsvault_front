@@ -1,26 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TeamService } from '../../../../services/team.service';
 import { TeamDetail } from '../../../../models/team.model';
-import { ButtonComponent } from '../../../../components/button/button.component';
 import { TranslatePipe } from '../../../../pipe/translate.pipe';
 import { TimeAgoPipe } from '../../../../pipe/time-ago.pipe';
 import { WorkspaceService } from '../../../../services/workspace.service';
 import { DashboardTeamMembersSectionComponent } from '../../../../sections/dashboard-team-members-section/dashboard-team-members-section.component';
 import { DashboardVaultsSectionComponent } from '../../../../sections/dashboard-vaults-section/dashboard-vaults-section.component';
+import { VaultCreateModalComponent } from '../../../../modals/vault-create-modal/vault-create-modal.component';
 
 @Component({
   selector: 'app-team-detail',
   standalone: true,
   imports: [
     CommonModule,
-    RouterLink,
-    ButtonComponent,
     TranslatePipe,
     TimeAgoPipe,
     DashboardTeamMembersSectionComponent,
-    DashboardVaultsSectionComponent
+    DashboardVaultsSectionComponent,
+    VaultCreateModalComponent
   ],
   templateUrl: './team-detail.component.html'
 })
@@ -62,5 +61,23 @@ export class TeamDetailComponent implements OnInit {
   goBackToTeams(): void {
     this.workspaceService.setMode('TEAMS');
     this.router.navigate(['/dashboard']);
+  }
+
+  isVaultModalOpen = false;
+
+  openVaultModal(): void {
+    this.isVaultModalOpen = true;
+  }
+
+  closeVaultModal(): void {
+    this.isVaultModalOpen = false;
+  }
+
+  handleVaultCreated(): void {
+    this.isVaultModalOpen = false;
+    // Reload team data to refresh vaults list
+    if (this.team?.id) {
+      this.teamService.getTeam(this.team.id).subscribe(team => this.team = team);
+    }
   }
 }
