@@ -35,6 +35,7 @@ dashboard:
       vaults: "Vaults"
       items: "Items"
       updated: "Updated"
+      actions: "Actions"
   view:
     list: "List view"
     cards: "Card view"

@@ -35,6 +35,7 @@ dashboard:
       vaults: "Coffres"
       items: "Éléments"
       updated: "Mis à jour"
+      actions: "Actions"
   view:
     list: "Vue liste"
     cards: "Vue cartes"
