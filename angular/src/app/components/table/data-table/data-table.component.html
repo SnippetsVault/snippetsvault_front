@@ -81,7 +81,9 @@
             @if (column.type === 'template' && column.template) {
             <ng-container *ngTemplateOutlet="column.template; context: { $implicit: row }"></ng-container>
             } @else if (column.type === 'date') {
-            {{ parseDate(getCellValue(row, column.field)) | date:'mediumDate' }}
+            {{ parseDate(getCellValue(row, column.field)) | date:dateFormat }}
+            } @else if (column.type === 'datetime') {
+            {{ parseDate(getCellValue(row, column.field)) | date:dateTimeFormat }}
             } @else if (column.type === 'badge' && column.badgeConfig) {
             @if (column.badgeConfig[getCellValue(row, column.field)?.toString()]; as badge) {
             <span class="px-2.5 py-0.5 text-xs font-medium rounded-full" [ngClass]="getBadgeClasses(badge.color)">

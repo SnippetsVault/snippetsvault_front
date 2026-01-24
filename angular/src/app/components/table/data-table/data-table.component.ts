@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PaginationWithIconComponent } from '../pagination-with-icon/pagination-with-icon.component';
 import { FormsModule } from '@angular/forms';
 import { TableAction, TableColumn } from '../table.model';
 import { TranslatePipe } from '../../../pipe/translate.pipe';
 import { RouterLink } from '@angular/router';
+import { TranslationService } from '../../../services/translation.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-data-table',
@@ -19,7 +21,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './data-table.component.html',
   styles: ``
 })
-export class DataTableComponent {
+export class DataTableComponent implements OnInit, OnDestroy {
   @Input() data: any[] = [];
   @Input() columns: TableColumn[] = [];
   @Input() actions: TableAction[] = [];
@@ -38,6 +40,30 @@ export class DataTableComponent {
   sortKey: string = '';
   sortOrder: 'asc' | 'desc' = 'asc';
   searchTerm: string = '';
+
+  dateFormat: string = 'mediumDate';
+  dateTimeFormat: string = 'short';
+  private langSub: Subscription | null = null;
+
+  constructor(private translationService: TranslationService) { }
+
+  ngOnInit() {
+    this.langSub = this.translationService.language$.subscribe(lang => {
+      if (lang === 'fr') {
+        this.dateFormat = 'dd/MM/y';
+        this.dateTimeFormat = 'dd/MM/y HH:mm';
+      } else {
+        this.dateFormat = 'MMM d, y';
+        this.dateTimeFormat = 'M/d/yy, h:mm a';
+      }
+    });
+  }
+
+  ngOnDestroy() {
+    if (this.langSub) {
+      this.langSub.unsubscribe();
+    }
+  }
 
   get filteredAndSortedData() {
     let processedData = [...this.data];

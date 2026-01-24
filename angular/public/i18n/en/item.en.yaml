@@ -9,7 +9,14 @@ item:
       tags: "Tags"
       description: "Description"
       created_at: "Created At"
+      updated_at: "Updated At"
+      deleted_at: "Deleted At"
+      archived_at: "Archived At"
       actions: "Actions"
+  actions:
+    restore: "Restore"
+  deleted:
+    title: "Deleted Items (Trash)"
   detail:
     title: "Item Details"
     content: "Content"
@@ -33,6 +40,7 @@ item:
     not_found: "Item not found."
     access_denied: "Access denied."
   archive:
+    title: "Archived Items"
     confirm: "Archive this item?"
     success: "Item archived."
     not_found: "Item not found."

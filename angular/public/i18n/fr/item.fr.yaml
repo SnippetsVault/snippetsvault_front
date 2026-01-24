@@ -9,7 +9,14 @@ item:
       tags: "Tags"
       description: "Description"
       created_at: "Créé le"
+      updated_at: "Mis à jour le"
+      deleted_at: "Supprimé le"
+      archived_at: "Archivé le"
       actions: "Actions"
+  actions:
+    restore: "Restaurer"
+  deleted:
+    title: "Corbeille"
   detail:
     title: "Détails de l'élément"
     content: "Contenu"
@@ -33,6 +40,7 @@ item:
     not_found: "Élément introuvable."
     access_denied: "Accès refusé."
   archive:
+    title: "Éléments archivés"
     confirm: "Archiver cet élément ?"
     success: "Élément archivé."
     not_found: "Élément introuvable."

@@ -10,7 +10,7 @@ export interface BadgeConfig {
 export interface TableColumn {
   header: string;
   field: string;
-  type?: 'text' | 'date' | 'template' | 'badge';
+  type?: 'text' | 'date' | 'datetime' | 'template' | 'badge';
   template?: TemplateRef<any>;
   className?: string;
   isMain?: boolean;
