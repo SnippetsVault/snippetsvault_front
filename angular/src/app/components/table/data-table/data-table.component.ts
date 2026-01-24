@@ -1,10 +1,10 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {PaginationWithIconComponent} from '../pagination-with-icon/pagination-with-icon.component';
-import {FormsModule} from '@angular/forms';
-import {TableAction, TableColumn} from '../table.model';
-import {TranslatePipe} from '../../../pipe/translate.pipe';
-import {RouterLink} from '@angular/router';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationWithIconComponent } from '../pagination-with-icon/pagination-with-icon.component';
+import { FormsModule } from '@angular/forms';
+import { TableAction, TableColumn } from '../table.model';
+import { TranslatePipe } from '../../../pipe/translate.pipe';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-data-table',
@@ -59,11 +59,11 @@ export class DataTableComponent {
         const valB = this.getCellValue(b, this.sortKey);
 
         if (typeof valA === 'string' && typeof valB === 'string') {
-           return this.sortOrder === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+          return this.sortOrder === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
         }
 
         if (typeof valA === 'number' && typeof valB === 'number') {
-            return this.sortOrder === 'asc' ? valA - valB : valB - valA;
+          return this.sortOrder === 'asc' ? valA - valB : valB - valA;
         }
 
         return 0;
@@ -86,11 +86,11 @@ export class DataTableComponent {
   }
 
   get currentData() {
-      if (this.data.length > this.itemsPerPage) {
-          return this.filteredAndSortedData.slice(this.startIndex, this.endIndex);
-      }
+    if (this.data.length > this.itemsPerPage) {
+      return this.filteredAndSortedData.slice(this.startIndex, this.endIndex);
+    }
 
-      return this.filteredAndSortedData;
+    return this.filteredAndSortedData;
   }
 
   handlePageChange(page: number) {
@@ -105,7 +105,7 @@ export class DataTableComponent {
       this.sortKey = key;
       this.sortOrder = 'asc';
     }
-    this.sortChange.emit({key: this.sortKey, order: this.sortOrder});
+    this.sortChange.emit({ key: this.sortKey, order: this.sortOrder });
   }
 
   onItemsPerPageChange() {
@@ -123,36 +123,48 @@ export class DataTableComponent {
   }
 
   parseDate(dateString: string): Date | null {
-      if (!dateString) return null;
+    if (!dateString) return null;
 
-      let date = new Date(dateString);
-      if (!isNaN(date.getTime())) return date;
+    let date = new Date(dateString);
+    if (!isNaN(date.getTime())) return date;
 
-      const parts = dateString.split(' ');
-      if (parts.length >= 1) {
-          const dateParts = parts[0].split('/');
-          if (dateParts.length === 3) {
-              const day = parseInt(dateParts[0], 10);
-              const month = parseInt(dateParts[1], 10) - 1;
-              const year = parseInt(dateParts[2], 10);
+    const parts = dateString.split(' ');
+    if (parts.length >= 1) {
+      const dateParts = parts[0].split('/');
+      if (dateParts.length === 3) {
+        const day = parseInt(dateParts[0], 10);
+        const month = parseInt(dateParts[1], 10) - 1;
+        const year = parseInt(dateParts[2], 10);
 
-              let hours = 0, minutes = 0, seconds = 0;
-              if (parts.length > 1) {
-                  const timeParts = parts[1].split(':');
-                  if (timeParts.length >= 2) {
-                      hours = parseInt(timeParts[0], 10);
-                      minutes = parseInt(timeParts[1], 10);
-                      if (timeParts.length > 2) {
-                          seconds = parseInt(timeParts[2], 10);
-                      }
-                  }
-              }
-
-              date = new Date(year, month, day, hours, minutes, seconds);
-              if (!isNaN(date.getTime())) return date;
+        let hours = 0, minutes = 0, seconds = 0;
+        if (parts.length > 1) {
+          const timeParts = parts[1].split(':');
+          if (timeParts.length >= 2) {
+            hours = parseInt(timeParts[0], 10);
+            minutes = parseInt(timeParts[1], 10);
+            if (timeParts.length > 2) {
+              seconds = parseInt(timeParts[2], 10);
+            }
           }
-      }
+        }
 
-      return null;
+        date = new Date(year, month, day, hours, minutes, seconds);
+        if (!isNaN(date.getTime())) return date;
+      }
+    }
+
+    return null;
+  }
+
+  getBadgeClasses(color: string): string {
+    const colorClasses: Record<string, string> = {
+      'green': 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
+      'yellow': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
+      'red': 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
+      'blue': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
+      'gray': 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300',
+      'purple': 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300'
+    };
+    return colorClasses[color] || colorClasses['gray'];
   }
 }

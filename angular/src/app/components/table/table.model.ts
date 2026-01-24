@@ -1,12 +1,21 @@
-import {TemplateRef} from '@angular/core';
+import { TemplateRef } from '@angular/core';
+
+export interface BadgeConfig {
+  [key: string]: {
+    label: string;
+    color: 'green' | 'yellow' | 'red' | 'blue' | 'gray' | 'purple';
+  };
+}
 
 export interface TableColumn {
   header: string;
   field: string;
-  type?: 'text' | 'date' | 'template';
+  type?: 'text' | 'date' | 'template' | 'badge';
   template?: TemplateRef<any>;
   className?: string;
   isMain?: boolean;
+  translationPrefix?: string;
+  badgeConfig?: BadgeConfig;
 }
 
 export interface TableAction {

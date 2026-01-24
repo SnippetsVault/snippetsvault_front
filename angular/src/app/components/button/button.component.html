@@ -1,15 +1,9 @@
-<button
-  [attr.type]="buttonType"
-  [disabled]="disabled"
-  (click)="onClick($event)"
-  [ngClass]="buttonClasses"
-  [class.aspect-square]="responsive && (startIcon || endIcon)"
-  [class.!px-0]="responsive && (startIcon || endIcon)"
->
+<button [attr.type]="buttonType" [disabled]="disabled" (click)="onClick($event)"
+  [ngClass]="[buttonClasses, responsive && (startIcon || endIcon) ? 'max-lg:aspect-square max-lg:!px-0' : '']">
   @if (startIcon) {
-    <span class="flex items-center">
-      <i class="mdi mdi-18px" [ngClass]="startIcon"></i>
-    </span>
+  <span class="flex items-center">
+    <i class="mdi mdi-18px" [ngClass]="startIcon"></i>
+  </span>
   }
 
   <div class="items-center justify-center gap-2" [ngClass]="{
@@ -20,20 +14,20 @@
   </div>
 
   @if (status === 'success') {
-    <span class="flex items-center text-white leading-none">
-      <i class="mdi mdi-18px mdi-check-circle-outline"></i>
-    </span>
+  <span class="flex items-center text-white leading-none">
+    <i class="mdi mdi-18px mdi-check-circle-outline"></i>
+  </span>
   }
 
   @if (status === 'error') {
-    <span class="flex items-center text-white leading-none">
-      <i class="mdi mdi-18px mdi-close-circle-outline"></i>
-    </span>
+  <span class="flex items-center text-white leading-none">
+    <i class="mdi mdi-18px mdi-close-circle-outline"></i>
+  </span>
   }
 
   @if (endIcon) {
-    <span class="flex items-center">
-      <i class="mdi mdi-18px" [ngClass]="endIcon"></i>
-    </span>
+  <span class="flex items-center">
+    <i class="mdi mdi-18px" [ngClass]="endIcon"></i>
+  </span>
   }
 </button>

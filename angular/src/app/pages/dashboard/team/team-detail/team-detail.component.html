@@ -2,7 +2,8 @@
 <div>
     <div class="flex items-center justify-between mb-8">
         <div class="grow">
-            <a routerLink="/dashboard/teams" class="flex items-center text-sm text-gray-500 hover:text-gray-700 mb-4">
+            <a (click)="goBackToTeams()"
+                class="flex items-center text-sm text-gray-500 hover:text-gray-700 mb-4 cursor-pointer">
                 <i class="mdi mdi-arrow-left mr-2"></i>
                 {{ 'team.detail.back_to_teams' | translate }}
             </a>
@@ -43,34 +44,18 @@
             </div>
         </div>
 
-        <div class="flex items-center space-x-4">
-            <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-cog-outline'" [responsive]="true"
-                [variant]="'outline'" type="button">
-                {{ 'team.detail.configure' | translate }}
-            </app-button>
-            <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-account-plus'" [responsive]="true"
-                type="button">
-                {{ 'team.detail.invite' | translate }}
-            </app-button>
-        </div>
+        <div class="flex items-center space-x-4"></div>
     </div>
 
-    <!-- Members Table -->
+    <div class="mb-12">
+        <app-dashboard-vaults-section [vaults]="team.vaults" [teamId]="team.id">
+        </app-dashboard-vaults-section>
+    </div>
+
     <div class="mb-8">
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-            {{ 'team.detail.members' | translate }}
-        </h2>
-        <app-data-table [data]="team.members" [columns]="memberColumns" [totalItems]="team.members.length"
-            [isLoading]="loading"></app-data-table>
-
-        <ng-template #memberActionsTemplate let-item>
-            <div class="flex items-center justify-end">
-                <button class="text-gray-500 hover:text-gray-700 mr-3"><i class="mdi mdi-pencil text-lg"></i></button>
-                <button class="text-red-500 hover:text-red-700"><i class="mdi mdi-delete text-lg"></i></button>
-            </div>
-        </ng-template>
+        <app-dashboard-team-members-section [members]="team.members">
+        </app-dashboard-team-members-section>
     </div>
-
 
 </div>
 }

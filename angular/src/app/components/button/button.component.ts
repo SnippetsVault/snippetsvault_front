@@ -1,5 +1,5 @@
-import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 export type ButtonStatus = 'success' | 'error' | null;
 
@@ -15,7 +15,7 @@ export type ButtonStatus = 'success' | 'error' | null;
 export class ButtonComponent {
 
   @Input() size: 'sm' | 'md' = 'md';
-  @Input() variant: 'primary' | 'outline' = 'primary';
+  @Input() variant: 'primary' | 'outline' | 'danger' = 'primary';
   @Input() disabled = false;
   @Input() buttonType: 'button' | 'submit' | 'reset' = 'button';
   @Input() className = '';
@@ -28,14 +28,15 @@ export class ButtonComponent {
 
   get sizeClasses(): string {
     return this.size === 'sm'
-      ? 'px-4 py-3 text-sm'
-      : 'px-5 py-3.5 text-sm inline-flex items-center justify-center';
+      ? 'px-4 py-3 text-sm whitespace-nowrap'
+      : 'px-5 py-3.5 text-sm inline-flex items-center justify-center whitespace-nowrap';
   }
 
   get variantClasses(): string {
-    return this.variant === 'primary'
-      ? 'btn-custom-primary'
-      : 'btn-custom-secondary';
+    if (this.variant === 'primary') return 'btn-custom-primary';
+    if (this.variant === 'outline') return 'btn-custom-secondary';
+    if (this.variant === 'danger') return 'btn-custom-danger';
+    return 'btn-custom-primary';
   }
 
   get statusClass(): string {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '../../pipe/translate.pipe';
@@ -9,6 +9,8 @@ import { Subscription } from 'rxjs';
 import { DataTableComponent } from '../../components/table/data-table/data-table.component';
 import { TableAction, TableColumn } from '../../components/table/table.model';
 import { TimeAgoPipe } from '../../pipe/time-ago.pipe';
+import { TeamService } from '../../services/team.service';
+import { TeamVault } from '../../models/team.model';
 
 @Component({
   selector: 'app-dashboard-vaults-section',
@@ -16,55 +18,113 @@ import { TimeAgoPipe } from '../../pipe/time-ago.pipe';
   imports: [CommonModule, TranslatePipe, ButtonComponent, DataTableComponent, TimeAgoPipe],
   templateUrl: './dashboard-vaults-section.component.html'
 })
-export class DashboardVaultsSectionComponent implements OnInit, OnDestroy {
+export class DashboardVaultsSectionComponent implements OnInit, OnDestroy, OnChanges {
   @ViewChild('vaultNameTemplate', { static: true }) vaultNameTemplate!: TemplateRef<any>;
   @ViewChild('vaultDescriptionTemplate', { static: true }) vaultDescriptionTemplate!: TemplateRef<any>;
   @ViewChild('vaultElementsTemplate', { static: true }) vaultElementsTemplate!: TemplateRef<any>;
   @ViewChild('vaultUpdatedTemplate', { static: true }) vaultUpdatedTemplate!: TemplateRef<any>;
+  @ViewChild('vaultActionsTemplate', { static: true }) vaultActionsTemplate!: TemplateRef<any>;
 
   personalVaults: DashboardVaultOverview[] = [];
   vaultColumns: TableColumn[] = [];
   vaultActions: TableAction[] = [];
   isLoading = true;
   viewMode: 'cards' | 'list' = 'cards';
+  @Input() teamId: string | null = null;
+  @Input() vaults: TeamVault[] | null = null;
   @Output() createVault = new EventEmitter<void>();
 
   private subscription?: Subscription;
   private loadingSubscription?: Subscription;
-  private teamId: string | null = null;
 
   constructor(
     private dashboardService: DashboardService,
+    private teamService: TeamService,
     private router: Router,
     private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
     this.route.parent?.params.subscribe(params => {
-      this.teamId = params['id'] || null;
+      if (!this.teamId) {
+        this.teamId = params['id'] || null;
+      }
       this.updateVaultActions();
+      this.loadVaults();
     });
 
     this.vaultColumns = [
       { header: 'dashboard.personal.vaults.columns.name', field: 'name', type: 'template', template: this.vaultNameTemplate, isMain: true },
       { header: 'dashboard.personal.vaults.columns.description', field: 'description', type: 'template', template: this.vaultDescriptionTemplate },
       { header: 'dashboard.personal.vaults.columns.elements', field: 'count', type: 'template', template: this.vaultElementsTemplate },
-      { header: 'dashboard.personal.vaults.columns.updated', field: 'updatedAt', type: 'template', template: this.vaultUpdatedTemplate }
+      { header: 'dashboard.personal.vaults.columns.updated', field: 'updatedAt', type: 'template', template: this.vaultUpdatedTemplate },
+      { header: 'vault.list.columns.actions', field: 'actions', type: 'template', template: this.vaultActionsTemplate }
     ];
+
     this.updateVaultActions();
-    this.subscription = this.dashboardService.personalVaults$.subscribe(vaults => {
-      this.personalVaults = vaults;
-    });
-    this.loadingSubscription = this.dashboardService.isPersonalVaultsLoading$.subscribe(isLoading => {
-      this.isLoading = isLoading;
-    });
-    this.dashboardService.loadPersonalVaults();
+    this.loadVaults();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['teamId'] || changes['vaults']) {
+      this.updateVaultActions();
+      this.loadVaults();
+    }
+  }
+
+  private loadVaults(): void {
+    if (this.vaults) {
+      this.personalVaults = this.vaults.map(v => this.mapTeamVaultToOverview(v));
+      this.isLoading = false;
+      return;
+    }
+
+    if (this.teamId) {
+      this.isLoading = true;
+      this.teamService.getTeamVaults(this.teamId).subscribe({
+        next: (vaults) => {
+          this.personalVaults = vaults.map(v => this.mapTeamVaultToOverview(v));
+          this.isLoading = false;
+        },
+        error: () => {
+          this.isLoading = false;
+        }
+      });
+      return;
+    }
+
+    if (!this.subscription) {
+      this.subscription = this.dashboardService.personalVaults$.subscribe(vaults => {
+        if (!this.teamId && !this.vaults) {
+          this.personalVaults = vaults;
+        }
+      });
+      this.loadingSubscription = this.dashboardService.isPersonalVaultsLoading$.subscribe(isLoading => {
+        if (!this.teamId && !this.vaults) {
+          this.isLoading = isLoading;
+        }
+      });
+      this.dashboardService.loadPersonalVaults();
+    } else {
+      this.dashboardService.loadPersonalVaults();
+    }
+  }
+
+  private mapTeamVaultToOverview(vault: TeamVault): DashboardVaultOverview {
+    return {
+      id: vault.id,
+      name: vault.name,
+      description: null,
+      count: 0,
+      icon: 'mdi-safe',
+      color: 'blue',
+      isDefault: vault.isDefault || false,
+      updatedAt: vault.updatedAt
+    };
   }
 
   private updateVaultActions(): void {
-    this.vaultActions = [
-      { label: 'dashboard.view.open', icon: 'mdi mdi-open-in-new', link: (row) => this.getVaultRoute(row.id) }
-    ];
+    this.vaultActions = [];
   }
 
   private getVaultRoute(vaultId: string): string[] {

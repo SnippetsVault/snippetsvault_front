@@ -15,6 +15,7 @@ team:
     no_description: "Aucune description"
     owner: "Propriétaire"
     members: "Membres"
+    members_subtitle: "Gérez les membres de votre équipe et leurs permissions."
     vaults: "Coffres"
     empty_vaults: "Aucun coffre associé."
     invite: "Inviter des membres"
@@ -33,6 +34,13 @@ team:
       created_at: "Créé le"
       updated_at: "Mis à jour le"
       actions: "Actions"
+    roles:
+      owner: "Propriétaire"
+      admin: "Administrateur"
+      member: "Membre"
+    status:
+      pending: "En attente"
+      active: "Actif"
   form:
     titlePlaceholder: "Ex: Équipe Frontend"
     descriptionPlaceholder: "Ex: Développeurs frontend..."
@@ -66,3 +74,6 @@ team:
     success: "Équipe restaurée."
     not_found: "Équipe archivée introuvable."
     access_denied: "Accès refusé."
+  settings:
+    title: "Paramètres de l'équipe"
+    coming_soon: "Paramètres bientôt disponibles."

@@ -15,6 +15,7 @@ team:
     no_description: "No description"
     owner: "Owner"
     members: "Members"
+    members_subtitle: "Manage your team members and their permissions."
     vaults: "Vaults"
     empty_vaults: "No associated vaults."
     invite: "Invite Members"
@@ -33,6 +34,13 @@ team:
       created_at: "Created At"
       updated_at: "Updated At"
       actions: "Actions"
+    roles:
+      owner: "Owner"
+      admin: "Admin"
+      member: "Member"
+    status:
+      pending: "Pending"
+      active: "Active"
   form:
     titlePlaceholder: "Ex: Frontend Team"
     descriptionPlaceholder: "Ex: Frontend developers..."
@@ -66,3 +74,6 @@ team:
     success: "Team restored."
     not_found: "Archived team not found."
     access_denied: "Access denied."
+  settings:
+    title: "Team Settings"
+    coming_soon: "Settings coming soon."
