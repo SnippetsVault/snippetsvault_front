@@ -7,13 +7,10 @@
       </p>
     </div>
 
-    <app-form-layout
-      [formGroup]="teamForm"
-      [formObject]="teamFormObject"
-      [isSubmitting]="isCreatingTeam"
-      [submitError]="submitError"
-      [submitStatus]="submitStatus"
-      (submitted)="submitTeamForm()"
-    />
+    <app-icon-picker [selectedIcon]="selectedIcon" [selectedColor]="selectedColor" [type]="'team'"
+      (iconChange)="onIconChange($event)" (colorChange)="onColorChange($event)" />
+
+    <app-form-layout [formGroup]="teamForm" [formObject]="teamFormObject" [isSubmitting]="isCreatingTeam"
+      [submitError]="submitError" [submitStatus]="submitStatus" (submitted)="submitTeamForm()" />
   </div>
 </app-modal>

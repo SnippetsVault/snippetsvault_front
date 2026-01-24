@@ -4,17 +4,21 @@
     <app-button (click)="openCreateModal()" variant="primary">{{ 'team.list.create' | translate }}</app-button>
   </div>
 
-  <app-data-table
-    [data]="teams"
-    [columns]="columns"
-    [actions]="actions"
-    [totalItems]="teams.length"
-    [isLoading]="isLoading"
-  ></app-data-table>
+  <app-data-table [data]="teams" [columns]="columns" [actions]="actions" [totalItems]="teams.length"
+    [isLoading]="isLoading"></app-data-table>
 </div>
 
-<app-team-create-modal
-  [isOpen]="isCreateModalOpen"
-  (close)="closeCreateModal()"
-  (created)="handleCreated()"
-></app-team-create-modal>
+<app-team-create-modal [isOpen]="isCreateModalOpen" (close)="closeCreateModal()"
+  (created)="handleCreated()"></app-team-create-modal>
+
+<ng-template #nameTemplate let-team>
+  <div class="flex items-center">
+    <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center mr-3"
+      [ngStyle]="getIconBgStyle(team.color)">
+      <i class="mdi {{ team.icon || 'mdi-account-group-outline' }} text-xl"></i>
+    </div>
+    <div>
+      <div class="text-sm font-medium text-gray-900 dark:text-white">{{ team.name }}</div>
+    </div>
+  </div>
+</ng-template>

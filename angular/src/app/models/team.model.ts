@@ -2,6 +2,8 @@ export interface TeamSummary {
   id: string;
   name: string;
   description: string | null;
+  icon?: string;
+  color?: string;
   members: number;
   createdAt: string;
   updatedAt: string;
@@ -17,6 +19,8 @@ export interface TeamDetail {
   id: string;
   name: string;
   description: string | null;
+  icon?: string;
+  color?: string;
   owner: TeamOwner;
   members: TeamMember[];
   vaults: TeamVault[];
@@ -43,6 +47,8 @@ export interface TeamVault {
 export interface CreateTeamPayload {
   name: string;
   description?: string | null;
+  icon?: string;
+  color?: string;
 }
 
 export interface InviteMemberPayload {

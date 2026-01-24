@@ -33,6 +33,7 @@ export interface DashboardVaultOverview {
 export interface DashboardTeamOverview {
   id: string;
   name: string;
+  icon: string;
   role: string;
   updatedAt: string;
   description: string | null;

@@ -7,8 +7,8 @@
       </p>
     </div>
 
-    <app-icon-picker [selectedIcon]="selectedIcon" [selectedColor]="selectedColor" (iconChange)="onIconChange($event)"
-      (colorChange)="onColorChange($event)" />
+    <app-icon-picker [selectedIcon]="selectedIcon" [selectedColor]="selectedColor" [type]="'vault'"
+      (iconChange)="onIconChange($event)" (colorChange)="onColorChange($event)" />
 
     <app-form-layout [formGroup]="vaultForm" [formObject]="vaultFormObject" [isSubmitting]="isCreatingVault"
       [submitError]="submitError" [submitStatus]="submitStatus" (submitted)="submitVaultForm()" />

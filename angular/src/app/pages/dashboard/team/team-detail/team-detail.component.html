@@ -9,8 +9,9 @@
             </a>
 
             <div class="flex items-start justify-start">
-                <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center mr-4">
-                    <i class="mdi mdi-account-group text-4xl text-purple-500"></i>
+                <div class="w-16 h-16 rounded-lg flex items-center justify-center mr-4"
+                    [ngStyle]="getIconBgStyle(team.color)">
+                    <i class="mdi {{ team.icon || 'mdi-account-group-outline' }} text-4xl"></i>
                 </div>
                 <div>
                     <h1 class="text-3xl font-bold text-gray-900 dark:text-white">

@@ -1,16 +1,17 @@
-import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
-import {ReactiveFormsModule, FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {ModalComponent} from '../../components/modal/modal.component';
-import {TranslationService} from '../../services/translation.service';
-import {TeamService} from '../../services/team.service';
-import {FormErrorService} from '../../services/form-error.service';
-import {CreateTeamPayload} from '../../models/team.model';
-import {finalize} from 'rxjs';
-import {FormLayoutComponent} from '../../layouts/form-layout/form-layout.component';
-import {FormField, FormObject} from '../../models/form.model';
-import {FormSubmitStatus} from '../../services/response.service';
-import {TranslatePipe} from '../../pipe/translate.pipe';
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ModalComponent } from '../../components/modal/modal.component';
+import { TranslationService } from '../../services/translation.service';
+import { TeamService } from '../../services/team.service';
+import { FormErrorService } from '../../services/form-error.service';
+import { CreateTeamPayload } from '../../models/team.model';
+import { finalize } from 'rxjs';
+import { FormLayoutComponent } from '../../layouts/form-layout/form-layout.component';
+import { FormField, FormObject } from '../../models/form.model';
+import { FormSubmitStatus } from '../../services/response.service';
+import { TranslatePipe } from '../../pipe/translate.pipe';
+import { IconPickerComponent } from '../../components/icon-picker/icon-picker.component';
 
 @Component({
   selector: 'app-team-create-modal',
@@ -21,6 +22,7 @@ import {TranslatePipe} from '../../pipe/translate.pipe';
     ReactiveFormsModule,
     FormLayoutComponent,
     TranslatePipe,
+    IconPickerComponent,
   ],
   templateUrl: './team-create-modal.component.html',
 })
@@ -35,6 +37,11 @@ export class TeamCreateModalComponent implements OnChanges {
   submitError: string | null = null;
   submitStatus: FormSubmitStatus | null = null;
 
+  defaultIcon = 'mdi-account-group-outline';
+  defaultColor = 'blue';
+  selectedIcon = 'mdi-account-group-outline';
+  selectedColor = 'blue';
+
   constructor(
     private formBuilder: FormBuilder,
     private translationService: TranslationService,
@@ -44,6 +51,8 @@ export class TeamCreateModalComponent implements OnChanges {
     this.teamForm = this.formBuilder.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       description: [''],
+      icon: [this.defaultIcon],
+      color: [this.defaultColor],
     });
   }
 
@@ -58,16 +67,28 @@ export class TeamCreateModalComponent implements OnChanges {
     this.close.emit();
   }
 
+  onIconChange(icon: string): void {
+    this.selectedIcon = icon;
+    this.teamForm.get('icon')?.setValue(icon);
+  }
+
+  onColorChange(color: string): void {
+    this.selectedColor = color;
+    this.teamForm.get('color')?.setValue(color);
+  }
+
   submitTeamForm() {
     if (this.teamForm.invalid) {
       this.teamForm.markAllAsTouched();
       return;
     }
 
-    const {name, description} = this.teamForm.value;
+    const { name, description, icon, color } = this.teamForm.value;
     const payload: CreateTeamPayload = {
       name,
       description: description || undefined,
+      icon: icon || this.defaultIcon,
+      color: color || this.defaultColor,
     };
 
     this.isCreatingTeam = true;
@@ -99,7 +120,11 @@ export class TeamCreateModalComponent implements OnChanges {
     this.teamForm.reset({
       name: '',
       description: '',
+      icon: this.defaultIcon,
+      color: this.defaultColor,
     });
+    this.selectedIcon = this.defaultIcon;
+    this.selectedColor = this.defaultColor;
     this.submitError = null;
     this.submitStatus = null;
   }

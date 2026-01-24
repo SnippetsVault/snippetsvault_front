@@ -171,8 +171,12 @@ export const VAULT_COLORS: ColorOption[] = [
   { name: 'orange', value: 'orange', hex: '#F97316' },
   { name: 'red', value: 'red', hex: '#EF4444' },
   { name: 'rose', value: 'rose', hex: '#F43F5E' },
-  { name: 'pink', value: 'pink', hex: '#EC4899' },
   { name: 'purple', value: 'purple', hex: '#A855F7' },
+];
+
+export const TEAM_ICONS: IconOption[] = [
+  { name: 'team', icon: 'mdi-account-group-outline' },
+  ...VAULT_ICONS.filter(i => i.icon !== 'mdi-account-group-outline')
 ];
 
 @Component({
@@ -184,6 +188,7 @@ export const VAULT_COLORS: ColorOption[] = [
 export class IconPickerComponent {
   @Input() selectedIcon: string = 'mdi-safe-square-outline';
   @Input() selectedColor: string = 'blue';
+  @Input() type: 'vault' | 'team' = 'vault';
   @Output() iconChange = new EventEmitter<string>();
   @Output() colorChange = new EventEmitter<string>();
 
@@ -192,6 +197,14 @@ export class IconPickerComponent {
   isDropdownOpen = false;
 
   constructor(private elementRef: ElementRef) { }
+
+  ngOnChanges(): void {
+    if (this.type === 'team') {
+      this.icons = TEAM_ICONS;
+    } else {
+      this.icons = VAULT_ICONS;
+    }
+  }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event): void {
@@ -208,6 +221,7 @@ export class IconPickerComponent {
   selectIcon(icon: string): void {
     this.selectedIcon = icon;
     this.iconChange.emit(icon);
+    this.isDropdownOpen = false;
   }
 
   selectColor(color: string): void {

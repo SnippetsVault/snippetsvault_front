@@ -9,6 +9,7 @@ import { Subscription } from 'rxjs';
 import { DataTableComponent } from '../../components/table/data-table/data-table.component';
 import { TableAction, TableColumn } from '../../components/table/table.model';
 import { TimeAgoPipe } from '../../pipe/time-ago.pipe';
+import { VAULT_COLORS } from '../../components/icon-picker/icon-picker.component';
 
 @Component({
   selector: 'app-dashboard-teams-section',
@@ -75,4 +76,12 @@ export class DashboardTeamsSectionComponent implements OnInit, OnDestroy {
     this.dashboardService.loadTeams(true);
   }
 
+  getIconBgStyle(colorName: string | undefined): { [key: string]: string } {
+    const color = VAULT_COLORS.find(c => c.value === (colorName || 'blue'));
+    const hex = color?.hex || '#3B82F6';
+    return {
+      'background-color': `${hex}20`,
+      'color': hex
+    };
+  }
 }

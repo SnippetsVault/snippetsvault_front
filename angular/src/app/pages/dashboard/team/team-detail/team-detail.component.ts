@@ -9,6 +9,7 @@ import { WorkspaceService } from '../../../../services/workspace.service';
 import { DashboardTeamMembersSectionComponent } from '../../../../sections/dashboard-team-members-section/dashboard-team-members-section.component';
 import { DashboardVaultsSectionComponent } from '../../../../sections/dashboard-vaults-section/dashboard-vaults-section.component';
 import { VaultCreateModalComponent } from '../../../../modals/vault-create-modal/vault-create-modal.component';
+import { VAULT_COLORS } from '../../../../components/icon-picker/icon-picker.component';
 
 @Component({
   selector: 'app-team-detail',
@@ -49,13 +50,22 @@ export class TeamDetailComponent implements OnInit {
     }
   }
 
-  getOwnerDisplayName(): string {
-    if (!this.team?.owner) return '';
+  getOwnerDisplayName(): string | null {
+    if (!this.team?.owner) return null;
     const { firstName, lastName, email } = this.team.owner;
-    if (firstName || lastName) {
-      return `${firstName || ''} ${lastName || ''}`.trim();
+    if (firstName && lastName) {
+      return `${firstName} ${lastName}`;
     }
     return email;
+  }
+
+  getIconBgStyle(colorName: string | undefined): { [key: string]: string } {
+    const color = VAULT_COLORS.find(c => c.value === (colorName || 'blue'));
+    const hex = color?.hex || '#3B82F6';
+    return {
+      'background-color': `${hex}20`,
+      'color': hex
+    };
   }
 
   goBackToTeams(): void {
