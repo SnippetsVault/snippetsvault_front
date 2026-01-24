@@ -12,6 +12,7 @@ import { FormLayoutComponent } from '../../layouts/form-layout/form-layout.compo
 import { FormField, FormObject } from '../../models/form.model';
 import { FormSubmitStatus } from '../../services/response.service';
 import { TranslatePipe } from '../../pipe/translate.pipe';
+import { IconPickerComponent } from '../../components/icon-picker/icon-picker.component';
 
 @Component({
   selector: 'app-vault-create-modal',
@@ -22,6 +23,7 @@ import { TranslatePipe } from '../../pipe/translate.pipe';
     ReactiveFormsModule,
     FormLayoutComponent,
     TranslatePipe,
+    IconPickerComponent,
   ],
   templateUrl: './vault-create-modal.component.html',
 })
@@ -37,6 +39,11 @@ export class VaultCreateModalComponent implements OnChanges {
   submitError: string | null = null;
   submitStatus: FormSubmitStatus | null = null;
 
+  defaultIcon = 'mdi-safe-square-outline';
+  defaultColor = 'blue';
+  selectedIcon = 'mdi-safe-square-outline';
+  selectedColor = 'blue';
+
   constructor(
     private formBuilder: FormBuilder,
     private translationService: TranslationService,
@@ -47,6 +54,8 @@ export class VaultCreateModalComponent implements OnChanges {
     this.vaultForm = this.formBuilder.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       description: [''],
+      icon: [this.defaultIcon],
+      color: [this.defaultColor],
     });
   }
 
@@ -61,17 +70,29 @@ export class VaultCreateModalComponent implements OnChanges {
     this.close.emit();
   }
 
+  onIconChange(icon: string): void {
+    this.selectedIcon = icon;
+    this.vaultForm.get('icon')?.setValue(icon);
+  }
+
+  onColorChange(color: string): void {
+    this.selectedColor = color;
+    this.vaultForm.get('color')?.setValue(color);
+  }
+
   submitVaultForm() {
     if (this.vaultForm.invalid) {
       this.vaultForm.markAllAsTouched();
       return;
     }
 
-    const { name, description } = this.vaultForm.value;
+    const { name, description, icon, color } = this.vaultForm.value;
     const payload: CreateVaultPayload = {
       name,
       description: description || undefined,
       teamId: this.defaultTeamId,
+      icon: icon || this.defaultIcon,
+      color: color || this.defaultColor,
     };
 
     this.isCreatingVault = true;
@@ -103,7 +124,11 @@ export class VaultCreateModalComponent implements OnChanges {
     this.vaultForm.reset({
       name: '',
       description: '',
+      icon: this.defaultIcon,
+      color: this.defaultColor,
     });
+    this.selectedIcon = this.defaultIcon;
+    this.selectedColor = this.defaultColor;
     this.submitError = null;
     this.submitStatus = null;
   }
@@ -151,3 +176,4 @@ export class VaultCreateModalComponent implements OnChanges {
     };
   }
 }
+

@@ -50,6 +50,10 @@ vault:
       failed: "Please check the fields."
     team_not_found: "Team not found."
     access_denied: "Access denied."
+  icon_picker:
+    icon_label: "Icon"
+    color_label: "Color"
+    change_icon: "Change icon"
   update:
     title: "Edit Vault"
     not_found: "Vault not found."

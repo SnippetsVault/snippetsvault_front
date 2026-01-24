@@ -1,5 +1,5 @@
-import {CommonModule} from '@angular/common';
-import {Component, ElementRef, EventEmitter, HostListener, Input, Output} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-modal',
@@ -40,9 +40,7 @@ export class ModalComponent {
     }
   }
 
-  onContentClick(event: MouseEvent) {
-    event.stopPropagation();
-  }
+  onContentClick(event: MouseEvent) { }
 
   @HostListener('document:keydown.escape', ['$event'])
   onEscape(event: KeyboardEvent) {

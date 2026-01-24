@@ -1,0 +1,65 @@
+<div class="flex flex-col items-center gap-2 relative">
+    <!-- Preview Icon with Button -->
+    <div class="flex flex-col items-center gap-2">
+        <div [ngStyle]="getPreviewBgStyle()" class="flex items-center justify-center w-16 h-16 rounded-2xl">
+            <span class="mdi {{ selectedIcon }} mdi-36px"></span>
+        </div>
+
+        <button type="button" (click)="toggleDropdown($event)"
+            class="flex items-center gap-1 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+            <span>{{ 'vault.icon_picker.change_icon' | translate }}</span>
+            <span class="mdi mdi-chevron-down mdi-18px transition-transform duration-200"
+                [class.rotate-180]="isDropdownOpen"></span>
+        </button>
+    </div>
+
+    <!-- Dropdown -->
+    @if (isDropdownOpen) {
+    <div
+        class="absolute top-30 left-1/2 -translate-x-1/2 z-50 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 p-4">
+        <!-- Color Picker -->
+        <div class="mb-4">
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wide">
+                {{ 'vault.icon_picker.color_label' | translate }}
+            </label>
+            <div class="grid grid-cols-7 gap-2">
+                @for (color of colors; track color.value) {
+                <button type="button" [ngStyle]="getColorButtonStyle(color.hex)"
+                    class="w-8 h-8 rounded-full cursor-pointer transition-all duration-200 flex items-center justify-center hover:scale-110"
+                    [class.ring-2]="isColorSelected(color.value)" [class.ring-offset-2]="isColorSelected(color.value)"
+                    [class.ring-gray-900]="isColorSelected(color.value)"
+                    [class.dark:ring-white]="isColorSelected(color.value)" (click)="selectColor(color.value)"
+                    [attr.aria-label]="color.name">
+                    @if (isColorSelected(color.value)) {
+                    <span class="mdi mdi-check text-white mdi-18px"></span>
+                    }
+                </button>
+                }
+            </div>
+        </div>
+
+        <!-- Icon Grid -->
+        <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wide">
+                {{ 'vault.icon_picker.icon_label' | translate }}
+            </label>
+            <div class="grid grid-cols-7 gap-1.5 max-h-48 overflow-y-auto">
+                @for (iconOption of icons; track iconOption.icon) {
+                <button type="button"
+                    class="flex items-center justify-center w-9 h-9 rounded-lg cursor-pointer transition-all duration-200 outline-none"
+                    [ngStyle]="isIconSelected(iconOption.icon) ? getIconBgStyle() : {}"
+                    [class.bg-gray-100]="!isIconSelected(iconOption.icon)"
+                    [class.dark:bg-gray-700]="!isIconSelected(iconOption.icon)"
+                    [class.text-gray-500]="!isIconSelected(iconOption.icon)"
+                    [class.dark:text-gray-400]="!isIconSelected(iconOption.icon)"
+                    [class.hover:bg-gray-200]="!isIconSelected(iconOption.icon)"
+                    [class.dark:hover:bg-gray-600]="!isIconSelected(iconOption.icon)"
+                    (click)="selectIcon(iconOption.icon)" [attr.aria-label]="iconOption.name">
+                    <span class="mdi {{ iconOption.icon }} mdi-20px"></span>
+                </button>
+                }
+            </div>
+        </div>
+    </div>
+    }
+</div>

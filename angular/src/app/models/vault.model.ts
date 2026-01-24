@@ -1,10 +1,12 @@
-import {Tag} from './item.model';
+import { Tag } from './item.model';
 
 export interface VaultSummary {
   id: string;
   name: string;
   description: string | null;
   members: number;
+  icon?: string;
+  color?: string;
   createdAt: string;
   updatedAt: string;
   isDefault?: boolean;
@@ -17,6 +19,8 @@ export interface VaultDetail {
   description: string | null;
   members: VaultMember[];
   items: VaultItem[];
+  icon?: string;
+  color?: string;
   createdAt: string;
   isDefault: boolean;
   updatedAt: string;
@@ -37,4 +41,7 @@ export interface CreateVaultPayload {
   name: string;
   description?: string | null;
   teamId?: string | null;
+  icon?: string;
+  color?: string;
 }
+

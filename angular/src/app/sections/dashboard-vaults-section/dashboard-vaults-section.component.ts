@@ -116,8 +116,8 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy, OnCha
       name: vault.name,
       description: null,
       count: 0,
-      icon: 'mdi-safe',
-      color: 'blue',
+      icon: vault.icon || 'mdi-safe-square-outline',
+      color: vault.color || 'blue',
       isDefault: vault.isDefault || false,
       updatedAt: vault.updatedAt
     };
@@ -154,5 +154,25 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy, OnCha
 
   openVault(vaultId: string): void {
     this.router.navigate(this.getVaultRoute(vaultId));
+  }
+
+  getVaultColorClass(color: string): string {
+    const colorMap: { [key: string]: string } = {
+      'blue': 'bg-blue-500/10 text-blue-400',
+      'sky': 'bg-sky-500/10 text-sky-400',
+      'cyan': 'bg-cyan-500/10 text-cyan-400',
+      'teal': 'bg-teal-500/10 text-teal-400',
+      'emerald': 'bg-emerald-500/10 text-emerald-400',
+      'green': 'bg-green-500/10 text-green-400',
+      'lime': 'bg-lime-500/10 text-lime-400',
+      'yellow': 'bg-yellow-500/10 text-yellow-400',
+      'amber': 'bg-amber-500/10 text-amber-400',
+      'orange': 'bg-orange-500/10 text-orange-400',
+      'red': 'bg-red-500/10 text-red-400',
+      'rose': 'bg-rose-500/10 text-rose-400',
+      'pink': 'bg-pink-500/10 text-pink-400',
+      'purple': 'bg-purple-500/10 text-purple-400'
+    };
+    return colorMap[color] || 'bg-blue-500/10 text-blue-400';
   }
 }

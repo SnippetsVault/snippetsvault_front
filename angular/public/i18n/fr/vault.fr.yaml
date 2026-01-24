@@ -50,6 +50,10 @@ vault:
       failed: "Veuillez vérifier les champs."
     team_not_found: "Équipe introuvable."
     access_denied: "Accès refusé."
+  icon_picker:
+    icon_label: "Icône"
+    color_label: "Couleur"
+    change_icon: "Modifier l'icône"
   update:
     title: "Modifier le coffre"
     not_found: "Coffre introuvable."

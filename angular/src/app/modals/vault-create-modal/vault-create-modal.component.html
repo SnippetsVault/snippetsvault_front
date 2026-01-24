@@ -7,13 +7,10 @@
       </p>
     </div>
 
-    <app-form-layout
-      [formGroup]="vaultForm"
-      [formObject]="vaultFormObject"
-      [isSubmitting]="isCreatingVault"
-      [submitError]="submitError"
-      [submitStatus]="submitStatus"
-      (submitted)="submitVaultForm()"
-    />
+    <app-icon-picker [selectedIcon]="selectedIcon" [selectedColor]="selectedColor" (iconChange)="onIconChange($event)"
+      (colorChange)="onColorChange($event)" />
+
+    <app-form-layout [formGroup]="vaultForm" [formObject]="vaultFormObject" [isSubmitting]="isCreatingVault"
+      [submitError]="submitError" [submitStatus]="submitStatus" (submitted)="submitVaultForm()" />
   </div>
 </app-modal>

@@ -33,6 +33,8 @@ export interface TeamMember {
 export interface TeamVault {
   id: string;
   name: string;
+  icon?: string;
+  color?: string;
   createdAt: string;
   updatedAt: string;
   isDefault?: boolean;
