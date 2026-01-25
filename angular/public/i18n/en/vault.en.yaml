@@ -37,7 +37,9 @@ vault:
     Snippet: "Snippet"
   form:
     title: "Vault Name"
+    name: "Vault Name"
     titlePlaceholder: "Ex: Personal Projects"
+    namePlaceholder: "Ex: Personal Projects"
     description: "Description"
     descriptionPlaceholder: "Ex: My development projects..."
     submit: "Create Vault"
@@ -54,6 +56,9 @@ vault:
     icon_label: "Icon"
     color_label: "Color"
     change_icon: "Change icon"
+  edit:
+    title: "Edit Vault"
+    subtitle: "Edit vault information."
   update:
     title: "Edit Vault"
     not_found: "Vault not found."

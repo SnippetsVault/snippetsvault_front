@@ -8,8 +8,8 @@
       </a>
 
       <div class="flex items-start justify-start">
-        <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center mr-4">
-          <i class="mdi mdi-react text-4xl text-blue-500"></i>
+        <div class="w-16 h-16 rounded-lg flex items-center justify-center mr-4" [ngStyle]="getIconBgStyle(vault.color)">
+          <i class="mdi {{ vault.icon || 'mdi-safe-square-outline' }} text-4xl"></i>
         </div>
         <div>
           <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
@@ -38,10 +38,12 @@
     </div>
 
     <div class="flex items-center space-x-4">
+      @if (!vault.isDefault) {
       <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-cog-outline'" [responsive]="true"
-        [variant]="'outline'" type="button">
+        [variant]="'outline'" type="button" (click)="openEditModal()">
         {{ 'vault.detail.configure' | translate }}
       </app-button>
+      }
       <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-plus'" [responsive]="true" type="button">
         {{ 'vault.detail.new_item' | translate }}
       </app-button>
@@ -59,4 +61,7 @@
     </ng-template>
   </div>
 </div>
+
+<app-vault-edit-modal [isOpen]="isEditModalOpen" [vault]="vault" (close)="closeEditModal()"
+  (updated)="handleVaultUpdated()"></app-vault-edit-modal>
 }

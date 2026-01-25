@@ -75,4 +75,5 @@ team:
     access_denied: "Accès refusé."
   settings:
     title: "Paramètres de l'équipe"
-    coming_soon: "Paramètres bientôt disponibles."
+    subtitle: "Gérez les informations générales de l'équipe."
+    icon_color: "Icône & Couleur"

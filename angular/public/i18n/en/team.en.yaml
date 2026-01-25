@@ -75,4 +75,5 @@ team:
     access_denied: "Access denied."
   settings:
     title: "Team Settings"
-    coming_soon: "Settings coming soon."
+    subtitle: "Manage general team information."
+    icon_color: "Icon & Color"

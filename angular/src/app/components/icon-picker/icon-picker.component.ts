@@ -221,7 +221,6 @@ export class IconPickerComponent {
   selectIcon(icon: string): void {
     this.selectedIcon = icon;
     this.iconChange.emit(icon);
-    this.isDropdownOpen = false;
   }
 
   selectColor(color: string): void {

@@ -37,7 +37,9 @@ vault:
     Snippet: "Snippet"
   form:
     title: "Nom du coffre"
+    name: "Nom du coffre"
     titlePlaceholder: "Ex: Projets personnels"
+    namePlaceholder: "Ex: Projets personnels"
     description: "Description"
     descriptionPlaceholder: "Ex: Mes projets de développement..."
     submit: "Créer le coffre"
@@ -54,6 +56,9 @@ vault:
     icon_label: "Icône"
     color_label: "Couleur"
     change_icon: "Modifier l'icône"
+  edit:
+    title: "Modifier le coffre"
+    subtitle: "Modifiez les informations de ce coffre."
   update:
     title: "Modifier le coffre"
     not_found: "Coffre introuvable."

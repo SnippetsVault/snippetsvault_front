@@ -10,6 +10,8 @@ import { VaultService } from '../../../../services/vault.service';
 import { TranslatePipe } from '../../../../pipe/translate.pipe';
 import { TimeAgoPipe } from '../../../../pipe/time-ago.pipe';
 import { TranslationService } from '../../../../services/translation.service';
+import { VaultEditModalComponent } from '../../../../modals/vault-edit-modal/vault-edit-modal.component';
+import { VAULT_COLORS } from '../../../../components/icon-picker/icon-picker.component';
 
 export type VaultItemType = 'Variable' | 'Secret' | 'File' | 'Snippet';
 
@@ -32,7 +34,8 @@ export interface VaultItem {
     ReactiveFormsModule,
     DataTableComponent,
     TranslatePipe,
-    TimeAgoPipe
+    TimeAgoPipe,
+    VaultEditModalComponent
   ],
   templateUrl: './vault-detail.component.html',
 })
@@ -41,6 +44,7 @@ export class VaultDetailComponent implements OnInit {
 
   vault: VaultDetail | null = null;
   isLoading = false;
+  isEditModalOpen = false;
   columns: TableColumn[] = [];
 
 
@@ -82,5 +86,33 @@ export class VaultDetailComponent implements OnInit {
       return this.translationService.translate('vault.detail.access_private');
     }
     return this.translationService.translate('vault.detail.access_shared', { count: memberCount });
+  }
+
+  openEditModal(): void {
+    this.isEditModalOpen = true;
+  }
+
+  closeEditModal(): void {
+    this.isEditModalOpen = false;
+  }
+
+  handleVaultUpdated(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.vaultService.getVault(id).subscribe({
+        next: (vault) => {
+          this.vault = vault;
+        }
+      });
+    }
+  }
+
+  getIconBgStyle(colorName: string | undefined): { [key: string]: string } {
+    const color = VAULT_COLORS.find(c => c.value === (colorName || 'blue'));
+    const hex = color?.hex || '#3B82F6';
+    return {
+      'background-color': `${hex}20`,
+      'color': hex
+    };
   }
 }
