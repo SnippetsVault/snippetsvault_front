@@ -171,6 +171,7 @@ export class DashboardVaultsSectionComponent implements OnInit, OnDestroy, OnCha
       'red': 'bg-red-500/10 text-red-400',
       'rose': 'bg-rose-500/10 text-rose-400',
       'pink': 'bg-pink-500/10 text-pink-400',
+      'indigo': 'bg-indigo-500/10 text-indigo-400',
       'purple': 'bg-purple-500/10 text-purple-400'
     };
     return colorMap[color] || 'bg-blue-500/10 text-blue-400';

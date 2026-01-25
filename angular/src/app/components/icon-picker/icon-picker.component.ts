@@ -172,11 +172,12 @@ export const VAULT_COLORS: ColorOption[] = [
   { name: 'red', value: 'red', hex: '#EF4444' },
   { name: 'rose', value: 'rose', hex: '#F43F5E' },
   { name: 'purple', value: 'purple', hex: '#A855F7' },
+  { name: 'indigo', value: 'indigo', hex: '#6366F1' },
 ];
 
 export const TEAM_ICONS: IconOption[] = [
   { name: 'team', icon: 'mdi-account-group-outline' },
-  ...VAULT_ICONS.filter(i => i.icon !== 'mdi-account-group-outline')
+  ...VAULT_ICONS.filter(i => i.icon !== 'mdi-safe-square-outline')
 ];
 
 @Component({
