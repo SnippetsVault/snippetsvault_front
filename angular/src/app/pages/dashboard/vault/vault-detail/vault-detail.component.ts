@@ -11,6 +11,7 @@ import { TranslatePipe } from '../../../../pipe/translate.pipe';
 import { TimeAgoPipe } from '../../../../pipe/time-ago.pipe';
 import { TranslationService } from '../../../../services/translation.service';
 import { VaultEditModalComponent } from '../../../../modals/vault-edit-modal/vault-edit-modal.component';
+import { ItemCreateModalComponent } from '../../../../modals/item-create-modal/item-create-modal.component';
 import { VAULT_COLORS } from '../../../../components/icon-picker/icon-picker.component';
 
 export type VaultItemType = 'Variable' | 'Secret' | 'File' | 'Snippet';
@@ -35,7 +36,8 @@ export interface VaultItem {
     DataTableComponent,
     TranslatePipe,
     TimeAgoPipe,
-    VaultEditModalComponent
+    VaultEditModalComponent,
+    ItemCreateModalComponent
   ],
   templateUrl: './vault-detail.component.html',
 })
@@ -45,6 +47,7 @@ export class VaultDetailComponent implements OnInit {
   vault: VaultDetail | null = null;
   isLoading = false;
   isEditModalOpen = false;
+  isCreateModalOpen = false;
   columns: TableColumn[] = [];
 
 
@@ -56,8 +59,21 @@ export class VaultDetailComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.loadVault();
+
+    this.columns = [
+      { header: this.translationService.translate('vault.detail.columns.key'), field: 'key', type: 'text' },
+      { header: this.translationService.translate('vault.detail.columns.value'), field: 'value', type: 'text' },
+      { header: this.translationService.translate('vault.detail.columns.type'), field: 'type', type: 'text' },
+      { header: this.translationService.translate('vault.detail.columns.last_modified'), field: 'lastModified', type: 'date' },
+      { header: this.translationService.translate('vault.detail.columns.actions'), field: 'actions', type: 'template', template: this.actionsTemplate }
+    ];
+  }
+
+  loadVault(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
+      this.isLoading = true;
       this.vaultService.getVault(id).subscribe({
         next: (vault) => {
           this.vault = vault;
@@ -69,14 +85,6 @@ export class VaultDetailComponent implements OnInit {
         }
       });
     }
-
-    this.columns = [
-      { header: this.translationService.translate('vault.detail.columns.key'), field: 'key', type: 'text' },
-      { header: this.translationService.translate('vault.detail.columns.value'), field: 'value', type: 'text' },
-      { header: this.translationService.translate('vault.detail.columns.type'), field: 'type', type: 'text' },
-      { header: this.translationService.translate('vault.detail.columns.last_modified'), field: 'lastModified', type: 'date' },
-      { header: this.translationService.translate('vault.detail.columns.actions'), field: 'actions', type: 'template', template: this.actionsTemplate }
-    ];
   }
 
   getAccessLabel(): string {
@@ -96,15 +104,21 @@ export class VaultDetailComponent implements OnInit {
     this.isEditModalOpen = false;
   }
 
+  openCreateModal(): void {
+    this.isCreateModalOpen = true;
+  }
+
+  closeCreateModal(): void {
+    this.isCreateModalOpen = false;
+  }
+
+  onItemCreated(): void {
+    this.closeCreateModal();
+    this.loadVault();
+  }
+
   handleVaultUpdated(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.vaultService.getVault(id).subscribe({
-        next: (vault) => {
-          this.vault = vault;
-        }
-      });
-    }
+    this.loadVault();
   }
 
   getIconBgStyle(colorName: string | undefined): { [key: string]: string } {

@@ -4,6 +4,7 @@ export interface ItemSummary {
   content: string;
   description: string | null;
   type: string;
+  language?: string | null;
   tags: Tag[];
   createdAt: string;
   updatedAt: string;
@@ -15,6 +16,7 @@ export interface ItemDetail {
   content: string;
   description: string | null;
   type: string;
+  language?: string | null;
   tags: Tag[];
   vault?: string;
   createdAt: string;
@@ -31,6 +33,7 @@ export interface CreateItemPayload {
   content: string;
   description?: string | null;
   type: string;
+  language?: string | null;
   vaultId?: string;
   tags?: string[];
 }

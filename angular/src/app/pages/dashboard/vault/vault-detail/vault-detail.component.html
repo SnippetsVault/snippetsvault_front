@@ -44,7 +44,8 @@
         {{ 'vault.detail.configure' | translate }}
       </app-button>
       }
-      <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-plus'" [responsive]="true" type="button">
+      <app-button [className]="'lg:min-w-[150px] h-11'" [startIcon]="'mdi-plus'" [responsive]="true" type="button"
+        (click)="openCreateModal()">
         {{ 'vault.detail.new_item' | translate }}
       </app-button>
     </div>
@@ -64,4 +65,6 @@
 
 <app-vault-edit-modal [isOpen]="isEditModalOpen" [vault]="vault" (close)="closeEditModal()"
   (updated)="handleVaultUpdated()"></app-vault-edit-modal>
+<app-item-create-modal [isOpen]="isCreateModalOpen" [vaultId]="vault.id" (close)="closeCreateModal()"
+  (created)="onItemCreated()"></app-item-create-modal>
 }
