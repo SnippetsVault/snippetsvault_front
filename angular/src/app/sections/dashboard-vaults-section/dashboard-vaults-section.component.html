@@ -47,8 +47,8 @@
     }
     } @else {
     @for (vault of personalVaults; track vault.id) {
-    <div
-      class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900 md:p-6 max-h-[250px] cursor-pointer"
+    <div class="rounded-2xl bg-white p-5 dark:bg-gray-900 md:p-6 max-h-[250px] cursor-pointer ring-1 ring-gray-200
+    dark:ring-gray-700 hover:ring-2 hover:ring-primary! transition-all duration-300"
       (click)="openVault(vault.id)">
       <div class="flex justify-between items-start mb-8">
         <div [ngClass]="getVaultColorClass(vault.color)" class="flex items-center justify-center w-12 h-12 rounded-xl">

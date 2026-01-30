@@ -55,8 +55,9 @@
     }
     } @else {
     @for (team of teamsList; track team.id) {
-    <div (click)="navigateToTeam(team.id)"
-      class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900 md:p-6 max-h-[300px] cursor-pointer hover:border-primary dark:hover:border-primary transition-colors">
+    <div (click)="navigateToTeam(team.id)" class="rounded-2xl bg-white p-5 dark:bg-gray-900 md:p-6 max-h-[300px]
+    cursor-pointer ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-2 hover:ring-primary! transition-all
+    duration-300">
       <div class="flex justify-between items-start mb-8">
         <div [ngStyle]="getIconBgStyle(team.color)" class="flex items-center justify-center w-12 h-12 rounded-xl">
           <span class="mdi {{ team.icon || 'mdi-account-group-outline' }} text-[24px]"></span>

@@ -25,7 +25,7 @@
     @for (type of uiItemTypes; track type.value) {
       <button type="button"
               (click)="onTypeSelect(type.value)"
-              class="flex flex-col items-center gap-2 p-4 rounded-xl transition-all duration-200 ring-inset"
+              class="flex flex-col items-center gap-2 p-4 rounded-xl transition-all duration-300 ring-inset"
               [class.ring-2]="selectedType === type.value || (selectedType === 'SECRET' && type.value === 'VARIABLE')"
               [class.ring-primary]="selectedType === type.value || (selectedType === 'SECRET' && type.value === 'VARIABLE')"
               [class.ring-1]="!(selectedType === type.value || (selectedType === 'SECRET' && type.value === 'VARIABLE'))"
