@@ -52,7 +52,7 @@
             <dd class="mt-2 flex flex-wrap gap-2">
               @for (provider of account.providers ?? []; track provider) {
                 <span
-                  class="px-3 py-1 text-xs font-medium rounded-full bg-brand-500 text-white">
+                  class="px-3 py-1 text-xs font-medium rounded-full bg-primary text-white">
                   {{ providerLabel(provider) }}
                 </span>
               }
@@ -505,7 +505,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button"
-                    class="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 dark:border-brand-800 dark:text-brand-100 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 disabled:opacity-60"
+                    class="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 dark:border-brand-800 dark:text-brand-100 dark:bg-primary/10 dark:hover:bg-primary/20 disabled:opacity-60"
                     [disabled]="!canRenewBackup() || loadingAction === 'backup'"
                     (click)="renewBackupCodes()">
               <i class="mdi mdi-reload mdi-18px"></i>

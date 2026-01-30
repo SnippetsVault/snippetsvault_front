@@ -56,7 +56,7 @@
     } @else {
     @for (team of teamsList; track team.id) {
     <div (click)="navigateToTeam(team.id)"
-      class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900 md:p-6 max-h-[300px] cursor-pointer hover:border-brand-500 dark:hover:border-brand-500 transition-colors">
+      class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900 md:p-6 max-h-[300px] cursor-pointer hover:border-primary dark:hover:border-primary transition-colors">
       <div class="flex justify-between items-start mb-8">
         <div [ngStyle]="getIconBgStyle(team.color)" class="flex items-center justify-center w-12 h-12 rounded-xl">
           <span class="mdi {{ team.icon || 'mdi-account-group-outline' }} text-[24px]"></span>
@@ -134,7 +134,7 @@
   <ng-template #teamActionsTemplate let-team>
     <div class="flex items-center justify-end gap-3">
       <button type="button" (click)="navigateToTeam(team.id)"
-        class="bg-brand-500 text-white rounded-lg text-sm inline-flex items-center justify-center aspect-square !h-[35px] !w-[35px] !p-0">
+        class="bg-primary text-white rounded-lg text-sm inline-flex items-center justify-center aspect-square !h-[35px] !w-[35px] !p-0">
         <i class="mdi mdi-18px mdi-pencil-outline"></i>
       </button>
     </div>

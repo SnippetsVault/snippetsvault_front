@@ -23,7 +23,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
           [ngClass]="
             'mr-2 flex h-4 w-4 items-center justify-center rounded-full border ' +
             (checked
-              ? 'border-brand-500 bg-brand-500'
+              ? 'border-primary bg-primary'
               : 'bg-transparent border-gray-300 dark:border-gray-700')
           "
         >

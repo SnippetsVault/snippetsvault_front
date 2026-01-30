@@ -55,7 +55,7 @@ export class SwitchComponent {
     if (this.color === 'blue') {
       return {
         background: this.isChecked
-          ? 'bg-brand-500'
+          ? 'bg-primary'
           : 'bg-gray-200 dark:bg-white/10',
         knob: this.isChecked
           ? 'translate-x-full bg-white'

@@ -37,6 +37,10 @@
   --text-theme-xs: 12px;
   --text-theme-xs--line-height: 18px;
 
+  --color-primary: var(--color-brand-500);
+  --bg-primary: var(--color-brand-500);
+  --border-primary: var(--color-brand-500);
+
   --color-current: currentColor;
   --color-transparent: transparent;
   --color-white: #ffffff;

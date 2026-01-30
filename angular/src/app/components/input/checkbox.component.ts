@@ -13,7 +13,7 @@ import {booleanAttribute, Component, EventEmitter, Input, Output} from '@angular
         <input
           [id]="id"
           type="checkbox"
-          class="w-5 h-5 appearance-none cursor-pointer rounded-md border checked:border-transparent checked:bg-brand-500 transition-colors disabled:opacity-60"
+          class="w-5 h-5 appearance-none cursor-pointer rounded-md border checked:border-transparent checked:bg-primary transition-colors disabled:opacity-60"
           [ngClass]="checkboxStateClasses"
           [checked]="checked"
           (change)="onChange($event)"

@@ -16,9 +16,9 @@
       <li>
         <button
           (click)="handlePageChange(page)"
-          class="px-4 py-2 flex w-10 items-center justify-center h-10 rounded-lg text-sm font-medium hover:bg-blue-500/8 hover:text-brand-500 dark:hover:text-brand-500"
+          class="px-4 py-2 flex w-10 items-center justify-center h-10 rounded-lg text-sm font-medium hover:bg-blue-500/8 hover:text-primary dark:hover:text-primary"
           [ngClass]="{
-              'bg-brand-500 text-white': currentPage === page,
+              'bg-primary text-white': currentPage === page,
               'text-gray-700 dark:text-gray-400': currentPage !== page
             }"
         >
