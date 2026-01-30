@@ -69,7 +69,7 @@ export class ItemCreateModalComponent implements OnInit, OnChanges, AfterViewIni
       name: ['', [CustomValidators.required]],
       content: ['', [CustomValidators.required]],
       description: [''],
-      type: ['VARIABLE', [CustomValidators.required]],
+      itemType: [null, [CustomValidators.required]],
       language: ['javascript'],
       vaultId: [null, [CustomValidators.required]],
       isSecret: [false],
@@ -82,18 +82,18 @@ export class ItemCreateModalComponent implements OnInit, OnChanges, AfterViewIni
       this.vaults = vaults;
     });
 
-    this.form.get('type')?.valueChanges.subscribe(type => {
-      this.updateFormForType(type);
+    this.form.get('itemType')?.valueChanges.subscribe(itemType => {
+      this.updateFormForType(itemType);
     });
 
     this.form.get('isSecret')?.valueChanges.subscribe(isSecret => {
-      const currentType = this.form.get('type')?.value;
+      const currentType = this.form.get('itemType')?.value;
       if (currentType === 'VARIABLE' || currentType === 'SECRET') {
-        this.form.get('type')?.setValue(isSecret ? 'SECRET' : 'VARIABLE', { emitEvent: false });
+        this.form.get('itemType')?.setValue(isSecret ? 'SECRET' : 'VARIABLE', { emitEvent: false });
       }
     });
 
-    this.updateFormForType(this.form.get('type')?.value);
+    this.updateFormForType(this.form.get('itemType')?.value);
   }
 
   ngAfterViewInit() {
@@ -150,13 +150,14 @@ export class ItemCreateModalComponent implements OnInit, OnChanges, AfterViewIni
         rows: 3
       },
       {
-        name: 'type',
+        name: 'itemType',
         label: 'item.form.item_type',
         type: 'custom',
         stepIndex: 0,
         template: this.typeSelectorTpl,
         required: true,
-        value: this.form.get('type')?.value,
+        value: this.form.get('itemType')?.value,
+        error: this.shouldShowError('itemType'),
         hint: this.fieldError('itemType'),
         classes: 'w-full'
       },
@@ -264,7 +265,7 @@ export class ItemCreateModalComponent implements OnInit, OnChanges, AfterViewIni
   }
 
   get selectedType(): string {
-    return this.form.get('type')?.value || 'VARIABLE';
+    return this.form.get('itemType')?.value || null;
   }
 
   get isCodeType(): boolean {
@@ -307,7 +308,7 @@ export class ItemCreateModalComponent implements OnInit, OnChanges, AfterViewIni
     if (typeValue === 'VARIABLE' && currentIsSecret) {
       typeValue = 'SECRET';
     }
-    this.form.get('type')?.setValue(typeValue);
+    this.form.get('itemType')?.setValue(typeValue);
   }
 
   onSubmit(): void {
@@ -372,7 +373,7 @@ export class ItemCreateModalComponent implements OnInit, OnChanges, AfterViewIni
       name: '',
       content: '',
       description: '',
-      type: 'TEXT',
+      itemType: null,
       vaultId: null
     });
     this.error = null;
