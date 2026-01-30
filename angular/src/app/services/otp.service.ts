@@ -6,6 +6,7 @@ import {FormErrorService} from './form-error.service';
 import {RecaptchaService} from './recaptcha.service';
 import {FormSubmitStatus, ResponseService} from './response.service';
 import {FORM_ERROR_KEYS} from '../models/form.model';
+import {CustomValidators} from '../validators/custom-validators';
 
 export type OtpMode = 'code' | 'backup';
 
@@ -62,7 +63,7 @@ export class OtpController {
     private callbacks: OtpControllerCallbacks,
   ) {
     this.otpForm = this.deps.fb.group({
-      code: ['', [Validators.required, Validators.minLength(6)]],
+      code: ['', [CustomValidators.required, Validators.minLength(6)]],
       backup_code: ['', []],
     });
     this.otpErrorMessage$ = this.deps.responseService.formError$(this.otpFormErrorKey);
@@ -88,11 +89,11 @@ export class OtpController {
   switchOtpMode(mode: OtpMode) {
     this.otpMode = mode;
     if (mode === 'backup') {
-      this.otpForm.get('backup_code')?.setValidators([Validators.required, Validators.minLength(6)]);
+      this.otpForm.get('backup_code')?.setValidators([CustomValidators.required, Validators.minLength(6)]);
       this.otpForm.get('code')?.clearValidators();
       this.otpForm.get('code')?.reset('');
     } else {
-      this.otpForm.get('code')?.setValidators([Validators.required, Validators.minLength(6)]);
+      this.otpForm.get('code')?.setValidators([CustomValidators.required, Validators.minLength(6)]);
       this.otpForm.get('backup_code')?.clearValidators();
       this.otpForm.get('backup_code')?.reset('');
     }

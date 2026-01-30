@@ -18,6 +18,7 @@ import {RecaptchaService} from '../../../services/recaptcha.service';
 import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
 import {FormObject, FormField, FORM_ERROR_KEYS} from '../../../models/form.model';
 import {Observable} from 'rxjs';
+import {CustomValidators} from '../../../validators/custom-validators';
 
 @Component({
   selector: 'app-sign-up',
@@ -56,11 +57,11 @@ export class SignUpComponent implements AfterViewInit {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
-      firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
-      lastName: ['', [Validators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
-      email: ['', [Validators.required, this.formErrorService.strictEmail()]],
-      password: ['', [Validators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
-      confirmPassword: ['', [Validators.required, Validators.minLength(8)]],
+      firstName: ['', [CustomValidators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
+      lastName: ['', [CustomValidators.required, Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/)]],
+      email: ['', [CustomValidators.required, this.formErrorService.strictEmail()]],
+      password: ['', [CustomValidators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
+      confirmPassword: ['', [CustomValidators.required, Validators.minLength(8)]],
       acceptTerms: [false, Validators.requiredTrue],
     }, {validators: this.formErrorService.matchFields('password', 'confirmPassword')});
   }
@@ -79,8 +80,6 @@ export class SignUpComponent implements AfterViewInit {
         labelLoading: 'auth.signup.submitting',
         labelSuccess: 'auth.signup.cta',
         labelError: 'auth.signup.cta',
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.signUpHeaderTemplate,
     };

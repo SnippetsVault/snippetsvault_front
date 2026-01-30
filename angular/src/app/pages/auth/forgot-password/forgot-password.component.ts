@@ -11,6 +11,7 @@ import {RecaptchaService} from '../../../services/recaptcha.service';
 import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
 import {FormObject, FormField, FORM_ERROR_KEYS} from '../../../models/form.model';
 import {Observable} from 'rxjs';
+import {CustomValidators} from '../../../validators/custom-validators';
 
 @Component({
   selector: 'app-forgot-password',
@@ -46,7 +47,7 @@ export class ForgotPasswordComponent implements AfterViewInit {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
-      email: ['', [Validators.required, this.formErrorService.strictEmail()]],
+      email: ['', [CustomValidators.required, this.formErrorService.strictEmail()]],
     });
   }
 
@@ -64,8 +65,6 @@ export class ForgotPasswordComponent implements AfterViewInit {
         labelLoading: 'auth.forgotPassword.submitting',
         labelSuccess: 'auth.forgotPassword.cta',
         labelError: 'auth.forgotPassword.cta',
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.forgotPasswordHeaderTemplate,
     };

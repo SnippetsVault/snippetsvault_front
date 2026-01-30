@@ -32,6 +32,7 @@ export interface FormField {
   inputClasses?: string;
   rows?: number;
   options?: FormOption[];
+  template?: TemplateRef<any>;
 }
 
 export interface FormSubmit {
@@ -39,8 +40,8 @@ export interface FormSubmit {
   labelLoading?: string;
   labelSuccess: string;
   labelError: string;
-  icon: string;
-  iconPosition: 'start' | 'end';
+  icon?: string;
+  iconPosition?: 'start' | 'end';
   className?: string;
 }
 

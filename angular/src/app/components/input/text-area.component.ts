@@ -7,25 +7,16 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
   selector: 'app-text-area',
   imports: [CommonModule],
   template: `
-    <div class="relative">
-      <textarea
-        [id]="id"
-        [placeholder]="placeholder"
-        [rows]="rows"
-        [value]="value"
-        (input)="onInput($event)"
-        (blur)="onTouched()"
-        [disabled]="disabled"
-        [ngClass]="textareaClasses"
-      ></textarea>
-      @if (hint) {
-        <p
-          class="mt-2 text-sm"
-          [ngClass]="error ? 'text-error-500' : 'text-gray-500 dark:text-gray-400'">
-          {{ hint }}
-        </p>
-      }
-    </div>
+    <textarea
+      [id]="id"
+      [placeholder]="placeholder"
+      [rows]="rows"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onTouched()"
+      [disabled]="disabled"
+      [ngClass]="textareaClasses"
+    ></textarea>
   `,
   styles: ``,
   providers: [
@@ -49,8 +40,10 @@ export class TextAreaComponent implements ControlValueAccessor {
 
   @Output() valueChange = new EventEmitter<string>();
 
-  onChange: any = () => {};
-  onTouched: any = () => {};
+  onChange: any = () => {
+  };
+  onTouched: any = () => {
+  };
 
   writeValue(value: any): void {
     this.value = value;
@@ -76,11 +69,11 @@ export class TextAreaComponent implements ControlValueAccessor {
   }
 
   get textareaClasses(): string {
-    let base = `w-full rounded-lg border px-4 py-2.5 text-sm shadow-theme-xs placeholder:text-gray-400 focus:outline-hidden ${this.className} `;
+    let base = `flex w-full rounded-lg border px-4 py-2.5 text-sm shadow-theme-xs placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-hidden ${this.className} `;
     if (this.disabled) {
       base += 'bg-gray-100 opacity-50 text-gray-500 border-gray-300 cursor-not-allowed opacity40 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700';
     } else if (this.error) {
-      base += 'bg-transparent border-gray-300 focus:border-error-300 focus:ring-3 focus:ring-error-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:focus:border-error-800';
+      base += 'border-error-500 focus:border-error-300 focus:ring-error-500/20 dark:text-error-400 dark:border-error-500 dark:focus:border-error-800';
     } else {
       base += 'bg-transparent text-gray-900 dark:text-gray-300 text-gray-900 border-gray-300 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:focus:border-brand-800';
     }

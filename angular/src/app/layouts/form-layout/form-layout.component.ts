@@ -1,5 +1,15 @@
 import {CommonModule} from '@angular/common';
-import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, TemplateRef} from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges,
+  TemplateRef
+} from '@angular/core';
 import {FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {SafeHtml, DomSanitizer} from '@angular/platform-browser';
 import {LabelComponent} from '../../components/label/label.component';
@@ -11,6 +21,7 @@ import {FormObject, FormField, FormLayoutContent} from '../../models/form.model'
 import {FormSubmitStatus} from '../../services/response.service';
 import {Subscription} from 'rxjs';
 import {TextAreaComponent} from '../../components/input/text-area.component';
+import {SwitchComponent} from '../../components/input/switch.component';
 
 @Component({
   selector: 'app-form-layout',
@@ -21,6 +32,7 @@ import {TextAreaComponent} from '../../components/input/text-area.component';
     LabelComponent,
     InputFieldComponent,
     CheckboxComponent,
+    SwitchComponent,
     ButtonComponent,
     TranslatePipe,
     TextAreaComponent,
@@ -44,7 +56,8 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
   displayedSubmitError: string | null = null;
   currentStep = 0;
 
-  constructor(private sanitizer: DomSanitizer) {}
+  constructor(private sanitizer: DomSanitizer) {
+  }
 
   ngOnInit() {
     this.setSubmitStatus(null);
@@ -78,6 +91,7 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
 
   onSubmit(event?: Event) {
     event?.preventDefault();
+    this.trimFormValues();
     this.submitted.emit();
   }
 
@@ -306,6 +320,15 @@ export class FormLayoutComponent implements OnInit, OnChanges, OnDestroy {
 
   private shouldResetOnError(): boolean {
     return !!this.formObject.resetOnError;
+  }
+
+  private trimFormValues() {
+    Object.keys(this.formGroup.controls).forEach(key => {
+      const control = this.formGroup.get(key);
+      if (control && typeof control.value === 'string') {
+        control.setValue(control.value.trim());
+      }
+    });
   }
 
   private resetFormControls() {

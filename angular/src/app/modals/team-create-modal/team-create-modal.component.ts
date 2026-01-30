@@ -12,6 +12,7 @@ import { FormField, FormObject } from '../../models/form.model';
 import { FormSubmitStatus } from '../../services/response.service';
 import { TranslatePipe } from '../../pipe/translate.pipe';
 import { IconPickerComponent } from '../../components/icon-picker/icon-picker.component';
+import {CustomValidators} from '../../validators/custom-validators';
 
 @Component({
   selector: 'app-team-create-modal',
@@ -49,7 +50,7 @@ export class TeamCreateModalComponent implements OnChanges {
     private formErrorService: FormErrorService,
   ) {
     this.teamForm = this.formBuilder.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
+      name: ['', [CustomValidators.required, Validators.minLength(3)]],
       description: [''],
       icon: [this.defaultIcon],
       color: [this.defaultColor],
@@ -165,8 +166,6 @@ export class TeamCreateModalComponent implements OnChanges {
         labelLoading: 'common.loading',
         labelSuccess: 'common.success',
         labelError: 'common.error',
-        icon: '',
-        iconPosition: 'end',
         className: 'min-w-[150px] flex items-center justify-center gap-2',
       },
     };

@@ -6,35 +6,20 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
   selector: 'app-input-field',
   imports: [CommonModule],
   template: `
-    <div class="space-y-1">
-      <div class="relative">
-        <input
-          [type]="type"
-          [id]="id"
-          [name]="name"
-          [placeholder]="placeholder"
-          [value]="value"
-          [min]="min"
-          [max]="max"
-          [step]="step"
-          [disabled]="disabled"
-          [ngClass]="inputClasses"
-          (input)="onInput($event)"
-          (blur)="onTouched()"
-        />
-      </div>
-
-      @if (!hideHint && hint) {
-        <p class="mt-1.5 text-xs"
-           [ngClass]="{
-          'text-error-500': error,
-          'text-success-500': success,
-          'text-gray-500': !error && !success
-        }">
-          {{ hint }}
-        </p>
-      }
-    </div>
+    <input
+      [type]="type"
+      [id]="id"
+      [name]="name"
+      [placeholder]="placeholder"
+      [value]="value"
+      [min]="min"
+      [max]="max"
+      [step]="step"
+      [disabled]="disabled"
+      [ngClass]="inputClasses"
+      (input)="onInput($event)"
+      (blur)="onTouched()"
+    />
   `,
   providers: [
     {

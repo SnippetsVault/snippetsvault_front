@@ -23,6 +23,7 @@ import {NgOtpInputComponent, NgOtpInputModule} from 'ng-otp-input';
 import {LabelComponent} from '../../../components/label/label.component';
 import {InputFieldComponent} from '../../../components/input/input-field.component';
 import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
+import {CustomValidators} from '../../../validators/custom-validators';
 
 @Component({
   selector: 'app-sign-in',
@@ -91,8 +92,8 @@ export class SignInComponent implements AfterViewInit {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
-      email: ['', [Validators.required, this.formErrorService.strictEmail()]],
-      password: ['', [Validators.required]],
+      email: ['', [CustomValidators.required, this.formErrorService.strictEmail()]],
+      password: ['', [CustomValidators.required]],
       remember: [false],
     });
   }
@@ -112,8 +113,6 @@ export class SignInComponent implements AfterViewInit {
         labelLoading: 'auth.signin.submitting',
         labelSuccess: 'auth.signin.cta',
         labelError: 'auth.signin.cta',
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.signInHeaderTemplate,
       footerContent: this.signInFooterTemplate,
@@ -141,8 +140,6 @@ export class SignInComponent implements AfterViewInit {
         labelLoading: 'auth.twoStepVerification.submitting',
         labelSuccess: label,
         labelError: label,
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.otpHeaderTemplate,
       resetOnError: true,

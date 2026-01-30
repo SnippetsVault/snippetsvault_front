@@ -11,6 +11,7 @@ import {RecaptchaService} from '../../../services/recaptcha.service';
 import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
 import {FormObject, FormField, FORM_ERROR_KEYS} from '../../../models/form.model';
 import {Observable} from 'rxjs';
+import {CustomValidators} from '../../../validators/custom-validators';
 
 @Component({
   selector: 'app-reset-password',
@@ -50,8 +51,8 @@ export class ResetPasswordComponent implements AfterViewInit {
     this.formErrorMessage$ = this.responseService.formError$(this.formErrorKey);
     this.formStatus$ = this.responseService.formStatus$(this.formErrorKey);
     this.form = this.fb.group({
-      password: ['', [Validators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
-      confirmPassword: ['', [Validators.required, Validators.minLength(8)]],
+      password: ['', [CustomValidators.required, Validators.minLength(8), this.formErrorService.passwordRequirements()]],
+      confirmPassword: ['', [CustomValidators.required, Validators.minLength(8)]],
     }, {validators: this.formErrorService.matchFields('password', 'confirmPassword')});
   }
 
@@ -69,8 +70,6 @@ export class ResetPasswordComponent implements AfterViewInit {
         labelLoading: 'auth.resetPassword.submitting',
         labelSuccess: 'auth.resetPassword.cta',
         labelError: 'auth.resetPassword.cta',
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.resetPasswordHeaderTemplate,
     };

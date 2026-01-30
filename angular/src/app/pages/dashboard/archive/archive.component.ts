@@ -19,7 +19,7 @@ export class ArchiveComponent implements OnInit {
 
   columns: TableColumn[] = [
     { field: 'name', header: 'item.list.columns.name' },
-    { field: 'type', header: 'item.list.columns.type' },
+    { field: 'type', header: 'item.list.columns.item_type' },
     { field: 'updatedAt', header: 'item.list.columns.archived_at', type: 'date' }
   ];
 

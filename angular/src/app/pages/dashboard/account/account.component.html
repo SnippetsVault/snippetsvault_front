@@ -3,7 +3,7 @@
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h1 class="text-2xl font-semibold text-gray-800 dark:text-white">{{ 'account.title' | translate }}</h1>
-        <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.subtitle' | translate }}</p>
+         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.subtitle' | translate }}</p>
       </div>
       <div class="flex items-center gap-3">
         <img [src]="avatarUrl(account)" alt="Avatar utilisateur"
@@ -139,7 +139,7 @@
           />
         } @else {
           <div class="space-y-4">
-            <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.security.createPassword.description' | translate }}</p>
+             <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.security.createPassword.description' | translate }}</p>
             <button type="button"
                     class="btn-custom-primary w-full sm:w-auto"
                     (click)="requestPasswordCreation()"
@@ -198,7 +198,7 @@
           </table>
         </div>
       } @else {
-        <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.connections.empty' | translate }}</p>
+         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.connections.empty' | translate }}</p>
       }
     </div>
   } @else {
@@ -317,7 +317,7 @@
   <div class="space-y-6">
     <div>
       <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.fullName.title' | translate }}</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.modals.fullName.subtitle' | translate }}</p>
+       <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.modals.fullName.subtitle' | translate }}</p>
     </div>
     <app-form-layout
       [formGroup]="fullNameForm"
@@ -334,7 +334,7 @@
   <div class="space-y-6">
     <div>
       <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.email.title' | translate }}</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
+       <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">
         {{ emailChangeStep === 'form' ? ('account.modals.email.subtitle' | translate) : ('account.modals.email.codeSubtitle' | translate) }}
       </p>
     </div>
@@ -378,7 +378,7 @@
     <div class="flex items-center justify-between">
       <div>
         <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.title' | translate }}</h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.auth.manage.subtitle' | translate }}</p>
+         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.auth.manage.subtitle' | translate }}</p>
       </div>
     </div>
 
@@ -544,7 +544,7 @@
     <div class="flex items-center justify-between">
       <div>
         <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.disable.title' | translate }}</h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.auth.manage.disable.desc' | translate }}</p>
+         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.auth.manage.disable.desc' | translate }}</p>
       </div>
     </div>
 

@@ -13,6 +13,7 @@ import { FormField, FormObject } from '../../models/form.model';
 import { FormSubmitStatus } from '../../services/response.service';
 import { TranslatePipe } from '../../pipe/translate.pipe';
 import { IconPickerComponent } from '../../components/icon-picker/icon-picker.component';
+import {CustomValidators} from '../../validators/custom-validators';
 
 @Component({
   selector: 'app-vault-create-modal',
@@ -52,7 +53,7 @@ export class VaultCreateModalComponent implements OnChanges {
     private formErrorService: FormErrorService,
   ) {
     this.vaultForm = this.formBuilder.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
+      name: ['', [CustomValidators.required, Validators.minLength(3)]],
       description: [''],
       icon: [this.defaultIcon],
       color: [this.defaultColor],
@@ -169,8 +170,6 @@ export class VaultCreateModalComponent implements OnChanges {
         labelLoading: 'vault.form.submitting',
         labelSuccess: 'vault.form.submit',
         labelError: 'vault.form.submit',
-        icon: '',
-        iconPosition: 'end',
         className: 'min-w-[150px] flex items-center justify-center gap-2',
       },
     };

@@ -64,7 +64,7 @@ export class VaultDetailComponent implements OnInit {
     this.columns = [
       { header: this.translationService.translate('vault.detail.columns.key'), field: 'key', type: 'text' },
       { header: this.translationService.translate('vault.detail.columns.value'), field: 'value', type: 'text' },
-      { header: this.translationService.translate('vault.detail.columns.type'), field: 'type', type: 'text' },
+      { header: this.translationService.translate('vault.detail.columns.item_type'), field: 'type', type: 'text' },
       { header: this.translationService.translate('vault.detail.columns.last_modified'), field: 'lastModified', type: 'date' },
       { header: this.translationService.translate('vault.detail.columns.actions'), field: 'actions', type: 'template', template: this.actionsTemplate }
     ];

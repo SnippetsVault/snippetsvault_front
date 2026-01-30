@@ -12,7 +12,9 @@
       <div class="flex items-center justify-between">
         <p class="text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
           {{ 'auth.form.step' | translate }}
-          <span class="ml-1 text-sm font-normal text-gray-900 dark:text-white">{{ currentStep + 1 }}/{{ stepCount }}</span>
+          <span class="ml-1 text-sm font-normal text-gray-900 dark:text-white">{{ currentStep + 1 }}/{{
+              stepCount
+            }}</span>
         </p>
         @if (currentStepLabel) {
           <p class="text-xs font-medium text-gray-500 dark:text-gray-400">{{ currentStepLabel | translate }}</p>
@@ -28,131 +30,104 @@
     <div class="flex flex-wrap -mx-2 gap-y-5">
       @for (field of currentStepFields; track field.name) {
         <div [ngClass]="['w-full', 'px-2', field.classes]">
-        @switch (field.type) {
-          @case ('checkbox') {
-            <div [ngClass]="field.wrapperClasses || ''" class="flex flex-col gap-1">
-              <div class="flex items-center gap-3">
-                <app-checkbox
-                  [label]="field.label | translate"
-                  [checked]="checkboxValue(field)"
-                  (checkedChange)="field.valueChange?.($event)"
-                  [disabled]="field.disabled ?? false"
-                  [className]="field.inputClasses || ''"
-                  [error]="field.error || !!field.hint"
-                />
+          @switch (field.type) {
+            @case ('checkbox') {
+              <div [ngClass]="field.wrapperClasses || ''" class="flex flex-col gap-1">
+                <div class="flex items-center gap-3">
+                  <app-checkbox [label]="field.label | translate" [checked]="checkboxValue(field)"
+                                (checkedChange)="field.valueChange?.($event)" [disabled]="field.disabled ?? false"
+                                [className]="field.inputClasses || ''" [error]="field.error || !!field.hint"/>
+                </div>
               </div>
-              @if (field.hint) {
-                <p class="text-xs text-error-500">
-                  {{ field.hint }}
-                </p>
-              }
-            </div>
-          }
-          @case ('textarea') {
-            <div [ngClass]="field.wrapperClasses || ''">
-              <app-label [for]="field.name">
-                {{ field.label | translate }}
-                @if (field.required) {
-                  <span class="text-error-500">*</span>
-                }
-              </app-label>
-              <app-text-area
-                [id]="field.name"
-                [rows]="field.rows || 3"
-                [placeholder]="(field.placeholder ?? '') | translate"
-                [value]="textValue(field)"
-                (valueChange)="field.valueChange?.($event)"
-                [disabled]="field.disabled ?? false"
-                [error]="!!field.error"
-                [hint]="field.hint || ''"
-                [className]="field.inputClasses || ''"
-              />
-            </div>
-          }
-          @case ('select') {
-            <div [ngClass]="field.wrapperClasses || ''">
-              <app-label [for]="field.name">
-                {{ field.label | translate }}
-                @if (field.required) {
-                  <span class="text-error-500">*</span>
-                }
-              </app-label>
-              <div class="relative">
-                <select
-                  [id]="field.name"
-                  [formControlName]="field.name"
-                  class="h-11 w-full rounded-lg border appearance-none px-4 py-2.5 text-sm shadow-theme-xs placeholder:text-gray-400 focus:outline-hidden focus:ring-3 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/30 bg-transparent text-gray-800 border-gray-300 focus:border-brand-300 focus:ring-brand-500/20 dark:border-gray-700 dark:focus:border-brand-800"
-                  [ngClass]="field.inputClasses || ''"
-                >
-                  @for (option of field.options; track option.value) {
-                    <option [value]="option.value">{{ option.label | translate }}</option>
-                  }
-                </select>
-                @if (field.hint) {
-                  <p
-                    class="mt-1.5 text-xs"
-                    [ngClass]="{
-                      'text-error-500': field.error,
-                      'text-gray-500': !field.error
-                    }"
-                  >
-                    {{ field.hint }}
-                  </p>
-                }
+            }
+            @case ('switch') {
+              <div [ngClass]="field.wrapperClasses || ''" class="flex flex-col gap-1">
+                <div class="flex items-center gap-3">
+                  <app-switch [label]="field.label | translate" [defaultChecked]="checkboxValue(field)"
+                              (valueChange)="field.valueChange?.($event)" [disabled]="field.disabled ?? false"/>
+                </div>
               </div>
-            </div>
-          }
-          @default {
-            <div [ngClass]="field.wrapperClasses || ''">
-              <app-label [for]="field.name">
+            }
+            @case ('textarea') {
+              <div [ngClass]="field.wrapperClasses || ''">
+                <app-label [for]="field.name">
                   {{ field.label | translate }}
                   @if (field.required) {
                     <span class="text-error-500">*</span>
                   }
                 </app-label>
-                  <div class="relative">
-                    <app-input-field
-                      [id]="field.name"
-                      [type]="fieldType(field)"
-                      [name]="field.name"
-                      [placeholder]="(field.placeholder ?? '') | translate"
-                      [value]="inputValue(field)"
-                      (valueChange)="field.valueChange?.($event)"
-                      [min]="field.minValue"
-                      [max]="field.maxValue"
-                      [disabled]="field.disabled ?? false"
-                      [error]="field.error"
-                      [hint]="field.hint"
-                      [hideHint]="field.allowPasswordToggle"
-                      [className]="field.inputClasses || ''"
-                    />
-                    @if (field.allowPasswordToggle) {
-                      <button
-                        type="button"
-                        class="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
-                        (click)="toggleFieldVisibility(field)"
-                      >
-                        @if (passwordVisible(field.name)) {
-                          <i class="mdi mdi-eye-off-outline mdi-18px text-gray-500 dark:text-gray-400"></i>
-                        } @else {
-                          <i class="mdi mdi-eye-outline mdi-18px text-gray-500 dark:text-gray-400"></i>
-                        }
-                      </button>
-                    }
-                  </div>
-                  @if (field.allowPasswordToggle && field.hint) {
-                    <p
-                      class="mt-1.5 text-xs"
-                      [ngClass]="{
-                        'text-error-500': field.error,
-                        'text-gray-500': !field.error
-                      }"
-                    >
-                      {{ field.hint }}
-                    </p>
-                  }
+                <app-text-area [id]="field.name" [rows]="field.rows || 3"
+                               [placeholder]="(field.placeholder ?? '') | translate"
+                               [value]="textValue(field)" (valueChange)="field.valueChange?.($event)"
+                               [disabled]="field.disabled ?? false"
+                               [error]="!!field.error" [hint]="field.hint || ''"
+                               [className]="field.inputClasses || ''"/>
               </div>
             }
+            @case ('select') {
+              <div [ngClass]="field.wrapperClasses || ''">
+                <app-label [for]="field.name">
+                  {{ field.label | translate }}
+                  @if (field.required) {
+                    <span class="text-error-500">*</span>
+                  }
+                </app-label>
+                <div class="relative">
+                  <select [id]="field.name" [formControlName]="field.name"
+                          class="h-11 w-full rounded-lg border appearance-none px-4 py-2.5 text-sm shadow-theme-xs placeholder:text-gray-400 focus:outline-hidden focus:ring-3 dark:bg-gray-900 dark:text-white dark:placeholder:text-white/30 bg-transparent text-gray-800 border-gray-300 focus:border-brand-300 focus:ring-brand-500/20 dark:border-gray-700 dark:focus:border-brand-800"
+                          [ngClass]="field.inputClasses || ''">
+                    @for (option of field.options; track option.value) {
+                      <option [value]="option.value">{{ option.label | translate }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+            }
+            @case ('custom') {
+              <div [ngClass]="field.wrapperClasses || ''">
+                <app-label [for]="field.name">
+                  {{ field.label | translate }}
+                  @if (field.required) {
+                    <span class="text-error-500">*</span>
+                  }
+                </app-label>
+                @if (field.template) {
+                  <ng-container *ngTemplateOutlet="field.template; context: {$implicit: field}"></ng-container>
+                }
+              </div>
+            }
+            @default {
+              <div [ngClass]="field.wrapperClasses || ''">
+                <app-label [for]="field.name">
+                  {{ field.label | translate }}
+                  @if (field.required) {
+                    <span class="text-error-500">*</span>
+                  }
+                </app-label>
+                <div class="relative">
+                  <app-input-field [id]="field.name" [type]="fieldType(field)" [name]="field.name"
+                                   [placeholder]="(field.placeholder ?? '') | translate" [value]="inputValue(field)"
+                                   (valueChange)="field.valueChange?.($event)" [min]="field.minValue"
+                                   [max]="field.maxValue"
+                                   [disabled]="field.disabled ?? false" [error]="field.error" [hint]="field.hint"
+                                   [hideHint]="field.allowPasswordToggle" [className]="field.inputClasses || ''"/>
+                  @if (field.allowPasswordToggle) {
+                    <button type="button" class="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+                            (click)="toggleFieldVisibility(field)">
+                      @if (passwordVisible(field.name)) {
+                        <i class="mdi mdi-eye-off-outline mdi-18px text-gray-500 dark:text-gray-400"></i>
+                      } @else {
+                        <i class="mdi mdi-eye-outline mdi-18px text-gray-500 dark:text-gray-400"></i>
+                      }
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          }
+
+          @if (field.error) {
+            <p class="mt-1 text-xs text-error-500">{{ field.hint }}</p>
           }
         </div>
       }
@@ -174,41 +149,30 @@
   @if (isMultiStep) {
     <div class="flex items-center justify-between gap-3 pt-2">
       @if (currentStep > 0) {
-        <button
-          type="button"
-          class="btn-custom-secondary px-4 py-3 text-sm flex items-center justify-center gap-2 !w-[45px]"
-          (click)="previousStep()"
-          aria-label="{{ 'auth.form.back' | translate }}"
-        >
+        <button type="button"
+                class="btn-custom-secondary px-4 py-3 text-sm flex items-center justify-center gap-2 !w-[45px]"
+                (click)="previousStep()" aria-label="{{ 'auth.form.back' | translate }}">
           <i class="mdi mdi-arrow-left text-lg leading-none"></i>
         </button>
       }
       <div class="flex-1 flex justify-end">
         @if (!isLastStep) {
-          <button
-            type="button"
-            class="btn-custom-primary px-4 py-3 text-sm flex items-center justify-center gap-2 w-full"
-            (click)="nextStep()"
-          >
+          <button type="button"
+                  class="btn-custom-primary px-4 py-3 text-sm flex items-center justify-center gap-2 w-full"
+                  (click)="nextStep()">
             {{ 'auth.form.next' | translate }}
           </button>
         } @else {
           <div [ngClass]="buttonContainerClass()">
-            <app-button
-              [className]="buttonClassName()"
-              size="sm"
-              [disabled]="isSubmitting"
-              [status]="currentSubmitStatus"
-              [startIcon]="buttonStartIcon()"
-              [endIcon]="buttonEndIcon()"
-              buttonType="submit"
-            >
+            <app-button [className]="buttonClassName()" size="sm" [disabled]="isSubmitting"
+                        [status]="currentSubmitStatus"
+                        [startIcon]="buttonStartIcon()" [endIcon]="buttonEndIcon()" buttonType="submit">
               @if (isSubmitting) {
                 <span class="mdi mdi-loading mdi-spin mdi-18px text-white"></span>
               }
               <span>
-                {{ buttonLabelKey() | translate }}
-              </span>
+            {{ buttonLabelKey() | translate }}
+          </span>
             </app-button>
           </div>
         }
@@ -218,21 +182,14 @@
 
   @if (!isMultiStep) {
     <div [ngClass]="buttonContainerClass()">
-      <app-button
-        [className]="buttonClassName()"
-        size="sm"
-        [disabled]="isSubmitting"
-        [status]="currentSubmitStatus"
-        [startIcon]="buttonStartIcon()"
-        [endIcon]="buttonEndIcon()"
-        buttonType="submit"
-      >
+      <app-button [className]="buttonClassName()" size="sm" [disabled]="isSubmitting" [status]="currentSubmitStatus"
+                  [startIcon]="buttonStartIcon()" [endIcon]="buttonEndIcon()" buttonType="submit">
         @if (isSubmitting) {
           <span class="mdi mdi-loading mdi-spin mdi-18px text-white"></span>
         }
         <span>
-          {{ buttonLabelKey() | translate }}
-        </span>
+        {{ buttonLabelKey() | translate }}
+      </span>
       </app-button>
     </div>
   }

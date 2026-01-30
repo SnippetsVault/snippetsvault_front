@@ -27,7 +27,7 @@ vault:
     columns:
       key: "Clé / Nom"
       value: "Valeur"
-      type: "Type"
+      item_type: "Type"
       last_modified: "Dernière modif."
       actions: "Actions"
   item_type:

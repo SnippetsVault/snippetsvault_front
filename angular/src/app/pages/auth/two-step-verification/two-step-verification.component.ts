@@ -93,8 +93,6 @@ export class TwoStepVerificationComponent implements AfterViewInit {
         labelLoading: 'auth.twoStepVerification.submitting',
         labelSuccess: label,
         labelError: label,
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.otpHeaderTemplate,
       resetOnError: true,

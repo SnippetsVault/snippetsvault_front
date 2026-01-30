@@ -11,6 +11,7 @@ import { FormField, FormObject } from '../../../../models/form.model';
 import { FormSubmitStatus } from '../../../../services/response.service';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { finalize } from 'rxjs';
+import {CustomValidators} from '../../../../validators/custom-validators';
 
 @Component({
     selector: 'app-team-settings',
@@ -43,7 +44,7 @@ export class TeamSettingsComponent implements OnInit {
         private formErrorService: FormErrorService
     ) {
         this.teamForm = this.formBuilder.group({
-            name: ['', [Validators.required, Validators.minLength(3)]],
+            name: ['', [CustomValidators.required, Validators.minLength(3)]],
             description: [''],
             icon: ['mdi-account-group-outline'],
             color: ['blue'],
@@ -168,8 +169,6 @@ export class TeamSettingsComponent implements OnInit {
                 labelLoading: 'common.loading',
                 labelSuccess: 'common.success',
                 labelError: 'common.error',
-                icon: '',
-                iconPosition: 'end',
                 className: 'min-w-[150px] flex items-center justify-center gap-2',
             },
         };

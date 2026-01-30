@@ -19,7 +19,7 @@ export class DeletedComponent implements OnInit {
 
   columns: TableColumn[] = [
     { field: 'name', header: 'item.list.columns.name' },
-    { field: 'type', header: 'item.list.columns.type' },
+    { field: 'type', header: 'item.list.columns.item_type' },
     { field: 'deletedAt', header: 'item.list.columns.deleted_at', type: 'date' }
   ];
 

@@ -3,7 +3,7 @@
     <div class="flex flex-col items-center gap-4 text-center">
       @if (state === 'loading') {
         <div class="w-14 h-14 rounded-full border-4 border-brand-100 border-t-brand-500 animate-spin"></div>
-        <p class="text-sm text-gray-500 dark:text-gray-400">
+         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">
           {{ 'auth.confirmEmail.loading' | translate }}
         </p>
       } @else if (state === 'success') {

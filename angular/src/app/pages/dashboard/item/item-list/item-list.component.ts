@@ -45,7 +45,7 @@ export class ItemListComponent implements OnInit {
   ngOnInit(): void {
     this.columns = [
       { header: 'item.list.columns.name', field: 'name', isMain: true },
-      { header: 'item.list.columns.type', field: 'type', type: 'template', template: this.typeTemplate },
+      { header: 'item.list.columns.item_type', field: 'type', type: 'template', template: this.typeTemplate },
       { header: 'item.list.columns.tags', field: 'tags', type: 'template', template: this.tagsTemplate },
       { header: 'item.list.columns.created_at', field: 'createdAt', type: 'date' }
     ];

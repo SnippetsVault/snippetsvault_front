@@ -20,6 +20,7 @@ import {TokenStorageService} from '../../../services/token-storage.service';
 import {UserService} from '../../../services/user.service';
 import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
 import {FormErrorService} from '../../../services/form-error.service';
+import {CustomValidators} from '../../../validators/custom-validators';
 
 @Component({
   selector: 'app-account',
@@ -98,27 +99,27 @@ export class AccountComponent {
     this.fullNameFormStatus$ = this.responseService.formStatus$(this.fullNameFormErrorKey);
     this.changeEmailFormStatus$ = this.responseService.formStatus$(this.changeEmailFormErrorKey);
     this.emailForm = this.fb.group({
-      code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+      code: ['', [CustomValidators.required, Validators.pattern(/^\d{6}$/)]],
     });
     this.googleForm = this.fb.group({
-      code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+      code: ['', [CustomValidators.required, Validators.pattern(/^\d{6}$/)]],
     });
     this.disableForm = this.fb.group({
-      password: ['', [Validators.required]],
-      code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+      password: ['', [CustomValidators.required]],
+      code: ['', [CustomValidators.required, Validators.pattern(/^\d{6}$/)]],
     });
     this.passwordForm = this.fb.group({
-      currentPassword: ['', [Validators.required]],
-      newPassword: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/)]],
-      confirmPassword: ['', [Validators.required]],
+      currentPassword: ['', [CustomValidators.required]],
+      newPassword: ['', [CustomValidators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/)]],
+      confirmPassword: ['', [CustomValidators.required]],
     });
     this.fullNameForm = this.fb.group({
-      firstName: ['', [Validators.required, Validators.maxLength(100)]],
-      lastName: ['', [Validators.required, Validators.maxLength(100)]],
+      firstName: ['', [CustomValidators.required, Validators.maxLength(100)]],
+      lastName: ['', [CustomValidators.required, Validators.maxLength(100)]],
     });
     this.emailChangeForm = this.fb.group({
-      newEmail: ['', [Validators.required, this.formErrorService.strictEmail(), this.sameEmailValidator]],
-      code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+      newEmail: ['', [CustomValidators.required, this.formErrorService.strictEmail(), this.sameEmailValidator]],
+      code: ['', [CustomValidators.required, Validators.pattern(/^\d{6}$/)]],
     });
     this.account$ = this.accountService.loadAccount().pipe(
       tap((account) => {
@@ -663,8 +664,6 @@ export class AccountComponent {
         labelLoading: 'account.security.change.submitting',
         labelSuccess: 'account.security.change.submit',
         labelError: 'account.security.change.submit',
-        icon: '',
-        iconPosition: 'end',
         className: 'w-auto inline-flex items-center justify-center gap-2',
       },
     };
@@ -714,8 +713,6 @@ export class AccountComponent {
         labelLoading: 'account.modals.fullName.submitting',
         labelSuccess: 'account.modals.fullName.submit',
         labelError: 'account.modals.fullName.submit',
-        icon: '',
-        iconPosition: 'end',
       },
     };
   }
@@ -759,8 +756,6 @@ export class AccountComponent {
         labelLoading: submitLoading,
         labelSuccess: submitBase,
         labelError: submitBase,
-        icon: '',
-        iconPosition: 'end',
       },
       footerContent: this.emailChangeFooterTpl,
     };
@@ -775,8 +770,6 @@ export class AccountComponent {
         labelLoading: 'account.auth.manage.email.submitting',
         labelSuccess: 'account.auth.manage.email.confirm',
         labelError: 'account.auth.manage.email.confirm',
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.emailOtpHeaderTpl,
       resetOnError: true,
@@ -792,8 +785,6 @@ export class AccountComponent {
         labelLoading: 'account.auth.manage.google.submitting',
         labelSuccess: 'account.auth.manage.google.confirm',
         labelError: 'account.auth.manage.google.confirm',
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: this.googleOtpHeaderTpl,
       resetOnError: true,
@@ -838,8 +829,6 @@ export class AccountComponent {
         labelLoading: submitLoading,
         labelSuccess: submitBase,
         labelError: submitBase,
-        icon: '',
-        iconPosition: 'end',
       },
       headerContent: isCodeStep ? this.disableCodeHeaderTpl : undefined,
       resetOnError: isCodeStep,
