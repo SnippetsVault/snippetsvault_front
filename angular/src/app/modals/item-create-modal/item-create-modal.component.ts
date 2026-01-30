@@ -323,19 +323,21 @@ export class ItemCreateModalComponent implements OnInit, OnChanges, AfterViewIni
 
     const payload: CreateItemPayload = this.form.value;
 
-    this.itemService.createItem(payload)
-      .pipe(finalize(() => this.loading = false))
-      .subscribe({
-        next: () => {
-          this.submitStatus = 'success';
-          this.created.emit();
-          this.handleClose();
-        },
-        error: (err) => {
-          this.submitStatus = 'error';
-          this.error = err.error?.message || 'item.create.validation.failed';
-        }
-      });
+    console.log(payload)
+
+    // this.itemService.createItem(payload)
+    //   .pipe(finalize(() => this.loading = false))
+    //   .subscribe({
+    //     next: () => {
+    //       this.submitStatus = 'success';
+    //       this.created.emit();
+    //       this.handleClose();
+    //     },
+    //     error: (err) => {
+    //       this.submitStatus = 'error';
+    //       this.error = err.error?.message || 'item.create.validation.failed';
+    //     }
+    //   });
   }
 
   shouldShowError(controlName: string): boolean {
