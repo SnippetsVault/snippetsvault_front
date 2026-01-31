@@ -4,6 +4,8 @@ pricing:
   billed_monthly: "Monthly"
   billed_annually: "Annually"
   per_month: "/month"
+  per_month_teams: "/month for 5 members"
+  billing_annual: "Billed annually"
   per_year: "/year"
   per_user_month: "/user /month"
   free_trial: "14-day free trial"
@@ -18,6 +20,7 @@ pricing:
       description: "Perfect for individuals"
       price_monthly: "2.99€"
       price_annual: "29.99€"
+      price_monthly_equivalent: "2.50€"
       features:
         unlimited_items: "Unlimited Snippets"
         personal_vault: "Personal Encrypted Vault"
@@ -27,6 +30,7 @@ pricing:
       description: "For professionals"
       price_monthly: "5.99€"
       price_annual: "59.99€"
+      price_monthly_equivalent: "5.00€"
       features:
         includes_personal: "Everything in Personal, plus:"
         unlimited_vaults: "Unlimited Vaults"
@@ -39,6 +43,7 @@ pricing:
       price_monthly: "9.99€"
       price_monthly_user: "+ 1.99€"
       price_annual: "99.99€"
+      price_monthly_equivalent: "8.33€"
       price_annual_user: "+ 19.99€"
       features:
         includes_professional: "Everything in Professional, plus:"

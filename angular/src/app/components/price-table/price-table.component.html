@@ -28,213 +28,125 @@
       </div>
     </div>
 
-    <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 xl:gap-3 2xl:grid-cols-4">
+    <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 xl:gap-3 xl:grid-cols-4">
+      @for (plan of plans; track plan.id) {
       <div class="flex flex-col h-full">
-        <div class="rounded-2xl bg-white p-6 dark:bg-white/3 flex-1 flex flex-col cursor-pointer ring-1
-        ring-gray-200 dark:ring-gray-700 transition-all duration-300">
-          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
-            <span class="block font-semibold text-gray-800 text-theme-xl dark:text-white/90">
-              {{ 'pricing.plans.personal.name' | translate }}
-            </span>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 2xl:min-h-10">
-              {{ 'pricing.plans.personal.description' | translate }}
-            </p>
-            <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
-                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
-                  @if (isMonthly) {
-                  {{ 'pricing.plans.personal.price_monthly' | translate }}
-                  } @else {
-                  {{ 'pricing.plans.personal.price_annual' | translate }}
-                  }
-                </h2>
-                <span class="inline-block mb-6 text-sm text-gray-500 dark:text-gray-400">
-                  @if (isMonthly) {
-                  {{ 'pricing.per_month' | translate }}
-                  } @else {
-                  {{ 'pricing.per_year' | translate }}
-                  }
-                </span>
-              </div>
-              <div class="mb-4 text-xs font-medium text-brand-500">
-                {{ 'pricing.free_trial' | translate }}
-              </div>
-            </div>
-          </div>
+        <div class="rounded-2xl p-6 flex-1 flex flex-col cursor-pointer ring-1 transition-all duration-300 relative"
+          [ngClass]="{
+            'bg-brand-500 ring-primary z-1': plan.isRecommended,
+            'bg-white dark:bg-white/3 ring-gray-200 dark:ring-gray-700': !plan.isRecommended
+          }">
 
-          <button (click)="subscribe('personal')"
-            class="flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 p-3.5 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600">
-            {{ 'pricing.try_free' | translate }}
-          </button>
-          <ul class="mt-6 space-y-3 flex-1">
-            @for (item of personalPack; track $index) {
-            <li class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400">
-              <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
-                class="text-success-500">
-                <path d="M13.4017 4.35986L6.12166 11.6399L2.59833 8.11657" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-              {{ item.text | translate }}
-            </li>
-            }
-          </ul>
-        </div>
-      </div>
-
-      <div class="flex flex-col h-full">
-        <div class="relative p-6 z-1 rounded-2xl bg-brand-500 flex-1 flex flex-col cursor-pointer ring-1 ring-primary">
+          @if (plan.isRecommended) {
           <div
             class="absolute px-3 py-1 font-medium text-white rounded-lg right-4 top-4 -z-1 bg-white/10 text-theme-xs">
             {{ 'pricing.recommended' | translate }}
           </div>
-          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
-            <span class="block font-semibold text-white text-theme-xl">
-              {{ 'pricing.plans.professional.name' | translate }}
+          }
+
+          <div class="flex flex-col sm:min-h-[175px]">
+            <span class="block font-semibold text-theme-xl"
+              [ngClass]="plan.isRecommended ? 'text-white' : 'text-gray-800 dark:text-white/90'">
+              {{ plan.translationKey + '.name' | translate }}
             </span>
-            <p class="mt-1 text-sm text-white/90 2xl:min-h-10">
-              {{ 'pricing.plans.professional.description' | translate }}
+            <p class="mt-1 text-sm"
+              [ngClass]="plan.isRecommended ? 'text-white/90' : 'text-gray-500 dark:text-gray-400'">
+              {{ plan.translationKey + '.description' | translate }}
             </p>
+
             <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
-                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-white">
-                  @if (isMonthly) {
-                  {{ 'pricing.plans.professional.price_monthly' | translate }}
-                  } @else {
-                  {{ 'pricing.plans.professional.price_annual' | translate }}
+              <div class="flex flex-col justify-start sm:min-h-[100px]">
+                <div class="flex items-baseline justify-start gap-x-1">
+                  <h2 class="mb-0.5 mt-4 text-title-sm font-bold"
+                    [ngClass]="plan.isRecommended ? 'text-white' : 'text-gray-800 dark:text-white/90'">
+                    @if (plan.isFixedPrice) {
+                    {{ plan.translationKey + '.price' | translate }}
+                    } @else {
+                    @if (isMonthly) {
+                    {{ plan.translationKey + '.price_monthly' | translate }}
+                    } @else {
+                    {{ plan.translationKey + '.price_monthly_equivalent' | translate }}
+                    }
+                    }
+                  </h2>
+                  @if (!plan.isFixedPrice) {
+                  <span class="inline-block mb-1 text-sm"
+                    [ngClass]="plan.isRecommended ? 'text-white' : 'text-gray-500 dark:text-gray-400'">
+                    @if (plan.price?.customPerMonthKey) {
+                    {{ plan.price!.customPerMonthKey! | translate }}
+                    } @else {
+                    {{ 'pricing.per_month' | translate }}
+                    }
+                  </span>
                   }
-                </h2>
-                <span class="inline-block mb-4 text-sm text-white">
-                  @if (isMonthly) {
-                  {{ 'pricing.per_month' | translate }}
-                  } @else {
-                  {{ 'pricing.per_year' | translate }}
-                  }
+                </div>
+
+                @if (!isMonthly && !plan.isFixedPrice) {
+                <span class="text-sm font-normal"
+                  [ngClass]="plan.isRecommended ? 'text-white/80' : 'text-gray-500 dark:text-gray-400'">
+                  {{ 'pricing.billing_annual' | translate }}
                 </span>
-              </div>
-              <div class="mb-4 text-xs font-medium text-white/90">
-                {{ 'pricing.free_trial' | translate }}
+                }
+
+                @if (plan.price?.hasMonthlyUserCost) {
+                  <span class="text-sm font-normal"
+                        [ngClass]="plan.isRecommended ? 'text-white' : 'text-gray-500 dark:text-gray-400'">
+                      {{ plan.translationKey + '.price_monthly_user' | translate }}
+                    {{ 'pricing.per_user_month' | translate }}
+                    </span>
+                }
               </div>
             </div>
           </div>
 
-          <button (click)="subscribe('professional')"
-            class="flex h-11 w-full items-center justify-center rounded-lg bg-white p-3.5 text-sm font-medium text-gray-800 shadow-theme-xs hover:bg-gray-50">
-            {{ 'pricing.try_free' | translate }}
-          </button>
+          <div>
+            @if (!plan.isFixedPrice) {
+              <div class="mb-2 text-xs font-medium" [ngClass]="plan.isRecommended ? 'text-white/90' : 'text-brand-500'">
+                {{ 'pricing.free_trial' | translate }}
+              </div>
+            } @else {
+              <div class="mb-2 text-xs font-medium text-transparent">&nbsp;</div>
+            }
+
+            <button (click)="!plan.isDisabled && subscribe(plan.id)" [disabled]="plan.isDisabled"
+                    class="flex h-11 w-full items-center justify-center rounded-lg p-3.5 text-sm font-medium shadow-theme-xs"
+                    [ngClass]="{
+              'bg-white text-gray-800 hover:bg-gray-50': plan.isRecommended,
+              'bg-brand-500 text-white hover:bg-brand-600': !plan.isRecommended && !plan.isDisabled,
+              'bg-gray-100 text-gray-500 cursor-not-allowed': plan.isDisabled
+            }">
+              @if (plan.isDisabled) {
+                {{ 'pricing.contact_us' | translate }}
+              } @else {
+                {{ 'pricing.try_free' | translate }}
+              }
+            </button>
+          </div>
+
           <ul class="mt-6 space-y-3 flex-1">
-            @for (item of professionalPack; track $index) {
-            <li class="flex items-center gap-3 text-sm text-white">
+            @for (item of plan.features; track $index) {
+            <li class="flex items-center gap-3 text-sm"
+              [ngClass]="plan.isRecommended ? 'text-white' : 'text-gray-700 dark:text-gray-400'">
+              @if (plan.isRecommended) {
               <svg class="size-5 text-white" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
                   d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
                   clip-rule="evenodd" />
               </svg>
-              {{ item.text | translate }}
-            </li>
-            }
-          </ul>
-        </div>
-      </div>
-
-      <div class="flex flex-col h-full">
-        <div class="rounded-2xl bg-white p-6 dark:bg-white/3 flex-1 flex flex-col cursor-pointer ring-1
-        ring-gray-200 dark:ring-gray-700 transition-all duration-300">
-          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
-            <span class="block font-semibold text-gray-800 text-theme-xl dark:text-white/90">
-              {{ 'pricing.plans.teams.name' | translate }}
-            </span>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 2xl:min-h-10">
-              {{ 'pricing.plans.teams.description' | translate }}
-            </p>
-            <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
-                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
-                  @if (isMonthly) {
-                  {{ 'pricing.plans.teams.price_monthly' | translate }}
-                  } @else {
-                  {{ 'pricing.plans.teams.price_annual' | translate }}
-                  }
-                </h2>
-                <span class="inline-block text-sm text-gray-500 dark:text-gray-400">
-                  @if (isMonthly) {
-                  {{ 'pricing.per_month' | translate }}
-                  } @else {
-                  {{ 'pricing.per_year' | translate }}
-                  }
-                </span>
-              </div>
-              <span class="text-sm font-normal mb-4 text-gray-500 dark:text-gray-400">{{
-                'pricing.plans.teams.price_monthly_user' | translate }}
-                {{
-                'pricing.per_user_month' | translate
-                }}</span>
-              <div class="mb-4 text-xs font-medium text-brand-500">
-                {{ 'pricing.free_trial' | translate }}
-              </div>
-            </div>
-          </div>
-
-          <button (click)="subscribe('teams')"
-            class="flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 p-3.5 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600">
-            {{ 'pricing.try_free' | translate }}
-          </button>
-          <ul class="mt-6 space-y-3 flex-1">
-            @for (item of teamPack; track $index) {
-            <li class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400">
+              } @else {
               <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
                 class="text-success-500">
                 <path d="M13.4017 4.35986L6.12166 11.6399L2.59833 8.11657" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
+              }
               {{ item.text | translate }}
             </li>
             }
           </ul>
         </div>
       </div>
-
-      <div class="flex flex-col h-full">
-        <div class="rounded-2xl bg-white p-6 dark:bg-white/3 flex-1 flex flex-col cursor-pointer ring-1
-        ring-gray-200 dark:ring-gray-700 transition-all duration-300">
-          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
-            <span class="block font-semibold text-gray-800 text-theme-xl dark:text-white/90">
-              {{ 'pricing.plans.enterprise.name' | translate }}
-            </span>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 2xl:min-h-10">
-              {{ 'pricing.plans.enterprise.description' | translate }}
-            </p>
-            <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
-                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
-                  {{ 'pricing.plans.enterprise.price' | translate }}
-                </h2>
-              </div>
-              <span class="text-sm font-normal mb-0 hidden sm:flex sm:mb-6 text-transparent select-none">&nbsp;</span>
-            </div>
-
-            <div class="mb-4 text-xs font-medium text-transparent hidden sm:flex ">
-              &nbsp;
-            </div>
-          </div>
-
-          <button disabled
-            class="mt-4 sm:mt-0 flex h-11 w-full items-center justify-center rounded-lg bg-gray-100 p-3.5 text-sm font-medium text-gray-500 cursor-not-allowed shadow-theme-xs">
-            {{ 'pricing.contact_us' | translate }}
-          </button>
-          <ul class="mt-6 space-y-3 flex-1">
-            @for (item of enterprisePack; track $index) {
-            <li class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400">
-              <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
-                class="text-success-500">
-                <path d="M13.4017 4.35986L6.12166 11.6399L2.59833 8.11657" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-              {{ item.text | translate }}
-            </li>
-            }
-          </ul>
-        </div>
-      </div>
+      }
     </div>
   </div>
 </div>

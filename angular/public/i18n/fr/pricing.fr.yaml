@@ -3,7 +3,9 @@ pricing:
   subtitle: "Tarification simple et transparente"
   billed_monthly: "Mensuel"
   billed_annually: "Annuel"
+  billing_annual: "Facturation annuelle"
   per_month: "/mois"
+  per_month_teams: "/mois pour 5 membres"
   per_year: "/an"
   per_user_month: "/utilisateur /mois"
   free_trial: "14 jours d'essai gratuit"
@@ -18,6 +20,7 @@ pricing:
       description: "Parfait pour les particuliers"
       price_monthly: "2,99€"
       price_annual: "29,99€"
+      price_monthly_equivalent: "2,50€"
       features:
         unlimited_items: "Snippets illimités"
         personal_vault: "Coffre personnel chiffré"
@@ -27,6 +30,7 @@ pricing:
       description: "Pour les professionnels"
       price_monthly: "5,99€"
       price_annual: "59,99€"
+      price_monthly_equivalent: "5,00€"
       features:
         includes_personal: "Tout ce qu'il y a dans Personnel, plus :"
         unlimited_vaults: "Coffres illimités"
@@ -39,6 +43,7 @@ pricing:
       price_monthly: "9,99€"
       price_monthly_user: "+ 1,99€"
       price_annual: "99,99€"
+      price_monthly_equivalent: "8,33€"
       price_annual_user: "+ 19,99€"
       features:
         includes_professional: "Tout ce qu'il y a dans Professionnel, plus :"
