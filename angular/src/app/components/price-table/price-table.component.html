@@ -62,7 +62,7 @@
             </div>
           </div>
 
-          <button
+          <button (click)="subscribe('personal')"
             class="flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 p-3.5 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600">
             {{ 'pricing.try_free' | translate }}
           </button>
@@ -117,7 +117,7 @@
             </div>
           </div>
 
-          <button
+          <button (click)="subscribe('professional')"
             class="flex h-11 w-full items-center justify-center rounded-lg bg-white p-3.5 text-sm font-medium text-gray-800 shadow-theme-xs hover:bg-gray-50">
             {{ 'pricing.try_free' | translate }}
           </button>
@@ -174,7 +174,7 @@
             </div>
           </div>
 
-          <button
+          <button (click)="subscribe('teams')"
             class="flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 p-3.5 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600">
             {{ 'pricing.try_free' | translate }}
           </button>
