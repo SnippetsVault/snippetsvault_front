@@ -44,7 +44,8 @@
           </div>
           }
 
-          <div class="flex flex-col sm:min-h-[175px]">
+          <div class="flex flex-col"
+               [ngClass]="!isMonthly? ' sm:min-h-[175px]': 'sm:min-h-[155px]'">
             <span class="block font-semibold text-theme-xl"
               [ngClass]="plan.isRecommended ? 'text-white' : 'text-gray-800 dark:text-white/90'">
               {{ plan.translationKey + '.name' | translate }}
@@ -55,7 +56,8 @@
             </p>
 
             <div class="flex flex-col">
-              <div class="flex flex-col justify-start sm:min-h-[100px]">
+              <div class="flex flex-col justify-start"
+              [ngClass]="!isMonthly? ' sm:min-h-[100px]': 'sm:min-h-[80px]'">
                 <div class="flex items-baseline justify-start gap-x-1">
                   <h2 class="mb-0.5 mt-4 text-title-sm font-bold"
                     [ngClass]="plan.isRecommended ? 'text-white' : 'text-gray-800 dark:text-white/90'">
