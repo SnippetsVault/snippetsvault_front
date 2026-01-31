@@ -17,9 +17,13 @@
           {{ 'pricing.billed_monthly' | translate }}
         </button>
         <button (click)="togglePricing(false)"
-          class="flex h-11 w-[120px] items-center justify-center text-base font-medium"
+          class="relative flex h-11 w-[120px] items-center justify-center text-base font-medium"
           [ngClass]="!isMonthly ? 'text-gray-800 dark:text-white/90' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white/80'">
           {{ 'pricing.billed_annually' | translate }}
+          <span
+            class="absolute -right-4 -top-4 inline-flex items-center rounded-full bg-success-500 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm whitespace-nowrap z-10">
+            {{ 'pricing.discount_badge' | translate }}
+          </span>
         </button>
       </div>
     </div>
@@ -36,7 +40,7 @@
               {{ 'pricing.plans.personal.description' | translate }}
             </p>
             <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1">
+              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
                 <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
                   @if (isMonthly) {
                   {{ 'pricing.plans.personal.price_monthly' | translate }}
@@ -91,7 +95,7 @@
               {{ 'pricing.plans.professional.description' | translate }}
             </p>
             <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1">
+              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
                 <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-white">
                   @if (isMonthly) {
                   {{ 'pricing.plans.professional.price_monthly' | translate }}
@@ -143,7 +147,7 @@
               {{ 'pricing.plans.teams.description' | translate }}
             </p>
             <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1">
+              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
                 <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
                   @if (isMonthly) {
                   {{ 'pricing.plans.teams.price_monthly' | translate }}
@@ -200,7 +204,7 @@
               {{ 'pricing.plans.enterprise.description' | translate }}
             </p>
             <div class="flex flex-col">
-              <div class="flex items-baseline justify-start gap-x-1">
+              <div class="flex items-baseline justify-start gap-x-1 h-[65px]">
                 <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
                   {{ 'pricing.plans.enterprise.price' | translate }}
                 </h2>

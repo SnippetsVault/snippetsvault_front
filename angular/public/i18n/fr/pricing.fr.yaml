@@ -11,6 +11,7 @@ pricing:
   try_free: "Essayer gratuitement"
   contact_us: "Contactez-nous"
   recommended: "Recommandé"
+  discount_badge: "2 mois offerts"
   plans:
     personal:
       name: "Personnel"
