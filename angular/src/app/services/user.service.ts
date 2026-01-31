@@ -1,15 +1,15 @@
-import {Injectable} from '@angular/core';
-import {BehaviorSubject, Observable, of, finalize, shareReplay, tap} from 'rxjs';
-import {UserAccount} from '../models/user.model';
-import {LanguageCode, TranslationService} from './translation.service';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, of, finalize, shareReplay, tap } from 'rxjs';
+import { UserAccount } from '../models/user.model';
+import { LanguageCode, TranslationService } from './translation.service';
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class UserService {
   private readonly userSubject = new BehaviorSubject<UserAccount | null>(null);
   readonly user$ = this.userSubject.asObservable();
   private loading$?: Observable<UserAccount>;
 
-  constructor(private translationService: TranslationService) {}
+  constructor(private translationService: TranslationService) { }
 
   setUser(user: UserAccount | null) {
     this.userSubject.next(user);
@@ -45,6 +45,6 @@ export class UserService {
     if (!isSupported) {
       return;
     }
-    this.translationService.setLanguage(language as LanguageCode);
+    this.translationService.setLanguage(language as LanguageCode, false);
   }
 }

@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, forkJoin, map, of } from 'rxjs';
+import { TokenStorageService } from "./token-storage.service";
+import { environment } from "../../environments/environment";
 
 export type LanguageCode = 'fr' | 'en';
 
@@ -30,7 +32,8 @@ export class TranslationService {
   readonly language$ = this.languageSubject.asObservable();
   private pluralRules: Intl.PluralRules = new Intl.PluralRules('fr');
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient,
+    private tokenStorageService: TokenStorageService) {
     const savedLanguage = localStorage.getItem(this.storageKey) as LanguageCode | null;
     const initialLanguage = savedLanguage || this.detectBrowserLanguage();
 
@@ -42,7 +45,7 @@ export class TranslationService {
     this.loadLanguage(initialLanguage);
   }
 
-  setLanguage(language: LanguageCode) {
+  setLanguage(language: LanguageCode, syncWithBackend = true) {
     if (language === this.languageSubject.value) {
       return;
     }
@@ -50,6 +53,10 @@ export class TranslationService {
     this.languageSubject.next(language);
     localStorage.setItem(this.storageKey, language);
     this.updateDocumentLanguage(language);
+
+    if (syncWithBackend && this.tokenStorageService.getAccessToken()) {
+      this.http.put(`${environment.apiUserUrl}/change-language`, { language }).subscribe();
+    }
     this.pluralRules = new Intl.PluralRules(language);
     this.loadLanguage(language);
   }
