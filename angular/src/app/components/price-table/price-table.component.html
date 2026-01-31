@@ -1,0 +1,236 @@
+<div>
+  <div class="mx-auto w-full max-w-[385px]">
+    <h2 class="font-bold text-center text-gray-800 mb-7 text-title-sm dark:text-white/90">
+      {{ 'pricing.title' | translate }}
+    </h2>
+  </div>
+
+  <div>
+    <div class="mb-10 text-center">
+      <div class="relative inline-flex p-1 mx-auto bg-gray-200 rounded-full z-1 dark:bg-gray-800">
+        <span
+          class="absolute top-1/2 -z-1 flex h-11 w-[120px] -translate-y-1/2 rounded-full bg-white shadow-theme-xs duration-200 ease-linear dark:bg-white/10"
+          [ngClass]="isMonthly ? 'translate-x-0' : 'translate-x-full'"></span>
+        <button (click)="togglePricing(true)"
+          class="flex h-11 w-[120px] items-center justify-center text-base font-medium"
+          [ngClass]="isMonthly ? 'text-gray-800 dark:text-white/90' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white/70'">
+          {{ 'pricing.billed_monthly' | translate }}
+        </button>
+        <button (click)="togglePricing(false)"
+          class="flex h-11 w-[120px] items-center justify-center text-base font-medium"
+          [ngClass]="!isMonthly ? 'text-gray-800 dark:text-white/90' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white/80'">
+          {{ 'pricing.billed_annually' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 xl:gap-3 2xl:grid-cols-4">
+      <div class="flex flex-col h-full">
+        <div class="rounded-2xl bg-white p-6 dark:bg-white/3 flex-1 flex flex-col cursor-pointer ring-1
+        ring-gray-200 dark:ring-gray-700 transition-all duration-300">
+          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
+            <span class="block font-semibold text-gray-800 text-theme-xl dark:text-white/90">
+              {{ 'pricing.plans.personal.name' | translate }}
+            </span>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 2xl:min-h-10">
+              {{ 'pricing.plans.personal.description' | translate }}
+            </p>
+            <div class="flex flex-col">
+              <div class="flex items-baseline justify-start gap-x-1">
+                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
+                  @if (isMonthly) {
+                  {{ 'pricing.plans.personal.price_monthly' | translate }}
+                  } @else {
+                  {{ 'pricing.plans.personal.price_annual' | translate }}
+                  }
+                </h2>
+                <span class="inline-block mb-6 text-sm text-gray-500 dark:text-gray-400">
+                  @if (isMonthly) {
+                  {{ 'pricing.per_month' | translate }}
+                  } @else {
+                  {{ 'pricing.per_year' | translate }}
+                  }
+                </span>
+              </div>
+              <div class="mb-4 text-xs font-medium text-brand-500">
+                {{ 'pricing.free_trial' | translate }}
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 p-3.5 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600">
+            {{ 'pricing.try_free' | translate }}
+          </button>
+          <ul class="mt-6 space-y-3 flex-1">
+            @for (item of personalPack; track $index) {
+            <li class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400">
+              <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="text-success-500">
+                <path d="M13.4017 4.35986L6.12166 11.6399L2.59833 8.11657" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              {{ item.text | translate }}
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col h-full">
+        <div class="relative p-6 z-1 rounded-2xl bg-brand-500 flex-1 flex flex-col cursor-pointer ring-1 ring-primary">
+          <div
+            class="absolute px-3 py-1 font-medium text-white rounded-lg right-4 top-4 -z-1 bg-white/10 text-theme-xs">
+            {{ 'pricing.recommended' | translate }}
+          </div>
+          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
+            <span class="block font-semibold text-white text-theme-xl">
+              {{ 'pricing.plans.professional.name' | translate }}
+            </span>
+            <p class="mt-1 text-sm text-white/90 2xl:min-h-10">
+              {{ 'pricing.plans.professional.description' | translate }}
+            </p>
+            <div class="flex flex-col">
+              <div class="flex items-baseline justify-start gap-x-1">
+                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-white">
+                  @if (isMonthly) {
+                  {{ 'pricing.plans.professional.price_monthly' | translate }}
+                  } @else {
+                  {{ 'pricing.plans.professional.price_annual' | translate }}
+                  }
+                </h2>
+                <span class="inline-block mb-4 text-sm text-white">
+                  @if (isMonthly) {
+                  {{ 'pricing.per_month' | translate }}
+                  } @else {
+                  {{ 'pricing.per_year' | translate }}
+                  }
+                </span>
+              </div>
+              <div class="mb-4 text-xs font-medium text-white/90">
+                {{ 'pricing.free_trial' | translate }}
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="flex h-11 w-full items-center justify-center rounded-lg bg-white p-3.5 text-sm font-medium text-gray-800 shadow-theme-xs hover:bg-gray-50">
+            {{ 'pricing.try_free' | translate }}
+          </button>
+          <ul class="mt-6 space-y-3 flex-1">
+            @for (item of professionalPack; track $index) {
+            <li class="flex items-center gap-3 text-sm text-white">
+              <svg class="size-5 text-white" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              {{ item.text | translate }}
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col h-full">
+        <div class="rounded-2xl bg-white p-6 dark:bg-white/3 flex-1 flex flex-col cursor-pointer ring-1
+        ring-gray-200 dark:ring-gray-700 transition-all duration-300">
+          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
+            <span class="block font-semibold text-gray-800 text-theme-xl dark:text-white/90">
+              {{ 'pricing.plans.teams.name' | translate }}
+            </span>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 2xl:min-h-10">
+              {{ 'pricing.plans.teams.description' | translate }}
+            </p>
+            <div class="flex flex-col">
+              <div class="flex items-baseline justify-start gap-x-1">
+                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
+                  @if (isMonthly) {
+                  {{ 'pricing.plans.teams.price_monthly' | translate }}
+                  } @else {
+                  {{ 'pricing.plans.teams.price_annual' | translate }}
+                  }
+                </h2>
+                <span class="inline-block text-sm text-gray-500 dark:text-gray-400">
+                  @if (isMonthly) {
+                  {{ 'pricing.per_month' | translate }}
+                  } @else {
+                  {{ 'pricing.per_year' | translate }}
+                  }
+                </span>
+              </div>
+              <span class="text-sm font-normal mb-4 text-gray-500 dark:text-gray-400">{{
+                'pricing.plans.teams.price_monthly_user' | translate }}
+                {{
+                'pricing.per_user_month' | translate
+                }}</span>
+              <div class="mb-4 text-xs font-medium text-brand-500">
+                {{ 'pricing.free_trial' | translate }}
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 p-3.5 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600">
+            {{ 'pricing.try_free' | translate }}
+          </button>
+          <ul class="mt-6 space-y-3 flex-1">
+            @for (item of teamPack; track $index) {
+            <li class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400">
+              <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="text-success-500">
+                <path d="M13.4017 4.35986L6.12166 11.6399L2.59833 8.11657" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              {{ item.text | translate }}
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col h-full">
+        <div class="rounded-2xl bg-white p-6 dark:bg-white/3 flex-1 flex flex-col cursor-pointer ring-1
+        ring-gray-200 dark:ring-gray-700 transition-all duration-300">
+          <div class="flex-1 flex flex-col 2xl:min-h-[100px]">
+            <span class="block font-semibold text-gray-800 text-theme-xl dark:text-white/90">
+              {{ 'pricing.plans.enterprise.name' | translate }}
+            </span>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 2xl:min-h-10">
+              {{ 'pricing.plans.enterprise.description' | translate }}
+            </p>
+            <div class="flex flex-col">
+              <div class="flex items-baseline justify-start gap-x-1">
+                <h2 class="mb-0.5 mt-4 text-title-sm font-bold text-gray-800 dark:text-white/90">
+                  {{ 'pricing.plans.enterprise.price' | translate }}
+                </h2>
+              </div>
+              <span class="text-sm font-normal mb-0 hidden sm:flex sm:mb-6 text-transparent select-none">&nbsp;</span>
+            </div>
+
+            <div class="mb-4 text-xs font-medium text-transparent hidden sm:flex ">
+              &nbsp;
+            </div>
+          </div>
+
+          <button disabled
+            class="mt-4 sm:mt-0 flex h-11 w-full items-center justify-center rounded-lg bg-gray-100 p-3.5 text-sm font-medium text-gray-500 cursor-not-allowed shadow-theme-xs">
+            {{ 'pricing.contact_us' | translate }}
+          </button>
+          <ul class="mt-6 space-y-3 flex-1">
+            @for (item of enterprisePack; track $index) {
+            <li class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400">
+              <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="text-success-500">
+                <path d="M13.4017 4.35986L6.12166 11.6399L2.59833 8.11657" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              {{ item.text | translate }}
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

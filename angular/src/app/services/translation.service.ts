@@ -1,10 +1,10 @@
-import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {BehaviorSubject, Observable, catchError, forkJoin, map, of} from 'rxjs';
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, catchError, forkJoin, map, of } from 'rxjs';
 
 export type LanguageCode = 'fr' | 'en';
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class TranslationService {
   private readonly storageKey = 'language';
   private readonly translationFiles = [
@@ -20,7 +20,8 @@ export class TranslationService {
     'team',
     'item',
     'dashboard',
-    'audit'
+    'audit',
+    'pricing'
   ];
   private readonly translationsSubject = new BehaviorSubject<Record<string, string>>({});
   readonly translations$ = this.translationsSubject.asObservable();
@@ -82,7 +83,7 @@ export class TranslationService {
   private loadLanguage(language: LanguageCode) {
     const requests: Observable<Record<string, string>>[] = this.translationFiles.map((fileName) =>
       this.http
-        .get(`/i18n/${language}/${fileName}.${language}.yaml`, {responseType: 'text'})
+        .get(`/i18n/${language}/${fileName}.${language}.yaml`, { responseType: 'text' })
         .pipe(
           map((content) => this.parseYaml(content)),
           catchError(() => of<Record<string, string>>({}))
@@ -92,7 +93,7 @@ export class TranslationService {
     forkJoin<Record<string, string>[]>(requests)
       .pipe(
         map((translationSets: Record<string, string>[]) =>
-          translationSets.reduce((all, current) => ({...all, ...current}), {} as Record<string, string>)
+          translationSets.reduce((all, current) => ({ ...all, ...current }), {} as Record<string, string>)
         )
       )
       .subscribe((translations) => this.translationsSubject.next(translations));
@@ -138,7 +139,7 @@ export class TranslationService {
       const pathParts = [...stack.map((s) => s.key), key];
 
       if (!valueRaw) {
-        stack.push({indent, key});
+        stack.push({ indent, key });
         continue;
       }
 

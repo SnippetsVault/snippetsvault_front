@@ -29,6 +29,7 @@ general:
     createPassword: "Create password"
     confirmEmail: "Email confirmation"
     socialCallback: "Social login"
+    pricing: "Pricing"
 
   formErrors:
     required: "This field is required."

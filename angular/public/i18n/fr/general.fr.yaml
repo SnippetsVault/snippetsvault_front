@@ -29,6 +29,7 @@ general:
     createPassword: "Créer un mot de passe"
     confirmEmail: "Confirmation d'email"
     socialCallback: "Connexion sociale"
+    pricing: "Tarifs"
 
   formErrors:
     required: "Ce champ est obligatoire."
