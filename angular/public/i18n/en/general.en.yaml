@@ -30,6 +30,8 @@ general:
     confirmEmail: "Email confirmation"
     socialCallback: "Social login"
     pricing: "Pricing"
+    paymentSuccess: "Payment Successful"
+    paymentError: "Payment Error"
 
   formErrors:
     required: "This field is required."

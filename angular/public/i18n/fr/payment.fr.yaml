@@ -1,0 +1,12 @@
+payment:
+  success:
+    title: "Paiement Réussi !"
+    description: "Merci pour votre souscription au plan <strong>{plan}</strong>. Votre abonnement est maintenant actif et vous avez accès à toutes les fonctionnalités correspondantes."
+    description_default: "Merci pour votre souscription. Votre abonnement est maintenant actif et vous avez accès à toutes les fonctionnalités correspondantes."
+    button: "Accéder au tableau de bord"
+  error:
+    title: "Échec du paiement"
+    description: "Une erreur s'est produite lors du traitement de votre paiement pour le plan <strong>{plan}</strong>. Aucun montant n'a été débité."
+    description_default: "Une erreur s'est produite lors du traitement de votre paiement. Aucun montant n'a été débité."
+    retryButton: "Réessayer le paiement"
+    dashboardButton: "Retour au tableau de bord"

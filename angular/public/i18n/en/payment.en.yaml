@@ -1,0 +1,12 @@
+payment:
+  success:
+    title: "Payment Successful!"
+    description: "Thank you for subscribing to the <strong>{plan}</strong> plan. Your subscription is now active and you have access to all corresponding features."
+    description_default: "Thank you for subscribing. Your subscription is now active and you have access to all corresponding features."
+    button: "Go to Dashboard"
+  error:
+    title: "Payment Failed"
+    description: "An error occurred while processing your payment for the <strong>{plan}</strong> plan. You have not been charged."
+    description_default: "An error occurred while processing your payment. You have not been charged."
+    retryButton: "Retry Payment"
+    dashboardButton: "Return to Dashboard"

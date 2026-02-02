@@ -12,4 +12,8 @@ export class PaymentService {
     createCheckoutSession(plan: string, interval: string): Observable<{ url: string }> {
         return this.http.post<{ url: string }>(`${environment.apiUrl}/payment/checkout`, { plan, interval });
     }
+
+    getSession(sessionId: string): Observable<{ plan: string }> {
+        return this.http.get<{ plan: string }>(`${environment.apiUrl}/payment/session/${sessionId}`);
+    }
 }

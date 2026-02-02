@@ -24,10 +24,14 @@ import { DeletedComponent } from './pages/dashboard/deleted/deleted.component';
 import { TeamMembersComponent } from './pages/dashboard/team/team-members/team-members.component';
 import { TeamSettingsComponent } from './pages/dashboard/team/team-settings/team-settings.component';
 import { TeamVaultsComponent } from './pages/dashboard/team/team-vaults/team-vaults.component';
-import {PricingComponent} from './pages/pricing/pricing.component';
+import { PricingComponent } from './pages/pricing/pricing.component';
+import { PaymentSuccessComponent } from './pages/payment/payment-success/payment-success.component';
+import { PaymentErrorComponent } from './pages/payment/payment-error/payment-error.component';
 
 export const routes: Routes = [
   { path: 'pricing', component: PricingComponent, data: { titleKey: 'general.titles.pricing' } },
+  { path: 'payment/success', component: PaymentSuccessComponent, data: { titleKey: 'general.titles.paymentSuccess' } },
+  { path: 'payment/error', component: PaymentErrorComponent, data: { titleKey: 'general.titles.paymentError' } },
   { path: 'signin', component: SignInComponent, data: { titleKey: 'general.titles.signin' } },
   { path: 'signup', component: SignUpComponent, data: { titleKey: 'general.titles.signup' } },
   { path: 'forgot-password', component: ForgotPasswordComponent, data: { titleKey: 'general.titles.forgotPassword' } },

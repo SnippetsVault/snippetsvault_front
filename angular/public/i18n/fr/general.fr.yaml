@@ -30,6 +30,8 @@ general:
     confirmEmail: "Confirmation d'email"
     socialCallback: "Connexion sociale"
     pricing: "Tarifs"
+    paymentSuccess: "Paiement réussi"
+    paymentError: "Erreur de paiement"
 
   formErrors:
     required: "Ce champ est obligatoire."
