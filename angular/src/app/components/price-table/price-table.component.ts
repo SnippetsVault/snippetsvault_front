@@ -1,7 +1,8 @@
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
 import { TranslatePipe } from '../../pipe/translate.pipe';
 import { PaymentService } from '../../services/payment.service';
+import { AccountService } from '../../services/account.service';
 
 export interface PricingPlan {
   id: string;
@@ -25,8 +26,9 @@ export interface PricingPlan {
   templateUrl: './price-table.component.html',
   styles: ``
 })
-export class PriceTableComponent {
+export class PriceTableComponent implements OnInit {
   isMonthly = false;
+  hasUsedTrial : boolean | null = null;
 
   plans: PricingPlan[] = [
     {
@@ -83,7 +85,21 @@ export class PriceTableComponent {
     },
   ];
 
-  constructor(private paymentService: PaymentService) { }
+  constructor(
+    private paymentService: PaymentService,
+    private accountService: AccountService
+  ) { }
+
+  ngOnInit() {
+    this.accountService.getTrialStatus().subscribe({
+      next: (data) => {
+        this.hasUsedTrial = data.trialUsed;
+      },
+      error: (err) => {
+        this.hasUsedTrial = false
+      }
+    });
+  }
 
   togglePricing(isMonthly: boolean): void {
     this.isMonthly = isMonthly;
