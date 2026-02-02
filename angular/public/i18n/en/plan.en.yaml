@@ -1,0 +1,38 @@
+plan:
+  title: "Subscription"
+  subtitle: "Manage your subscription, payment methods, and invoices."
+  details:
+    title: "Plan Details"
+  current_plan: "Current Plan"
+  cost: "Cost"
+  renewal_date: "Renewal Date"
+  status: "Status"
+  payment_methods:
+    title: "Payment Methods"
+    expires: "Expires"
+    empty: "No payment methods saved."
+  invoices:
+    title: "Invoices"
+    date: "Date"
+    amount: "Amount"
+    status: "Status"
+    download: "Download"
+    pdf: "PDF"
+    empty: "No invoices found."
+  no_subscription: "You have no active subscription."
+  check_pricing: "Check Pricing"
+  status_label:
+    active: "Active"
+    trialing: "Trialing"
+    canceled: "Canceled"
+    incomplete: "Incomplete"
+    incomplete_expired: "Incomplete Expired"
+    past_due: "Past Due"
+    unpaid: "Unpaid"
+    paused: "Paused"
+  invoice_status:
+    paid: "Paid"
+    open: "Open"
+    void: "Void"
+    uncollectible: "Uncollectible"
+    draft: "Draft"

@@ -1,0 +1,159 @@
+<div class="space-y-6" *ngIf="!loading && subscriptionData">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+            <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-700">
+                <h3 class="text-base font-medium text-gray-800 dark:text-white/90">
+                    {{ 'plan.details.title' | translate }}
+                </h3>
+            </div>
+            <div class="p-6">
+                <ul class="divide-y divide-gray-100 dark:divide-gray-800">
+                    <li class="py-3 first:pt-0">
+                        <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+                            {{ 'plan.current_plan' | translate }}
+                        </span>
+                        <span class="block text-sm font-medium text-gray-700 dark:text-gray-200">
+                            {{ 'pricing.plans.' + planName + '.name' | translate }}
+                        </span>
+                    </li>
+                    <li class="py-3">
+                        <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+                            {{ 'plan.cost' | translate }}
+                        </span>
+                        <span class="block text-sm font-medium text-gray-700 dark:text-gray-200">
+                            {{ amount | currency: (subscriptionData?.subscription?.plan?.currency | uppercase) }}
+                            <span class="text-xs text-gray-500 dark:text-gray-400">
+                                / {{ subscriptionData?.subscription?.plan?.interval }}
+                            </span>
+                        </span>
+                    </li>
+                    <li class="py-3">
+                        <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+                            {{ 'plan.renewal_date' | translate }}
+                        </span>
+                        <span class="block text-sm font-medium text-gray-700 dark:text-gray-200">
+                            {{ subscriptionData?.subscription?.current_period_end * 1000 | date:'mediumDate' }}
+                        </span>
+                    </li>
+                    <li class="py-3">
+                        <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+                            {{ 'plan.status' | translate }}
+                        </span>
+                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize"
+                            [ngClass]="{
+                    'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400': subscriptionData?.subscription?.status === 'active',
+                    'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400': subscriptionData?.subscription?.status === 'trialing',
+                    'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400': subscriptionData?.subscription?.status !== 'active' && subscriptionData?.subscription?.status !== 'trialing'
+                  }">
+                            {{ 'plan.status_label.' + subscriptionData?.subscription?.status | translate }}
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+            <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-700">
+                <h3 class="text-base font-medium text-gray-800 dark:text-white/90">
+                    {{ 'plan.payment_methods.title' | translate }}
+                </h3>
+            </div>
+            <div class="p-6">
+                <ul class="space-y-4">
+                    <li *ngFor="let pm of subscriptionData?.paymentMethods"
+                        class="flex items-center justify-between rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-gray-500">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-800 dark:text-white capitalize">
+                                    {{ pm.brand }} •••• {{ pm.last4 }}
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                    {{ 'plan.payment_methods.expires' | translate }} {{ pm.exp_month }}/{{ pm.exp_year
+                                    }}
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li *ngIf="subscriptionData?.paymentMethods?.length === 0"
+                        class="text-center text-sm text-gray-500 dark:text-gray-400 py-4">
+                        {{ 'plan.payment_methods.empty' | translate }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+        <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-700">
+            <h3 class="text-base font-medium text-gray-800 dark:text-white/90">
+                {{ 'plan.invoices.title' | translate }}
+            </h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">
+                <thead class="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-800 dark:text-gray-400">
+                    <tr>
+                        <th scope="col" class="px-6 py-3">{{ 'plan.invoices.date' | translate }}</th>
+                        <th scope="col" class="px-6 py-3">{{ 'plan.invoices.amount' | translate }}</th>
+                        <th scope="col" class="px-6 py-3">{{ 'plan.invoices.status' | translate }}</th>
+                        <th scope="col" class="px-6 py-3">{{ 'plan.invoices.download' | translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let invoice of subscriptionData?.invoices"
+                        class="border-b bg-white hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800">
+                        <td class="px-6 py-4">
+                            {{ invoice.created * 1000 | date:'mediumDate' }}
+                        </td>
+                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                            {{ invoice.amount_paid / 100 | currency: (invoice.currency | uppercase) }}
+                        </td>
+                        <td class="px-6 py-4">
+                            <span
+                                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize"
+                                [ngClass]="{
+                    'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400': invoice.status === 'paid',
+                    'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400': invoice.status !== 'paid'
+                  }">
+                                {{ 'plan.invoice_status.' + invoice.status | translate }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <a [href]="invoice.invoice_pdf" target="_blank"
+                                class="font-medium text-brand-600 hover:underline dark:text-brand-500">
+                                {{ 'plan.invoices.pdf' | translate }}
+                            </a>
+                        </td>
+                    </tr>
+                    <tr *ngIf="subscriptionData?.invoices?.length === 0">
+                        <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+                            {{ 'plan.invoices.empty' | translate }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<div *ngIf="!loading && !subscriptionData?.hasStripeAccount"
+    class="rounded-2xl border border-gray-200 bg-white p-6 text-center dark:border-gray-700 dark:bg-gray-900">
+    <p class="text-gray-500 dark:text-gray-400">{{ 'plan.no_subscription' | translate }}</p>
+    <a routerLink="/pricing"
+        class="mt-4 inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 dark:bg-brand-600 dark:hover:bg-brand-700 dark:focus:ring-brand-800">
+        {{ 'plan.check_pricing' | translate }}
+    </a>
+</div>
+
+<div *ngIf="loading" class="animate-pulse space-y-6">
+    <div class="h-64 rounded-2xl bg-gray-200 dark:bg-gray-700"></div>
+</div>

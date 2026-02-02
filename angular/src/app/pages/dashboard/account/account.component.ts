@@ -1,32 +1,33 @@
-import {Component, TemplateRef, ViewChild} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Router} from '@angular/router';
-import {Observable, finalize, tap} from 'rxjs';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Observable, finalize, tap } from 'rxjs';
 import QRCode from 'qrcode';
-import {AccountService} from '../../../services/account.service';
-import {UserAccount} from '../../../models/user.model';
-import {environment} from '../../../../environments/environment';
-import {TranslatePipe} from '../../../pipe/translate.pipe';
-import {TranslationService} from '../../../services/translation.service';
-import {TwoFactorApiService} from '../../../services/two-factor-api.service';
-import {ModalComponent} from '../../../components/modal/modal.component';
-import {NgOtpInputConfig, NgOtpInputModule} from 'ng-otp-input';
-import {LabelComponent} from '../../../components/label/label.component';
-import {BackupCodePdfService} from '../../../services/backup-code-pdf.service';
-import {FormSubmitStatus, ResponseService} from '../../../services/response.service';
-import {FormField, FormObject, FORM_ERROR_KEYS} from '../../../models/form.model';
-import {TokenStorageService} from '../../../services/token-storage.service';
-import {UserService} from '../../../services/user.service';
-import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
-import {FormErrorService} from '../../../services/form-error.service';
-import {CustomValidators} from '../../../validators/custom-validators';
+import { AccountService } from '../../../services/account.service';
+import { UserAccount } from '../../../models/user.model';
+import { environment } from '../../../../environments/environment';
+import { TranslatePipe } from '../../../pipe/translate.pipe';
+import { TranslationService } from '../../../services/translation.service';
+import { TwoFactorApiService } from '../../../services/two-factor-api.service';
+import { ModalComponent } from '../../../components/modal/modal.component';
+import { NgOtpInputConfig, NgOtpInputModule } from 'ng-otp-input';
+import { LabelComponent } from '../../../components/label/label.component';
+import { BackupCodePdfService } from '../../../services/backup-code-pdf.service';
+import { FormSubmitStatus, ResponseService } from '../../../services/response.service';
+import { FormField, FormObject, FORM_ERROR_KEYS } from '../../../models/form.model';
+import { TokenStorageService } from '../../../services/token-storage.service';
+import { UserService } from '../../../services/user.service';
+import { FormLayoutComponent } from '../../../layouts/form-layout/form-layout.component';
+import { FormErrorService } from '../../../services/form-error.service';
+import { CustomValidators } from '../../../validators/custom-validators';
+import { DashboardPlanSectionComponent } from '../../../sections/plan/dashboard-plan-section.component';
 
 @Component({
   selector: 'app-account',
   templateUrl: './account.component.html',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, FormLayoutComponent],
+  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, FormLayoutComponent, DashboardPlanSectionComponent],
 })
 export class AccountComponent {
   account$: Observable<UserAccount>;
@@ -77,15 +78,15 @@ export class AccountComponent {
   emailChangeStep: 'form' | 'code' = 'form';
 
   constructor(private accountService: AccountService,
-              private twoFactorApi: TwoFactorApiService,
-              private backupCodePdfService: BackupCodePdfService,
-              private fb: FormBuilder,
-              private i18n: TranslationService,
-              private responseService: ResponseService,
-              private tokenStorage: TokenStorageService,
-              private userService: UserService,
-              private router: Router,
-              private formErrorService: FormErrorService) {
+    private twoFactorApi: TwoFactorApiService,
+    private backupCodePdfService: BackupCodePdfService,
+    private fb: FormBuilder,
+    private i18n: TranslationService,
+    private responseService: ResponseService,
+    private tokenStorage: TokenStorageService,
+    private userService: UserService,
+    private router: Router,
+    private formErrorService: FormErrorService) {
     this.emailFormError$ = this.responseService.formError$(this.emailFormErrorKey);
     this.googleFormError$ = this.responseService.formError$(this.googleFormErrorKey);
     this.disableFormError$ = this.responseService.formError$(this.disableFormErrorKey);
@@ -124,7 +125,7 @@ export class AccountComponent {
     this.account$ = this.accountService.loadAccount().pipe(
       tap((account) => {
         this.currentAccount = account;
-        this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+        this.emailChangeForm.get('newEmail')?.updateValueAndValidity({ emitEvent: false });
       })
     );
   }
@@ -171,8 +172,8 @@ export class AccountComponent {
     this.selectedMethod = '';
     this.emailStep = 'idle';
     this.googleStep = 'idle';
-    this.emailForm.reset({code: ''});
-    this.googleForm.reset({code: ''});
+    this.emailForm.reset({ code: '' });
+    this.googleForm.reset({ code: '' });
     this.googleSetup = undefined;
     this.backupCodes = [];
     this.responseService.clearFormError(this.emailFormErrorKey);
@@ -225,7 +226,7 @@ export class AccountComponent {
         this.emailStep = 'idle';
         this.googleStep = 'idle';
         this.googleSetup = undefined;
-        this.emailForm.reset({code: ''});
+        this.emailForm.reset({ code: '' });
         this.refreshAccount();
       },
       error: () => {
@@ -241,13 +242,13 @@ export class AccountComponent {
     ).subscribe({
       next: (response) => {
         this.googleStep = 'confirm';
-        this.googleForm.reset({code: ''});
+        this.googleForm.reset({ code: '' });
         this.googleSetup = {
           secret: response.secret,
           provisioningUri: response.provisioning_uri,
           qrDataUrl: '',
         };
-        QRCode.toDataURL(response.provisioning_uri, {margin: 1, width: 220})
+        QRCode.toDataURL(response.provisioning_uri, { margin: 1, width: 220 })
           .then((dataUrl: string) => {
             if (this.googleSetup) {
               this.googleSetup.qrDataUrl = dataUrl;
@@ -276,7 +277,7 @@ export class AccountComponent {
       next: (response) => {
         this.backupCodes = response?.backup_codes ?? [];
         this.googleStep = 'idle';
-        this.googleForm.reset({code: ''});
+        this.googleForm.reset({ code: '' });
         this.refreshAccount();
       },
       error: () => {
@@ -301,7 +302,7 @@ export class AccountComponent {
   startDisableFlow() {
     this.isDisableModalOpen = true;
     this.disableStep = 'idle';
-    this.disableForm.reset({password: '', code: ''});
+    this.disableForm.reset({ password: '', code: '' });
     this.responseService.clearFormError(this.disableFormErrorKey);
   }
 
@@ -365,7 +366,7 @@ export class AccountComponent {
 
   resetDisableFlow() {
     this.disableStep = 'idle';
-    this.disableForm.reset({password: '', code: ''});
+    this.disableForm.reset({ password: '', code: '' });
     this.isDisableModalOpen = false;
     this.responseService.clearFormError(this.disableFormErrorKey);
   }
@@ -381,7 +382,7 @@ export class AccountComponent {
 
   closeFullNameModal() {
     this.isFullNameModalOpen = false;
-    this.fullNameForm.reset({firstName: '', lastName: ''});
+    this.fullNameForm.reset({ firstName: '', lastName: '' });
     this.responseService.clearFormError(this.fullNameFormErrorKey);
   }
 
@@ -393,7 +394,7 @@ export class AccountComponent {
 
     this.loadingAction = 'fullname';
     this.responseService.clearFormError(this.fullNameFormErrorKey);
-    const {firstName, lastName} = this.fullNameForm.value;
+    const { firstName, lastName } = this.fullNameForm.value;
     this.accountService.changeFullName({
       firstName: firstName || '',
       lastName: lastName || '',
@@ -415,8 +416,8 @@ export class AccountComponent {
       newEmail: this.currentAccount?.email ?? '',
       code: '',
     });
-    this.emailChangeForm.get('newEmail')?.enable({emitEvent: false});
-    this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+    this.emailChangeForm.get('newEmail')?.enable({ emitEvent: false });
+    this.emailChangeForm.get('newEmail')?.updateValueAndValidity({ emitEvent: false });
     this.responseService.clearFormError(this.changeEmailFormErrorKey);
   }
 
@@ -441,7 +442,7 @@ export class AccountComponent {
         next: () => {
           this.emailChangeStep = 'code';
           this.emailChangeForm.get('code')?.reset('');
-          this.emailChangeForm.get('newEmail')?.disable({emitEvent: false});
+          this.emailChangeForm.get('newEmail')?.disable({ emitEvent: false });
         },
         error: () => {
         },
@@ -459,7 +460,7 @@ export class AccountComponent {
     const email = this.emailChangeForm.getRawValue().newEmail || '';
     this.loadingAction = 'email-change';
     this.responseService.clearFormError(this.changeEmailFormErrorKey);
-    this.accountService.confirmEmailChange({email, code}, this.changeEmailFormErrorKey).pipe(
+    this.accountService.confirmEmailChange({ email, code }, this.changeEmailFormErrorKey).pipe(
       finalize(() => this.loadingAction = '')
     ).subscribe({
       next: () => {
@@ -476,14 +477,14 @@ export class AccountComponent {
 
   private resetEmailFlow() {
     this.emailStep = 'idle';
-    this.emailForm.reset({code: ''});
+    this.emailForm.reset({ code: '' });
     this.backupCodes = [];
     this.responseService.clearFormError(this.emailFormErrorKey);
   }
 
   private resetGoogleFlow() {
     this.googleStep = 'idle';
-    this.googleForm.reset({code: ''});
+    this.googleForm.reset({ code: '' });
     this.googleSetup = undefined;
     this.backupCodes = [];
     this.responseService.clearFormError(this.googleFormErrorKey);
@@ -491,9 +492,9 @@ export class AccountComponent {
 
   resetEmailChangeFlow() {
     this.emailChangeStep = 'form';
-    this.emailChangeForm.reset({newEmail: this.currentAccount?.email ?? '', code: ''});
-    this.emailChangeForm.get('newEmail')?.enable({emitEvent: false});
-    this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+    this.emailChangeForm.reset({ newEmail: this.currentAccount?.email ?? '', code: '' });
+    this.emailChangeForm.get('newEmail')?.enable({ emitEvent: false });
+    this.emailChangeForm.get('newEmail')?.updateValueAndValidity({ emitEvent: false });
     this.responseService.clearFormError(this.changeEmailFormErrorKey);
   }
 
@@ -507,7 +508,7 @@ export class AccountComponent {
     if (!newValue || !currentValue) {
       return null;
     }
-    return newValue === currentValue ? {sameEmail: true} : null;
+    return newValue === currentValue ? { sameEmail: true } : null;
   };
 
   requestPasswordCreation() {
@@ -538,7 +539,7 @@ export class AccountComponent {
     this.account$ = this.accountService.loadAccount(true).pipe(
       tap((account) => {
         this.currentAccount = account;
-        this.emailChangeForm.get('newEmail')?.updateValueAndValidity({emitEvent: false});
+        this.emailChangeForm.get('newEmail')?.updateValueAndValidity({ emitEvent: false });
       })
     );
   }
@@ -549,7 +550,7 @@ export class AccountComponent {
     this.emailStep = 'idle';
     this.googleStep = 'idle';
     this.disableStep = 'idle';
-    this.disableForm.reset({password: '', code: ''});
+    this.disableForm.reset({ password: '', code: '' });
     this.responseService.clearFormError(this.emailFormErrorKey);
     this.responseService.clearFormError(this.googleFormErrorKey);
     this.responseService.clearFormError(this.disableFormErrorKey);
@@ -577,7 +578,7 @@ export class AccountComponent {
     this.responseService.clearFormError(this.passwordFormErrorKey);
 
     if (newPassword !== confirmPassword) {
-      this.passwordForm.get('confirmPassword')?.setErrors({mismatch: true});
+      this.passwordForm.get('confirmPassword')?.setErrors({ mismatch: true });
       this.passwordForm.get('confirmPassword')?.markAsTouched();
       this.responseService.setFormError(this.passwordFormErrorKey, null, 'account.security.change.mismatch');
       return;

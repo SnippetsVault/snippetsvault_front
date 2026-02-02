@@ -93,6 +93,10 @@ export class AccountService {
     return this.http.get<{ trialUsed: boolean }>(`${environment.apiUserUrl}/trial-status`);
   }
 
+  getSubscriptionDetails(): Observable<any> {
+    return this.http.get<any>(`${environment.apiUserUrl}/subscription`);
+  }
+
   private withFormContext(formErrorKey?: FormErrorKey): { context: HttpContext } | undefined {
     if (!formErrorKey) {
       return undefined;

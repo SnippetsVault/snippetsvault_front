@@ -1,373 +1,378 @@
 <div class="space-y-4 md:space-y-6">
   @if (account$ | async; as account) {
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h1 class="text-2xl font-semibold text-gray-800 dark:text-white">{{ 'account.title' | translate }}</h1>
-         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.subtitle' | translate }}</p>
-      </div>
-      <div class="flex items-center gap-3">
-        <img [src]="avatarUrl(account)" alt="Avatar utilisateur"
-             class="h-12 w-12 rounded-full border border-gray-200 dark:border-gray-700 object-cover">
-        <div class="text-sm text-gray-700 dark:text-gray-200">
-          <div class="font-semibold">{{ account.firstName }} {{ account.lastName }}</div>
-          <div class="text-gray-500 dark:text-gray-400">{{ account.email }}</div>
-        </div>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-gray-800 dark:text-white">{{ 'account.title' | translate }}</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.subtitle' | translate }}</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <img [src]="avatarUrl(account)" alt="Avatar utilisateur"
+        class="h-12 w-12 rounded-full border border-gray-200 dark:border-gray-700 object-cover">
+      <div class="text-sm text-gray-700 dark:text-gray-200">
+        <div class="font-semibold">{{ account.firstName }} {{ account.lastName }}</div>
+        <div class="text-gray-500 dark:text-gray-400">{{ account.email }}</div>
       </div>
     </div>
-    <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
-      <div
-        class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-2">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.info.title' | translate }}</h2>
-        </div>
-        <dl class="grid gap-4 sm:grid-cols-2">
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.fullName' | translate }}</dt>
-            <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
-              <div class="flex items-center justify-between gap-3">
-                <span>{{ account.firstName }} {{ account.lastName }}</span>
-                <button type="button"
-                        class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
-                        (click)="openFullNameModal()">
-                  <i class="mdi mdi-pencil-outline mdi-16px"></i>
-                </button>
-              </div>
-            </dd>
-          </div>
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.email' | translate }}</dt>
-            <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
-              <div class="flex items-center justify-between gap-3">
-                <span>{{ account.email }}</span>
-                <button type="button"
-                        class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
-                        (click)="openEmailModal()">
-                  <i class="mdi mdi-pencil-outline mdi-16px"></i>
-                </button>
-              </div>
-            </dd>
-          </div>
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.providers' | translate }}</dt>
-            <dd class="mt-2 flex flex-wrap gap-2">
-              @for (provider of account.providers ?? []; track provider) {
-                <span
-                  class="px-3 py-1 text-xs font-medium rounded-full bg-primary text-white">
-                  {{ providerLabel(provider) }}
-                </span>
-              }
-              @if (!(account.providers?.length)) {
-                <span class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.info.providers.none' | translate }}</span>
-              }
-            </dd>
-          </div>
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.memberSince' | translate }}</dt>
-            <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
-              {{ account.createdAt ? (account.createdAt | date:'dd/MM/yyyy HH:mm') : '—' }}
-            </dd>
-          </div>
-        </dl>
+  </div>
+  <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
+    <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-2">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.info.title' | translate }}</h2>
       </div>
-
-      <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.title' | translate }}</h2>
-          <button type="button"
-                  class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
-                  (click)="openTwoFactorModal()">
-            <i class="mdi mdi-pencil-outline mdi-16px"></i>
-          </button>
-        </div>
-        <div class="space-y-3">
-          <div class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800/50">
-            <div>
-              <p class="font-semibold text-gray-800 dark:text-gray-100">{{ 'account.auth.email' | translate }}</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.email.desc' | translate }}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
-                  [ngClass]="badgeClass(account.twoFactor?.email)">
-              {{ account.twoFactor?.email ? ('account.status.active' | translate) : ('account.status.inactive' | translate) }}
-            </span>
-          </div>
-          <div class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800/50">
-            <div>
-              <p class="font-semibold text-gray-800 dark:text-gray-100">{{ 'account.auth.google' | translate }}</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.google.desc' | translate }}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
-                  [ngClass]="badgeClass(account.twoFactor?.google)">
-              {{ account.twoFactor?.google ? ('account.status.active' | translate) : ('account.status.inactive' | translate) }}
-            </span>
-          </div>
-          <div class="flex gap-2">
-            @if (account.twoFactor?.enabled) {
+      <dl class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.fullName' |
+            translate }}</dt>
+          <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
+            <div class="flex items-center justify-between gap-3">
+              <span>{{ account.firstName }} {{ account.lastName }}</span>
               <button type="button"
-                      class="w-full btn-custom-danger"
-                      (click)="startDisableFlow()">
-                {{ 'account.auth.manage.disable.request' | translate }}
+                class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
+                (click)="openFullNameModal()">
+                <i class="mdi mdi-pencil-outline mdi-16px"></i>
               </button>
-            } @else {
-              <button type="button" class="w-full btn-custom-primary"
-                      (click)="openTwoFactorModal()">
-                {{ 'account.auth.manage.open' | translate }}
+            </div>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.email' |
+            translate }}</dt>
+          <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
+            <div class="flex items-center justify-between gap-3">
+              <span>{{ account.email }}</span>
+              <button type="button"
+                class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
+                (click)="openEmailModal()">
+                <i class="mdi mdi-pencil-outline mdi-16px"></i>
               </button>
+            </div>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.providers' |
+            translate }}</dt>
+          <dd class="mt-2 flex flex-wrap gap-2">
+            @for (provider of account.providers ?? []; track provider) {
+            <span class="px-3 py-1 text-xs font-medium rounded-full bg-primary text-white">
+              {{ providerLabel(provider) }}
+            </span>
             }
-          </div>
+            @if (!(account.providers?.length)) {
+            <span class="text-sm text-gray-500 dark:text-gray-400">{{ 'account.info.providers.none' | translate
+              }}</span>
+            }
+          </dd>
         </div>
-      </div>
-
-      <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-3">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-white">
-              {{ hasLocalProvider(account) ? ('account.security.change.title' | translate) : ('account.security.createPassword.title' | translate) }}
-            </h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              {{ hasLocalProvider(account) ? ('account.security.change.subtitle' | translate) : ('account.security.createPassword.subtitle' | translate) }}
-            </p>
-          </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ 'account.info.memberSince' |
+            translate }}</dt>
+          <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-100">
+            {{ account.createdAt ? (account.createdAt | date:'dd/MM/yyyy HH:mm') : '—' }}
+          </dd>
         </div>
-        @if (hasLocalProvider(account)) {
-          <app-form-layout
-            [formGroup]="passwordForm"
-            [formObject]="passwordFormObject"
-            [submitError]="passwordFormError$ | async"
-            [isSubmitting]="loadingAction === 'password'"
-            [submitStatus]="passwordFormStatus$ | async"
-            (submitted)="changePassword()"
-          />
-        } @else {
-          <div class="space-y-4">
-             <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.security.createPassword.description' | translate }}</p>
-            <button type="button"
-                    class="btn-custom-primary w-full sm:w-auto"
-                    (click)="requestPasswordCreation()"
-                    [disabled]="loadingAction === 'password-create'">
-              <i class="mdi mdi-email-plus-outline mdi-18px"></i>
-              {{ 'account.security.createPassword.cta' | translate }}
-            </button>
-          </div>
-        }
-      </div>
+      </dl>
     </div>
+
     <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700">
       <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.connections.title' | translate }}</h2>
-          <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.connections.subtitle' | translate }}</p>
+        <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.title' | translate }}</h2>
+        <button type="button"
+          class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10"
+          (click)="openTwoFactorModal()">
+          <i class="mdi mdi-pencil-outline mdi-16px"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div
+          class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800/50">
+          <div>
+            <p class="font-semibold text-gray-800 dark:text-gray-100">{{ 'account.auth.email' | translate }}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.email.desc' | translate }}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold" [ngClass]="badgeClass(account.twoFactor?.email)">
+            {{ account.twoFactor?.email ? ('account.status.active' | translate) : ('account.status.inactive' |
+            translate) }}
+          </span>
+        </div>
+        <div
+          class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800/50">
+          <div>
+            <p class="font-semibold text-gray-800 dark:text-gray-100">{{ 'account.auth.google' | translate }}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.google.desc' | translate }}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
+            [ngClass]="badgeClass(account.twoFactor?.google)">
+            {{ account.twoFactor?.google ? ('account.status.active' | translate) : ('account.status.inactive' |
+            translate) }}
+          </span>
+        </div>
+        <div class="flex gap-2">
+          @if (account.twoFactor?.enabled) {
+          <button type="button" class="w-full btn-custom-danger" (click)="startDisableFlow()">
+            {{ 'account.auth.manage.disable.request' | translate }}
+          </button>
+          } @else {
+          <button type="button" class="w-full btn-custom-primary" (click)="openTwoFactorModal()">
+            {{ 'account.auth.manage.open' | translate }}
+          </button>
+          }
         </div>
       </div>
+    </div>
 
-      @if (account.connections?.length) {
-        <div class="overflow-x-auto">
-          <table class="min-w-full text-sm text-left">
-            <thead>
-            <tr class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-              <th class="px-3 py-2">{{ 'account.connections.headers.client' | translate }}</th>
-              <th class="px-3 py-2">{{ 'account.connections.headers.platform' | translate }}</th>
-              <th class="px-3 py-2">{{ 'account.connections.headers.ip' | translate }}</th>
-              <th class="px-3 py-2">{{ 'account.connections.headers.location' | translate }}</th>
-              <th class="px-3 py-2">{{ 'account.connections.headers.lastAccess' | translate }}</th>
-              <th class="px-3 py-2">{{ 'account.connections.headers.status' | translate }}</th>
-            </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-            @for (connection of account.connections ?? []; track connection.id ?? $index) {
-              <tr
-                [ngClass]="{
+    <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-3">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-white">
+            {{ hasLocalProvider(account) ? ('account.security.change.title' | translate) :
+            ('account.security.createPassword.title' | translate) }}
+          </h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            {{ hasLocalProvider(account) ? ('account.security.change.subtitle' | translate) :
+            ('account.security.createPassword.subtitle' | translate) }}
+          </p>
+        </div>
+      </div>
+      @if (hasLocalProvider(account)) {
+      <app-form-layout [formGroup]="passwordForm" [formObject]="passwordFormObject"
+        [submitError]="passwordFormError$ | async" [isSubmitting]="loadingAction === 'password'"
+        [submitStatus]="passwordFormStatus$ | async" (submitted)="changePassword()" />
+      } @else {
+      <div class="space-y-4">
+        <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{
+          'account.security.createPassword.description' | translate }}</p>
+        <button type="button" class="btn-custom-primary w-full sm:w-auto" (click)="requestPasswordCreation()"
+          [disabled]="loadingAction === 'password-create'">
+          <i class="mdi mdi-email-plus-outline mdi-18px"></i>
+          {{ 'account.security.createPassword.cta' | translate }}
+        </button>
+      </div>
+      }
+    </div>
+  </div>
+  <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.connections.title' | translate }}
+        </h2>
+        <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.connections.subtitle' | translate }}</p>
+      </div>
+    </div>
+
+    @if (account.connections?.length) {
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm text-left">
+        <thead>
+          <tr class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+            <th class="px-3 py-2">{{ 'account.connections.headers.client' | translate }}</th>
+            <th class="px-3 py-2">{{ 'account.connections.headers.platform' | translate }}</th>
+            <th class="px-3 py-2">{{ 'account.connections.headers.ip' | translate }}</th>
+            <th class="px-3 py-2">{{ 'account.connections.headers.location' | translate }}</th>
+            <th class="px-3 py-2">{{ 'account.connections.headers.lastAccess' | translate }}</th>
+            <th class="px-3 py-2">{{ 'account.connections.headers.status' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+          @for (connection of account.connections ?? []; track connection.id ?? $index) {
+          <tr [ngClass]="{
                   'bg-emerald-50/70 dark:bg-emerald-500/10': connection.isCurrent,
                   'opacity-70': connection.revoked
                 }">
-                <td class="px-3 py-2 text-gray-800 dark:text-gray-100">{{ connection.client || '—' }}</td>
-                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.platform || '—' }}</td>
-                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.ipAddress || '—' }}</td>
-                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.location || '—' }}</td>
-                <td class="px-3 py-2 text-gray-700 dark:text-gray-200">
-                  {{ connection.lastAccessAt ? (connection.lastAccessAt | date:'dd/MM/yyyy HH:mm') : '—' }}
-                </td>
-                <td class="px-3 py-2">
-                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
-                        [ngClass]="badgeClass(!connection.revoked)">
-                    {{ connection.isCurrent ? ('account.status.current' | translate) : (connection.revoked ? ('account.status.revoked' | translate) : ('account.status.active' | translate)) }}
-                  </span>
-                </td>
-              </tr>
-            }
-            </tbody>
-          </table>
-        </div>
-      } @else {
-         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.connections.empty' | translate }}</p>
-      }
+            <td class="px-3 py-2 text-gray-800 dark:text-gray-100">{{ connection.client || '—' }}</td>
+            <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.platform || '—' }}</td>
+            <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.ipAddress || '—' }}</td>
+            <td class="px-3 py-2 text-gray-700 dark:text-gray-200">{{ connection.location || '—' }}</td>
+            <td class="px-3 py-2 text-gray-700 dark:text-gray-200">
+              {{ connection.lastAccessAt ? (connection.lastAccessAt | date:'dd/MM/yyyy HH:mm') : '—' }}
+            </td>
+            <td class="px-3 py-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold" [ngClass]="badgeClass(!connection.revoked)">
+                {{ connection.isCurrent ? ('account.status.current' | translate) : (connection.revoked ?
+                ('account.status.revoked' | translate) : ('account.status.active' | translate)) }}
+              </span>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
     </div>
+    } @else {
+    <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.connections.empty' | translate
+      }}</p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mt-8 mb-6">
+    <div>
+      <h2 class="text-2xl font-semibold text-gray-800 dark:text-white">{{ 'plan.title' | translate }}</h2>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'plan.subtitle' | translate }}</p>
+    </div>
+  </div>
+
+  <app-dashboard-plan-section />
   } @else {
-    <div class="space-y-6 animate-pulse">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div class="space-y-6 animate-pulse">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-2">
+        <div class="h-7 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+        <div class="h-4 w-72 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-full bg-gray-100 dark:bg-gray-800"></div>
         <div class="space-y-2">
-          <div class="h-7 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-          <div class="h-4 w-72 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="h-12 w-12 rounded-full bg-gray-100 dark:bg-gray-800"></div>
-          <div class="space-y-2">
-            <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            <div class="h-3 w-44 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
-        <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-2 space-y-4 min-h-[300px]">
-          <div class="flex items-center justify-between">
-            <div class="h-6 w-36 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            <div class="h-9 w-9 rounded-full bg-gray-100 dark:bg-gray-800"></div>
-          </div>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div class="space-y-2">
-              <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            </div>
-            <div class="space-y-2">
-              <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            </div>
-            <div class="space-y-2">
-              <div class="h-3 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              <div class="h-5 w-44 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            </div>
-            <div class="space-y-2">
-              <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              <div class="h-4 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 space-y-4 min-h-[300px]">
-          <div class="flex items-center justify-between">
-            <div class="h-6 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            <div class="h-9 w-9 rounded-full bg-gray-100 dark:bg-gray-800"></div>
-          </div>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="space-y-1">
-                <div class="h-4 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-                <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              </div>
-              <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="space-y-1">
-                <div class="h-4 w-20 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-                <div class="h-3 w-20 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              </div>
-              <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="space-y-1">
-                <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-                <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              </div>
-              <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-3 space-y-5 min-h-[320px]">
-          <div class="space-y-2">
-            <div class="h-6 w-44 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            <div class="h-4 w-64 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-          </div>
-          <div class="grid gap-4 md:grid-cols-2">
-            <div class="space-y-2">
-              <div class="h-3 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              <div class="h-10 w-full bg-gray-100 rounded-xl dark:bg-gray-800"></div>
-            </div>
-            <div class="space-y-2">
-              <div class="h-3 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              <div class="h-10 w-full bg-gray-100 rounded-xl dark:bg-gray-800"></div>
-            </div>
-            <div class="space-y-2 md:col-span-2">
-              <div class="h-3 w-36 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-              <div class="h-10 w-full bg-gray-100 rounded-xl dark:bg-gray-800"></div>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <div class="h-10 flex-1 bg-gray-100 rounded-xl dark:bg-gray-800"></div>
-            <div class="h-10 flex-1 bg-gray-100 rounded-xl dark:bg-gray-800"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 space-y-4">
-        <div class="h-6 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-        <div class="overflow-x-auto">
-          <div class="flex flex-col gap-3">
-            <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-            <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
-          </div>
+          <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          <div class="h-3 w-44 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
         </div>
       </div>
     </div>
+
+    <div class="grid gap-4 md:gap-6 lg:grid-cols-3">
+      <div
+        class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-2 space-y-4 min-h-[300px]">
+        <div class="flex items-center justify-between">
+          <div class="h-6 w-36 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          <div class="h-9 w-9 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="space-y-2">
+            <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="h-3 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-5 w-44 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-4 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 space-y-4 min-h-[300px]">
+        <div class="flex items-center justify-between">
+          <div class="h-6 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          <div class="h-9 w-9 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="space-y-1">
+              <div class="h-4 w-28 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            </div>
+            <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="space-y-1">
+              <div class="h-4 w-20 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              <div class="h-3 w-20 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            </div>
+            <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="space-y-1">
+              <div class="h-4 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+              <div class="h-3 w-24 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            </div>
+            <div class="h-6 w-16 rounded-full bg-gray-100 dark:bg-gray-800"></div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 lg:col-span-3 space-y-5 min-h-[320px]">
+        <div class="space-y-2">
+          <div class="h-6 w-44 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          <div class="h-4 w-64 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="space-y-2">
+            <div class="h-3 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-10 w-full bg-gray-100 rounded-xl dark:bg-gray-800"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="h-3 w-32 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-10 w-full bg-gray-100 rounded-xl dark:bg-gray-800"></div>
+          </div>
+          <div class="space-y-2 md:col-span-2">
+            <div class="h-3 w-36 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+            <div class="h-10 w-full bg-gray-100 rounded-xl dark:bg-gray-800"></div>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="h-10 flex-1 bg-gray-100 rounded-xl dark:bg-gray-800"></div>
+          <div class="h-10 flex-1 bg-gray-100 rounded-xl dark:bg-gray-800"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700 space-y-4">
+      <div class="h-6 w-40 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+      <div class="overflow-x-auto">
+        <div class="flex flex-col gap-3">
+          <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+          <div class="h-10 bg-gray-100 rounded-lg dark:bg-gray-800"></div>
+        </div>
+      </div>
+    </div>
+  </div>
   }
 </div>
 
 <app-modal [isOpen]="isFullNameModalOpen" (close)="closeFullNameModal()">
   <div class="space-y-6">
     <div>
-      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.fullName.title' | translate }}</h3>
-       <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.modals.fullName.subtitle' | translate }}</p>
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.fullName.title' | translate }}
+      </h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.modals.fullName.subtitle' |
+        translate }}</p>
     </div>
-    <app-form-layout
-      [formGroup]="fullNameForm"
-      [formObject]="fullNameFormObject"
-      [submitError]="fullNameFormError$ | async"
-      [isSubmitting]="loadingAction === 'fullname'"
-      [submitStatus]="fullNameFormStatus$ | async"
-      (submitted)="submitFullName()"
-    />
+    <app-form-layout [formGroup]="fullNameForm" [formObject]="fullNameFormObject"
+      [submitError]="fullNameFormError$ | async" [isSubmitting]="loadingAction === 'fullname'"
+      [submitStatus]="fullNameFormStatus$ | async" (submitted)="submitFullName()" />
   </div>
 </app-modal>
 
 <app-modal [isOpen]="isEmailModalOpen" (close)="closeEmailModal()">
   <div class="space-y-6">
     <div>
-      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.email.title' | translate }}</h3>
-       <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">
-        {{ emailChangeStep === 'form' ? ('account.modals.email.subtitle' | translate) : ('account.modals.email.codeSubtitle' | translate) }}
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.modals.email.title' | translate }}
+      </h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">
+        {{ emailChangeStep === 'form' ? ('account.modals.email.subtitle' | translate) :
+        ('account.modals.email.codeSubtitle' | translate) }}
       </p>
     </div>
-    <app-form-layout
-      [formGroup]="emailChangeForm"
-      [formObject]="emailChangeFormObject"
-      [submitError]="changeEmailFormError$ | async"
-      [isSubmitting]="loadingAction === 'email-change'"
-      [submitStatus]="changeEmailFormStatus$ | async"
-      (submitted)="submitEmailChange()"
-    />
+    <app-form-layout [formGroup]="emailChangeForm" [formObject]="emailChangeFormObject"
+      [submitError]="changeEmailFormError$ | async" [isSubmitting]="loadingAction === 'email-change'"
+      [submitStatus]="changeEmailFormStatus$ | async" (submitted)="submitEmailChange()" />
     <ng-template #emailChangeFooter>
       @if (emailChangeStep === 'code') {
-        <div class="space-y-2">
-          <app-label for="emailCode">{{ 'account.modals.email.codeLabel' | translate }}</app-label>
-          <div class="flex gap-2 sm:gap-4">
-            <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(emailChangeForm, 'code', $event)"></ng-otp-input>
-          </div>
-          @if (emailChangeForm.get('code')?.invalid && emailChangeForm.get('code')?.touched) {
-            <p class="text-xs text-error-500">{{ 'account.modals.email.codeError' | translate }}</p>
-          }
+      <div class="space-y-2">
+        <app-label for="emailCode">{{ 'account.modals.email.codeLabel' | translate }}</app-label>
+        <div class="flex gap-2 sm:gap-4">
+          <ng-otp-input [config]="codeInputConfig"
+            (onInputChange)="onOtpChange(emailChangeForm, 'code', $event)"></ng-otp-input>
         </div>
+        @if (emailChangeForm.get('code')?.invalid && emailChangeForm.get('code')?.touched) {
+        <p class="text-xs text-error-500">{{ 'account.modals.email.codeError' | translate }}</p>
+        }
+      </div>
       }
       <p class="text-xs text-amber-600 dark:text-amber-400">
         {{ 'account.modals.email.warning' | translate }}
       </p>
       @if (emailChangeStep === 'code') {
-        <button type="button"
-                class="w-full btn-custom-secondary"
-                (click)="resetEmailChangeFlow()"
-                [disabled]="loadingAction === 'email-change'">
-          {{ 'account.modals.email.changeTarget' | translate }}
-        </button>
+      <button type="button" class="w-full btn-custom-secondary" (click)="resetEmailChangeFlow()"
+        [disabled]="loadingAction === 'email-change'">
+        {{ 'account.modals.email.changeTarget' | translate }}
+      </button>
       }
     </ng-template>
   </div>
@@ -377,8 +382,10 @@
   <div class="space-y-6">
     <div class="flex items-center justify-between">
       <div>
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.title' | translate }}</h3>
-         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.auth.manage.subtitle' | translate }}</p>
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.title' | translate }}
+        </h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.auth.manage.subtitle' |
+          translate }}</p>
       </div>
     </div>
 
@@ -390,47 +397,45 @@
             <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.manage.email.desc' | translate }}</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
-                [ngClass]="badgeClass(currentAccount?.twoFactor?.email)">
-            {{ currentAccount?.twoFactor?.email ? ('account.status.active' | translate) : ('account.status.inactive' | translate) }}
+            [ngClass]="badgeClass(currentAccount?.twoFactor?.email)">
+            {{ currentAccount?.twoFactor?.email ? ('account.status.active' | translate) : ('account.status.inactive' |
+            translate) }}
           </span>
         </div>
         @if (emailStep === 'code') {
-          <div class="mt-4 space-y-4">
-            <app-form-layout
-              [formGroup]="emailForm"
-              [formObject]="emailTwoFactorFormObject"
-              [submitError]="emailFormError$ | async"
-              [isSubmitting]="loadingAction === 'email'"
-              [submitStatus]="emailFormStatus$ | async"
-              (submitted)="confirmEmailSetup()"
-            />
-            <ng-template #emailOtpHeader>
-              <app-label>
-                {{ 'account.auth.manage.email.codeLabel' | translate }}
-              </app-label>
-              <div class="flex gap-2 sm:gap-4">
-                <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(emailForm, 'code', $event)"></ng-otp-input>
-              </div>
-              @if (emailForm.get('code')?.invalid && emailForm.get('code')?.touched) {
-                <p class="text-xs text-error-500">{{ 'account.auth.manage.email.codeError' | translate }}</p>
-              }
-            </ng-template>
-          </div>
-        } @else {
-          <div class="mt-4 space-y-4">
-            <button type="button"
-                    class="w-full btn-custom-primary"
-                    [disabled]="loadingAction === 'email' || currentAccount?.twoFactor?.email || currentAccount?.twoFactor?.google"
-                    (click)="selectMethod('email')">
-              {{ currentAccount?.twoFactor?.email ? ('account.auth.manage.email.enabled' | translate) : ('account.auth.manage.email.start' | translate) }}
-            </button>
-            @if ((emailFormError$ | async); as emailStartError) {
-              <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailStartError }}</p>
+        <div class="mt-4 space-y-4">
+          <app-form-layout [formGroup]="emailForm" [formObject]="emailTwoFactorFormObject"
+            [submitError]="emailFormError$ | async" [isSubmitting]="loadingAction === 'email'"
+            [submitStatus]="emailFormStatus$ | async" (submitted)="confirmEmailSetup()" />
+          <ng-template #emailOtpHeader>
+            <app-label>
+              {{ 'account.auth.manage.email.codeLabel' | translate }}
+            </app-label>
+            <div class="flex gap-2 sm:gap-4">
+              <ng-otp-input [config]="codeInputConfig"
+                (onInputChange)="onOtpChange(emailForm, 'code', $event)"></ng-otp-input>
+            </div>
+            @if (emailForm.get('code')?.invalid && emailForm.get('code')?.touched) {
+            <p class="text-xs text-error-500">{{ 'account.auth.manage.email.codeError' | translate }}</p>
             }
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              {{ currentAccount?.twoFactor?.google ? ('account.auth.manage.email.locked' | translate) : ('account.auth.manage.email.helper' | translate) }}
-            </p>
-          </div>
+          </ng-template>
+        </div>
+        } @else {
+        <div class="mt-4 space-y-4">
+          <button type="button" class="w-full btn-custom-primary"
+            [disabled]="loadingAction === 'email' || currentAccount?.twoFactor?.email || currentAccount?.twoFactor?.google"
+            (click)="selectMethod('email')">
+            {{ currentAccount?.twoFactor?.email ? ('account.auth.manage.email.enabled' | translate) :
+            ('account.auth.manage.email.start' | translate) }}
+          </button>
+          @if ((emailFormError$ | async); as emailStartError) {
+          <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ emailStartError }}</p>
+          }
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            {{ currentAccount?.twoFactor?.google ? ('account.auth.manage.email.locked' | translate) :
+            ('account.auth.manage.email.helper' | translate) }}
+          </p>
+        </div>
         }
       </div>
 
@@ -441,58 +446,60 @@
             <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.manage.google.desc' | translate }}</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-semibold"
-                [ngClass]="badgeClass(currentAccount?.twoFactor?.google)">
-            {{ currentAccount?.twoFactor?.google ? ('account.status.active' | translate) : ('account.status.inactive' | translate) }}
+            [ngClass]="badgeClass(currentAccount?.twoFactor?.google)">
+            {{ currentAccount?.twoFactor?.google ? ('account.status.active' | translate) : ('account.status.inactive' |
+            translate) }}
           </span>
         </div>
         @if (googleStep === 'confirm') {
-          <div class="mt-4 space-y-3">
-            <div class="flex flex-col items-center gap-3 rounded-lg border border-gray-100 bg-gray-50 px-3 py-3 dark:border-gray-700 dark:bg-gray-800/60">
-              @if (googleSetup?.qrDataUrl) {
-                <img [src]="googleSetup?.qrDataUrl" alt="QR code" class="h-36 w-36 rounded-lg border border-gray-200 dark:border-gray-700 bg-white p-2">
-              } @else {
-                <div class="h-36 w-36 rounded-lg border border-dashed border-gray-300 dark:border-gray-700 flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">
-                  {{ 'account.auth.manage.google.qrPlaceholder' | translate }}
-                </div>
-              }
-              <div class="text-center">
-                <p class="text-xs font-semibold text-gray-700 dark:text-gray-200">{{ 'account.auth.manage.google.secret' | translate }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 break-all">{{ googleSetup?.secret }}</p>
-              </div>
+        <div class="mt-4 space-y-3">
+          <div
+            class="flex flex-col items-center gap-3 rounded-lg border border-gray-100 bg-gray-50 px-3 py-3 dark:border-gray-700 dark:bg-gray-800/60">
+            @if (googleSetup?.qrDataUrl) {
+            <img [src]="googleSetup?.qrDataUrl" alt="QR code"
+              class="h-36 w-36 rounded-lg border border-gray-200 dark:border-gray-700 bg-white p-2">
+            } @else {
+            <div
+              class="h-36 w-36 rounded-lg border border-dashed border-gray-300 dark:border-gray-700 flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">
+              {{ 'account.auth.manage.google.qrPlaceholder' | translate }}
             </div>
-            <app-form-layout
-              [formGroup]="googleForm"
-              [formObject]="googleTwoFactorFormObject"
-              [submitError]="googleFormError$ | async"
-              [isSubmitting]="loadingAction === 'google'"
-              [submitStatus]="googleFormStatus$ | async"
-              (submitted)="confirmGoogleSetup()"
-            />
-            <ng-template #googleOtpHeader>
-              <app-label>{{ 'account.auth.manage.google.codeLabel' | translate }}</app-label>
-              <div class="flex gap-2 sm:gap-4">
-                <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(googleForm, 'code', $event)"></ng-otp-input>
-              </div>
-              @if (googleForm.get('code')?.invalid && googleForm.get('code')?.touched) {
-                <p class="text-xs text-error-500">{{ 'account.auth.manage.google.codeError' | translate }}</p>
-              }
-            </ng-template>
-          </div>
-        } @else {
-          <div class="mt-4 space-y-4">
-            <button type="button"
-                    class="w-full btn-custom-primary"
-                    [disabled]="loadingAction === 'google' || currentAccount?.twoFactor?.google || currentAccount?.twoFactor?.email"
-                    (click)="selectMethod('google')">
-              {{ currentAccount?.twoFactor?.google ? ('account.auth.manage.google.enabled' | translate) : ('account.auth.manage.google.start' | translate) }}
-            </button>
-            @if ((googleFormError$ | async); as googleStartError) {
-              <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleStartError }}</p>
             }
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              {{ currentAccount?.twoFactor?.email ? ('account.auth.manage.google.locked' | translate) : ('account.auth.manage.google.helper' | translate) }}
-            </p>
+            <div class="text-center">
+              <p class="text-xs font-semibold text-gray-700 dark:text-gray-200">{{ 'account.auth.manage.google.secret' |
+                translate }}</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 break-all">{{ googleSetup?.secret }}</p>
+            </div>
           </div>
+          <app-form-layout [formGroup]="googleForm" [formObject]="googleTwoFactorFormObject"
+            [submitError]="googleFormError$ | async" [isSubmitting]="loadingAction === 'google'"
+            [submitStatus]="googleFormStatus$ | async" (submitted)="confirmGoogleSetup()" />
+          <ng-template #googleOtpHeader>
+            <app-label>{{ 'account.auth.manage.google.codeLabel' | translate }}</app-label>
+            <div class="flex gap-2 sm:gap-4">
+              <ng-otp-input [config]="codeInputConfig"
+                (onInputChange)="onOtpChange(googleForm, 'code', $event)"></ng-otp-input>
+            </div>
+            @if (googleForm.get('code')?.invalid && googleForm.get('code')?.touched) {
+            <p class="text-xs text-error-500">{{ 'account.auth.manage.google.codeError' | translate }}</p>
+            }
+          </ng-template>
+        </div>
+        } @else {
+        <div class="mt-4 space-y-4">
+          <button type="button" class="w-full btn-custom-primary"
+            [disabled]="loadingAction === 'google' || currentAccount?.twoFactor?.google || currentAccount?.twoFactor?.email"
+            (click)="selectMethod('google')">
+            {{ currentAccount?.twoFactor?.google ? ('account.auth.manage.google.enabled' | translate) :
+            ('account.auth.manage.google.start' | translate) }}
+          </button>
+          @if ((googleFormError$ | async); as googleStartError) {
+          <p class="text-sm font-medium text-error-600 mb-2" role="alert">{{ googleStartError }}</p>
+          }
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            {{ currentAccount?.twoFactor?.email ? ('account.auth.manage.google.locked' | translate) :
+            ('account.auth.manage.google.helper' | translate) }}
+          </p>
+        </div>
         }
       </div>
 
@@ -500,38 +507,40 @@
       <div class="p-5 border rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/60">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-sm font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.backup.title' | translate }}</p>
+            <p class="text-sm font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.backup.title' |
+              translate }}</p>
             <p class="text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.manage.backup.desc' | translate }}</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button"
-                    class="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 dark:border-brand-800 dark:text-brand-100 dark:bg-primary/10 dark:hover:bg-primary/20 disabled:opacity-60"
-                    [disabled]="!canRenewBackup() || loadingAction === 'backup'"
-                    (click)="renewBackupCodes()">
+              class="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 dark:border-brand-800 dark:text-brand-100 dark:bg-primary/10 dark:hover:bg-primary/20 disabled:opacity-60"
+              [disabled]="!canRenewBackup() || loadingAction === 'backup'" (click)="renewBackupCodes()">
               <i class="mdi mdi-reload mdi-18px"></i>
             </button>
             @if (backupCodes.length) {
-              <button type="button"
-                      class="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 bg-white hover:bg-gray-50 dark:border-gray-700 dark:text-gray-100 dark:bg-gray-900/60 dark:hover:bg-gray-800/70 disabled:opacity-50"
-                      (click)="downloadBackupCodes()">
-                <i class="mdi mdi-download mdi-18px"></i>
-              </button>
+            <button type="button"
+              class="h-10 w-10 inline-flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 bg-white hover:bg-gray-50 dark:border-gray-700 dark:text-gray-100 dark:bg-gray-900/60 dark:hover:bg-gray-800/70 disabled:opacity-50"
+              (click)="downloadBackupCodes()">
+              <i class="mdi mdi-download mdi-18px"></i>
+            </button>
             }
           </div>
         </div>
         @if (backupCodes.length) {
-          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 mt-3">
-            @for (code of backupCodes; track code) {
-              <div class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm font-semibold text-gray-800 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
-                {{ code }}
-              </div>
-            }
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 mt-3">
+          @for (code of backupCodes; track code) {
+          <div
+            class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm font-semibold text-gray-800 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
+            {{ code }}
           </div>
-          <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.manage.backup.hint' | translate }}</p>
+          }
+        </div>
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ 'account.auth.manage.backup.hint' | translate }}</p>
         } @else {
-          <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
-            {{ hasTwoFactorEnabled() ? ('account.auth.manage.backup.emptyEnabled' | translate) : ('account.auth.manage.backup.empty' | translate) }}
-          </p>
+        <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
+          {{ hasTwoFactorEnabled() ? ('account.auth.manage.backup.emptyEnabled' | translate) :
+          ('account.auth.manage.backup.empty' | translate) }}
+        </p>
         }
       </div>
       }
@@ -543,29 +552,28 @@
   <div class="space-y-6">
     <div class="flex items-center justify-between">
       <div>
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.disable.title' | translate }}</h3>
-         <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.auth.manage.disable.desc' | translate }}</p>
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">{{ 'account.auth.manage.disable.title' |
+          translate }}</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mr-9.5 sm:mr-11 pr-4">{{ 'account.auth.manage.disable.desc' |
+          translate }}</p>
       </div>
     </div>
 
     <div class="space-y-4">
-      <app-form-layout
-        [formGroup]="disableForm"
-        [formObject]="disableFormObject"
-        [submitError]="disableFormError$ | async"
-        [isSubmitting]="loadingAction === 'disable'"
-        [submitStatus]="disableFormStatus$ | async"
-        (submitted)="confirmDisable()"
-      />
+      <app-form-layout [formGroup]="disableForm" [formObject]="disableFormObject"
+        [submitError]="disableFormError$ | async" [isSubmitting]="loadingAction === 'disable'"
+        [submitStatus]="disableFormStatus$ | async" (submitted)="confirmDisable()" />
       <ng-template #disableCodeHeader>
         <app-label>
-          {{ disableStep === 'google_code' ? ('account.auth.manage.disable.googleLabel' | translate) : ('account.auth.manage.disable.codeLabel' | translate) }}
+          {{ disableStep === 'google_code' ? ('account.auth.manage.disable.googleLabel' | translate) :
+          ('account.auth.manage.disable.codeLabel' | translate) }}
         </app-label>
         <div class="flex gap-2 sm:gap-4">
-          <ng-otp-input [config]="codeInputConfig" (onInputChange)="onOtpChange(disableForm, 'code', $event)"></ng-otp-input>
+          <ng-otp-input [config]="codeInputConfig"
+            (onInputChange)="onOtpChange(disableForm, 'code', $event)"></ng-otp-input>
         </div>
         @if (disableForm.get('code')?.invalid && disableForm.get('code')?.touched) {
-          <p class="text-xs text-error-500">{{ 'account.auth.manage.disable.codeError' | translate }}</p>
+        <p class="text-xs text-error-500">{{ 'account.auth.manage.disable.codeError' | translate }}</p>
         }
       </ng-template>
     </div>

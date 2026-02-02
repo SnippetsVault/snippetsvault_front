@@ -1,0 +1,38 @@
+plan:
+  title: "Abonnement"
+  subtitle: "Gérez votre abonnement, vos moyens de paiement et vos factures."
+  details:
+    title: "Détails du plan"
+  current_plan: "Plan actuel"
+  cost: "Coût"
+  renewal_date: "Date de renouvellement"
+  status: "Statut"
+  payment_methods:
+    title: "Moyens de paiement"
+    expires: "Expire le"
+    empty: "Aucun moyen de paiement enregistré."
+  invoices:
+    title: "Factures"
+    date: "Date"
+    amount: "Montant"
+    status: "Statut"
+    download: "Télécharger"
+    pdf: "PDF"
+    empty: "Aucune facture trouvée."
+  no_subscription: "Vous n'avez pas d'abonnement actif."
+  check_pricing: "Voir les tarifs"
+  status_label:
+    active: "Actif"
+    trialing: "En essai"
+    canceled: "Annulé"
+    incomplete: "Incomplet"
+    incomplete_expired: "Expiré"
+    past_due: "En retard"
+    unpaid: "Impayé"
+    paused: "En pause"
+  invoice_status:
+    paid: "Payée"
+    open: "Ouverte"
+    void: "Annulée"
+    uncollectible: "Irrécouvrable"
+    draft: "Brouillon"
