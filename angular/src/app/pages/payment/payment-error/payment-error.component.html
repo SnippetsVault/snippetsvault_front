@@ -1,35 +1,36 @@
-<div class="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
+@if (planName != null) {
+  <div class="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
     <div
-        class="w-full max-w-md rounded-2xl bg-white dark:bg-gray-800 p-8 text-center shadow-xl ring-1 ring-gray-900/5 dark:ring-white/10">
-        <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-600 dark:text-red-400" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-        </div>
+      class="w-full max-w-md rounded-2xl bg-white dark:bg-gray-800 p-8 text-center shadow-xl ring-1 ring-gray-900/5 dark:ring-white/10">
+      <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-600 dark:text-red-400" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </div>
 
-        <h1 class="mb-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-            {{ 'payment.error.title' | translate }}
-        </h1>
+      <h1 class="mb-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+        {{ 'payment.error.title' | translate }}
+      </h1>
 
-        @if (planName) {
+      @if (planName) {
         <p class="mb-8 text-gray-500 dark:text-gray-400"
-            [innerHTML]="'payment.error.description' | translate: { plan: ('pricing.plans.' + planName + '.name' | translate) }">
+           [innerHTML]="'payment.error.description' | translate: { plan: ('pricing.plans.' + planName + '.name' | translate) }">
         </p>
-        } @else {
+      } @else {
         <p class="mb-8 text-gray-500 dark:text-gray-400" [innerHTML]="'payment.error.description_default' | translate">
         </p>
-        }
+      }
 
-        <div class="flex flex-col gap-3">
-            <a routerLink="/pricing"
-                class="inline-flex w-full items-center justify-center rounded-lg bg-primary px-5 py-3 text-center text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-900 transition-colors duration-200">
-                {{ 'payment.error.retryButton' | translate }}
-            </a>
-            <a routerLink="/dashboard"
-                class="inline-flex w-full items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-3 text-center text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700 dark:focus:ring-gray-700 transition-colors duration-200">
-                {{ 'payment.error.dashboardButton' | translate }}
-            </a>
-        </div>
+      <div class="flex flex-col gap-3">
+        <a routerLink="/pricing" class="btn-custom-primary w-full">
+          {{ 'payment.error.retryButton' | translate }}
+        </a>
+        <a routerLink="/dashboard" class="btn-custom-secondary w-full">
+          {{ 'payment.error.dashboardButton' | translate }}
+        </a>
+      </div>
     </div>
-</div>
+  </div>
+
+}

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { PaymentService } from '../../../services/payment.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
@@ -11,11 +11,12 @@ import {TranslatePipe} from '../../../pipe/translate.pipe';
     templateUrl: './payment-success.component.html',
 })
 export class PaymentSuccessComponent implements OnInit {
-    planName: string = '';
+    planName: string | null = null;
 
     constructor(
         private route: ActivatedRoute,
-        private paymentService: PaymentService
+        private paymentService: PaymentService,
+        private router: Router,
     ) { }
 
     ngOnInit() {
@@ -26,8 +27,12 @@ export class PaymentSuccessComponent implements OnInit {
                     next: (data) => {
                         this.planName = data.plan;
                     },
-                    error: (err) => console.error(err)
+                    error: (err) => {
+                      this.router.navigate(['/']);
+                    }
                 });
+            }else {
+              this.router.navigate(['/']);
             }
         });
     }
