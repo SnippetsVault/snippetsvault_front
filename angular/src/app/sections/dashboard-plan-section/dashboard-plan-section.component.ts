@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AccountService } from '../../services/account.service';
 import { TranslatePipe } from '../../pipe/translate.pipe';
-
+import { finalize } from 'rxjs';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -12,31 +12,28 @@ import { RouterLink } from '@angular/router';
     templateUrl: './dashboard-plan-section.component.html',
 })
 export class DashboardPlanSectionComponent implements OnInit {
-    subscriptionData: any = null;
+    subscriptionData: any;
     loading = true;
-    error: string | null = null;
+    planName = '';
+    amount = 0;
 
     constructor(private accountService: AccountService) { }
 
-    ngOnInit() {
-        this.accountService.getSubscriptionDetails().subscribe({
+    ngOnInit(): void {
+        this.loading = true;
+        this.accountService.getSubscriptionDetails().pipe(
+            finalize(() => this.loading = false)
+        ).subscribe({
             next: (data) => {
                 this.subscriptionData = data;
-                this.loading = false;
+                if (data?.subscription?.plan) {
+                    this.planName = data.subscription.plan.nickname || 'pro'; // Default or retrieve
+                    this.amount = data.subscription.plan.amount / 100;
+                }
             },
             error: (err) => {
                 console.error('Failed to load subscription details', err);
-                this.error = 'Failed to load subscription details';
-                this.loading = false;
             }
         });
-    }
-
-    get planName(): string {
-        return this.subscriptionData?.subscription?.plan?.name || 'No Active Plan';
-    }
-
-    get amount(): number {
-        return this.subscriptionData?.subscription?.plan?.amount / 100 || 0;
     }
 }

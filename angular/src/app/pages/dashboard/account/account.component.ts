@@ -21,7 +21,7 @@ import { UserService } from '../../../services/user.service';
 import { FormLayoutComponent } from '../../../layouts/form-layout/form-layout.component';
 import { FormErrorService } from '../../../services/form-error.service';
 import { CustomValidators } from '../../../validators/custom-validators';
-import { DashboardPlanSectionComponent } from '../../../sections/plan/dashboard-plan-section.component';
+import { DashboardPlanSectionComponent } from '../../../sections/dashboard-plan-section/dashboard-plan-section.component';
 
 @Component({
   selector: 'app-account',
