@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '../../../components/button/button.component';
 import { AccountService } from '../../../services/account.service';
-import { PRICING_PLANS, PricingPlan } from '../../../config/pricing.config';
+import { PricingPlan } from '../../../config/pricing.config';
 import { TranslatePipe } from '../../../pipe/translate.pipe';
 
 @Component({
@@ -25,18 +25,5 @@ export class BillingPlanComponent implements OnInit {
 
   constructor(private accountService: AccountService) { }
 
-  ngOnInit() {
-    this.accountService.getSubscriptionDetails().subscribe({
-      next: (details) => {
-        this.subscriptionDetails = details;
-        const planId = details?.plan?.toLowerCase() || 'personal';
-        this.currentPlan = PRICING_PLANS.find(p => p.id === planId) || PRICING_PLANS[0];
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.currentPlan = PRICING_PLANS[0];
-        this.isLoading = false;
-      }
-    });
-  }
+  ngOnInit() {}
 }
