@@ -3,14 +3,19 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs';
 
+export interface CheckoutResponse {
+    type: 'checkout_session' | 'subscription_updated' | 'error';
+    url: string;
+}
+
 @Injectable({
     providedIn: 'root'
 })
 export class PaymentService {
     constructor(private http: HttpClient) { }
 
-    createCheckoutSession(plan: string, interval: string): Observable<{ url: string }> {
-        return this.http.post<{ url: string }>(`${environment.apiUrl}/payment/checkout`, { plan, interval });
+    createCheckoutSession(plan: string, interval: string): Observable<CheckoutResponse> {
+        return this.http.post<CheckoutResponse>(`${environment.apiUrl}/payment/checkout`, { plan, interval });
     }
 
     getSession(sessionId: string): Observable<{ plan: string }> {

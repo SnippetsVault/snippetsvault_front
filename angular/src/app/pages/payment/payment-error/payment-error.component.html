@@ -1,36 +1,45 @@
-@if (planName != null) {
-  <div class="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
-    <div
-      class="w-full max-w-md rounded-2xl bg-white dark:bg-gray-800 p-8 text-center shadow-xl ring-1 ring-gray-900/5 dark:ring-white/10">
-      <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-600 dark:text-red-400" fill="none"
-             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </div>
+@if (planName != null || errorType !== 'default') {
+<div class="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
+  <div
+    class="w-full max-w-md rounded-2xl bg-white dark:bg-gray-800 p-8 text-center shadow-xl ring-1 ring-gray-900/5 dark:ring-white/10">
+    @if (errorType === 'already_subscribed') {
+    <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/30">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-600 dark:text-amber-400" fill="none"
+        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+    </div>
+    } @else {
+    <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-600 dark:text-red-400" fill="none"
+        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </div>
+    }
 
-      <h1 class="mb-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-        {{ 'payment.error.title' | translate }}
-      </h1>
+    <h1 class="mb-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+      {{ getTitleKey() | translate }}
+    </h1>
 
-      @if (planName) {
-        <p class="mb-8 text-gray-500 dark:text-gray-400"
-           [innerHTML]="'payment.error.description' | translate: { plan: ('pricing.plans.' + planName + '.name' | translate) }">
-        </p>
-      } @else {
-        <p class="mb-8 text-gray-500 dark:text-gray-400" [innerHTML]="'payment.error.description_default' | translate">
-        </p>
-      }
+    @if (planName) {
+    <p class="mb-8 text-gray-500 dark:text-gray-400"
+      [innerHTML]="getDescriptionKey() | translate: { plan: ('pricing.plans.' + planName + '.name' | translate) }">
+    </p>
+    } @else {
+    <p class="mb-8 text-gray-500 dark:text-gray-400" [innerHTML]="getDescriptionKey() | translate">
+    </p>
+    }
 
-      <div class="flex flex-col gap-3">
-        <a routerLink="/pricing" class="btn-custom-primary w-full">
-          {{ 'payment.error.retryButton' | translate }}
-        </a>
-        <a routerLink="/dashboard" class="btn-custom-secondary w-full">
-          {{ 'payment.error.dashboardButton' | translate }}
-        </a>
-      </div>
+    <div class="flex flex-col gap-3">
+      <a routerLink="/pricing" class="btn-custom-primary w-full">
+        {{ 'payment.error.retryButton' | translate }}
+      </a>
+      <a routerLink="/dashboard" class="btn-custom-secondary w-full">
+        {{ 'payment.error.dashboardButton' | translate }}
+      </a>
     </div>
   </div>
-
+</div>
 }

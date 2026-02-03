@@ -27,11 +27,13 @@ import { TeamVaultsComponent } from './pages/dashboard/team/team-vaults/team-vau
 import { PricingComponent } from './pages/pricing/pricing.component';
 import { PaymentSuccessComponent } from './pages/payment/payment-success/payment-success.component';
 import { PaymentErrorComponent } from './pages/payment/payment-error/payment-error.component';
+import { PlanUpdatedComponent } from './pages/payment/plan-updated/plan-updated.component';
 
 export const routes: Routes = [
   { path: 'pricing', component: PricingComponent, data: { titleKey: 'general.titles.pricing' } },
   { path: 'payment/success', component: PaymentSuccessComponent, data: { titleKey: 'general.titles.paymentSuccess' } },
   { path: 'payment/error', component: PaymentErrorComponent, data: { titleKey: 'general.titles.paymentError' } },
+  { path: 'payment/updated', component: PlanUpdatedComponent, data: { titleKey: 'general.titles.planUpdated' } },
   { path: 'signin', component: SignInComponent, data: { titleKey: 'general.titles.signin' } },
   { path: 'signup', component: SignUpComponent, data: { titleKey: 'general.titles.signup' } },
   { path: 'forgot-password', component: ForgotPasswordComponent, data: { titleKey: 'general.titles.forgotPassword' } },

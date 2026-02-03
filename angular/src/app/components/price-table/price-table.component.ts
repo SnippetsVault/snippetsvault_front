@@ -67,7 +67,7 @@ export class PriceTableComponent implements OnInit {
   subscribe(plan: string): void {
     const interval = this.isMonthly ? 'monthly' : 'yearly';
     this.paymentService.createCheckoutSession(plan, interval).subscribe({
-      next: (response: { url: string }) => {
+      next: (response) => {
         window.location.href = response.url;
       },
       error: (error: unknown) => {

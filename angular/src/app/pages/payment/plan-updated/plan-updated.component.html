@@ -1,0 +1,54 @@
+@if (previousPlan && newPlan) {
+<div class="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
+    <div
+        class="w-full max-w-md rounded-2xl bg-white dark:bg-gray-800 p-8 text-center shadow-xl ring-1 ring-gray-900/5 dark:ring-white/10">
+        <div
+            class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600 dark:text-blue-400" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+        </div>
+
+        <h1 class="mb-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+            {{ 'payment.updated.title' | translate }}
+        </h1>
+
+        <p class="mb-6 text-gray-500 dark:text-gray-400" [innerHTML]="'payment.updated.description' | translate: {
+           previousPlan: ('pricing.plans.' + previousPlan + '.name' | translate),
+           newPlan: ('pricing.plans.' + newPlan + '.name' | translate)
+         }">
+        </p>
+
+        <div class="mb-6 rounded-lg bg-gray-50 dark:bg-gray-700/50 p-4">
+            <div class="flex items-center justify-center gap-4">
+                <div class="text-center">
+                    <div class="text-sm text-gray-500 dark:text-gray-400">{{ 'payment.updated.from' | translate }}</div>
+                    <div class="font-semibold text-gray-700 dark:text-gray-300 line-through">
+                        {{ 'pricing.plans.' + previousPlan + '.name' | translate }}
+                    </div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+                <div class="text-center">
+                    <div class="text-sm text-gray-500 dark:text-gray-400">{{ 'payment.updated.to' | translate }}</div>
+                    <div class="font-semibold text-blue-600 dark:text-blue-400">
+                        {{ 'pricing.plans.' + newPlan + '.name' | translate }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+            {{ 'payment.updated.proration_info' | translate }}
+        </p>
+
+        <a routerLink="/dashboard" class="btn-custom-primary w-full">
+            {{ 'payment.updated.button' | translate }}
+        </a>
+    </div>
+</div>
+}
