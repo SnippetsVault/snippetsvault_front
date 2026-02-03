@@ -10,7 +10,6 @@ export type ButtonStatus = 'success' | 'error' | null;
   ],
   templateUrl: './button.component.html',
   styles: ``,
-  host: {},
 })
 export class ButtonComponent {
 

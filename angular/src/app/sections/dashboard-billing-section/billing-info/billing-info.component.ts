@@ -11,9 +11,6 @@ import {ButtonComponent} from '../../../components/button/button.component';
     ButtonComponent,
   ],
   templateUrl: './billing-info.component.html',
-  host: {
-    class: 'rounded-2xl border border-gray-200 bg-white xl:w-2/6 dark:border-gray-800 dark:bg-white/3',
-  },
 })
 export class BillingInfoComponent {
 
