@@ -31,6 +31,7 @@ export class DataTableComponent implements OnInit, OnDestroy {
   @Input() isLoading: boolean = false;
   @Input() showHeader: boolean = true;
   @Input() showFooter: boolean = true;
+  @Input() noBorder: boolean = false;
 
   @Output() pageChange = new EventEmitter<number>();
   @Output() itemsPerPageChange = new EventEmitter<number>();

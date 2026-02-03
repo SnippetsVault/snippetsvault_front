@@ -1,0 +1,24 @@
+billing:
+  invoice:
+    name: "Nom"
+    date: "Date"
+    price: "Prix"
+    plan: "Plan"
+    status: "Statut"
+    actions: "Actions"
+    download: "Télécharger"
+    view: "Voir"
+    status:
+      paid: "Payé"
+      unpaid: "Impayé"
+  plan:
+    title: "Détails du plan"
+    current_plan: "Plan Actuel"
+    renewal_date: "Date de renouvellement"
+    monthly_limits: "Limites mensuelles"
+    cost: "Coût"
+    benefits: "Avantages du plan"
+    cancel: "Annuler l'abonnement"
+    upgrade: "Mettre à niveau"
+    usage: "Utilisation"
+

@@ -16,4 +16,8 @@ export class PaymentService {
     getSession(sessionId: string): Observable<{ plan: string }> {
         return this.http.get<{ plan: string }>(`${environment.apiUrl}/payment/session/${sessionId}`);
     }
+
+    getPlans(): Observable<any[]> {
+        return this.http.get<any[]>(`${environment.apiUrl}/public/plans`);
+    }
 }

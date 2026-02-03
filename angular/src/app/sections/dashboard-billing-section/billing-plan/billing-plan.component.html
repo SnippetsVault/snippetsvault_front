@@ -1,0 +1,94 @@
+<ng-container *ngIf="!isLoading && currentPlan">
+  <div class="px-6 py-5">
+    <h3 class="text-base font-medium text-gray-800 dark:text-white/90">
+      {{ 'billing.plan.title' | translate }}
+    </h3>
+  </div>
+  <div
+    class="grid grid-cols-1 gap-6 border-t border-gray-200 p-4 sm:p-6 lg:grid-cols-1 xl:grid-cols-2 dark:border-gray-800">
+    <!-- List -->
+    <div>
+      <ul
+        class="divide-y divide-gray-100 rounded-t-xl border border-gray-200 p-5 dark:divide-gray-800 dark:border-gray-800">
+        <li class="py-3 first:pt-0">
+          <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+            {{ 'billing.plan.current_plan' | translate }}
+          </span>
+          <span class="block text-sm font-medium text-gray-700 dark:text-gray-400">
+            {{ currentPlan.translationKey + '.name' | translate }}
+          </span>
+        </li>
+        <!-- Cost -->
+        <li class="py-3">
+          <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+            {{ 'billing.plan.cost' | translate }}
+          </span>
+          <span class="block text-sm font-medium text-gray-700 dark:text-gray-400">
+            {{ subscriptionDetails?.cost || (currentPlan.translationKey + '.price_monthly' | translate) }}
+            <span class="text-xs text-gray-500 dark:text-gray-400">
+              {{ 'pricing.per_month' | translate }}
+            </span>
+          </span>
+        </li>
+        <!-- Renewal Date -->
+        <li class="py-3" *ngIf="subscriptionDetails?.renewalDate">
+          <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+            {{ 'billing.plan.renewal_date' | translate }}
+          </span>
+          <span class="block text-sm font-medium text-gray-700 dark:text-gray-400">
+            {{ subscriptionDetails.renewalDate | date:'mediumDate' }}
+          </span>
+        </li>
+      </ul>
+
+      <!-- Usage (Optional: Show only if available in subscriptionDetails) -->
+      <div *ngIf="subscriptionDetails?.usage"
+        class="rounded-b-xl border border-t-0 border-gray-200 p-5 dark:border-gray-800">
+        <div class="mb-5 flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-400">
+            {{ 'billing.plan.usage' | translate }}
+          </span>
+          <span class="text-sm text-gray-700 dark:text-gray-400">
+            {{ subscriptionDetails.usage.used }} of {{ subscriptionDetails.usage.limit }} {{ 'used' }}
+          </span>
+        </div>
+        <!-- Progress -->
+        <div class="relative h-2 w-full rounded-sm bg-gray-200 dark:bg-gray-800">
+          <div class="bg-brand-500 absolute left-0 h-full rounded-sm"
+            [style.width.%]="(subscriptionDetails.usage.used / subscriptionDetails.usage.limit) * 100"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits -->
+    <div>
+      <h3 class="mb-6 text-base font-medium text-gray-800 dark:text-white/90">
+        {{ 'billing.plan.benefits' | translate }}
+      </h3>
+      <ul class="space-y-3.5">
+        <li *ngFor="let feature of currentPlan.features" class="flex items-center gap-2.5">
+          <svg class="text-gray-700 dark:text-gray-500" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+            viewBox="0 0 16 16" fill="none">
+            <path d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
+            {{ feature.text | translate }}
+          </span>
+        </li>
+      </ul>
+
+      <div class="mt-24 w-full">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <app-button variant="outline" className="w-full h-11">
+            {{ 'billing.plan.cancel' | translate }}
+          </app-button>
+          <app-button variant="primary" className="w-full h-11">
+            {{ 'billing.plan.upgrade' | translate }}
+          </app-button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ng-container>

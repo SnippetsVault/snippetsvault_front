@@ -21,13 +21,13 @@ import { UserService } from '../../../services/user.service';
 import { FormLayoutComponent } from '../../../layouts/form-layout/form-layout.component';
 import { FormErrorService } from '../../../services/form-error.service';
 import { CustomValidators } from '../../../validators/custom-validators';
-import { DashboardPlanSectionComponent } from '../../../sections/dashboard-plan-section/dashboard-plan-section.component';
+import { DashboardBillingSectionComponent } from '../../../sections/dashboard-billing-section/dashboard-billing-section.component';
 
 @Component({
   selector: 'app-account',
   templateUrl: './account.component.html',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, FormLayoutComponent, DashboardPlanSectionComponent],
+  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, FormLayoutComponent, DashboardBillingSectionComponent],
 })
 export class AccountComponent {
   account$: Observable<UserAccount>;

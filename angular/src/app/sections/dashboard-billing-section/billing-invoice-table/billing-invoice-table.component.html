@@ -1,0 +1,44 @@
+<div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3">
+  <div class="px-6">
+    <div class="flex flex-col justify-between gap-5 py-4 sm:flex-row sm:items-center">
+      <div>
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
+          Invoices
+        </h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          Access all your previous invoices.
+        </p>
+      </div>
+      <div>
+        <button (click)="onDownloadAll()" type="button"
+          class="shadow-theme-xs flex w-full justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/3 dark:hover:text-gray-200">
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <path
+              d="M17.1661 13.333V15.4163C17.1661 16.1067 16.6064 16.6663 15.9161 16.6663H5.08203C4.39168 16.6663 3.83203 16.1067 3.83203 15.4163V13.333M10.5004 13.333L10.5005 3.33301M6.64456 9.47918L10.4986 13.3308L14.3529 9.47918"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          Download All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-data-table [data]="invoices" [columns]="columns" [totalItems]="totalInvoices" [itemsPerPage]="itemsPerPage"
+    [currentPage]="currentPage" [showHeader]="false" [noBorder]="true" (pageChange)="onPageChange($event)"
+    (itemsPerPageChange)="onItemsPerPageChange($event)" />
+
+  <ng-template #invoiceActionsTemplate let-invoice>
+    <div class="flex items-center justify-end gap-2">
+      <button type="button" (click)="onDownloadInvoice(invoice.id)"
+        class="shadow-theme-xs inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-white/3 dark:hover:text-gray-200"
+        title="Download">
+        <i class="mdi mdi-18px mdi-tray-arrow-down"></i>
+      </button>
+      <button type="button" (click)="onViewInvoice(invoice.id)"
+        class="shadow-theme-xs inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-white/3 dark:hover:text-gray-200"
+        title="View">
+        <i class="mdi mdi-18px mdi-eye-outline"></i>
+      </button>
+    </div>
+  </ng-template>
+</div>
