@@ -1,15 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { DataTableComponent } from '../../../components/table/data-table/data-table.component';
 import { TableColumn } from '../../../components/table/table.model';
 
 interface Invoice {
-  id: number;
+  id: string | number;
   name: string;
   date: string;
   price: string;
   plan: string;
   status: string;
+  pdfUrl?: string;
 }
 
 @Component({
@@ -23,104 +24,26 @@ interface Invoice {
 export class BillingInvoiceTableComponent implements OnInit {
   @ViewChild('invoiceActionsTemplate', { static: true }) invoiceActionsTemplate!: TemplateRef<any>;
 
-  invoices: Invoice[] = [
-    {
-      id: 1,
-      name: 'Invoice #012 - May 2024',
-      date: '2024-05-01',
-      price: '$120.00',
-      plan: 'Starter Plan',
-      status: 'Paid'
-    },
-    {
-      id: 2,
-      name: 'Invoice #013 - June 2024',
-      date: '2024-06-01',
-      price: '$120.00',
-      plan: 'Starter Plan',
-      status: 'Paid'
-    },
-    {
-      id: 3,
-      name: 'Invoice #014 - July 2024',
-      date: '2024-07-01',
-      price: '$120.00',
-      plan: 'Starter Plan',
-      status: 'Unpaid'
-    },
-    {
-      id: 4,
-      name: 'Invoice #015 - August 2024',
-      date: '2024-08-01',
-      price: '$250.00',
-      plan: 'Pro Plan',
-      status: 'Paid'
-    },
-    {
-      id: 5,
-      name: 'Invoice #016 - September 2024',
-      date: '2024-09-01',
-      price: '$250.00',
-      plan: 'Pro Plan',
-      status: 'Paid'
-    },
-    {
-      id: 6,
-      name: 'Invoice #017 - October 2024',
-      date: '2024-10-01',
-      price: '$250.00',
-      plan: 'Pro Plan',
-      status: 'Unpaid'
-    },
-    {
-      id: 7,
-      name: 'Invoice #018 - November 2024',
-      date: '2024-11-01',
-      price: '$500.00',
-      plan: 'Enterprise Plan',
-      status: 'Paid'
-    },
-    {
-      id: 8,
-      name: 'Invoice #019 - December 2024',
-      date: '2024-12-01',
-      price: '$500.00',
-      plan: 'Enterprise Plan',
-      status: 'Paid'
-    },
-    {
-      id: 9,
-      name: 'Invoice #020 - January 2025',
-      date: '2025-01-01',
-      price: '$500.00',
-      plan: 'Enterprise Plan',
-      status: 'Unpaid'
-    },
-    {
-      id: 10,
-      name: 'Invoice #021 - February 2025',
-      date: '2025-02-01',
-      price: '$500.00',
-      plan: 'Enterprise Plan',
-      status: 'Paid'
-    },
-    {
-      id: 11,
-      name: 'Invoice #022 - March 2025',
-      date: '2025-03-01',
-      price: '$120.00',
-      plan: 'Starter Plan',
-      status: 'Paid'
-    },
-    {
-      id: 12,
-      name: 'Invoice #023 - April 2025',
-      date: '2025-04-01',
-      price: '$120.00',
-      plan: 'Starter Plan',
-      status: 'Unpaid'
+  _invoices: Invoice[] = [];
+
+  @Input('invoices')
+  set invoicesData(data: any[]) {
+    if (data) {
+      this._invoices = data.map(inv => ({
+        id: inv.id,
+        name: 'Invoice',
+        date: new Date(inv.created * 1000).toISOString().split('T')[0], // Simple date format YYYY-MM-DD
+        price: (inv.amount_paid / 100).toFixed(2) + ' ' + inv.currency.toUpperCase(),
+        plan: '-',
+        status: inv.status.charAt(0).toUpperCase() + inv.status.slice(1),
+        pdfUrl: inv.invoice_pdf
+      }));
     }
-  ];
+  }
+
+  get invoices(): Invoice[] {
+    return this._invoices;
+  }
 
   currentPage: number = 1;
   itemsPerPage: number = 5;
@@ -191,11 +114,18 @@ export class BillingInvoiceTableComponent implements OnInit {
     console.log('Download All clicked');
   }
 
-  onDownloadInvoice(id: number): void {
-    console.log(`Download invoice ${id}`);
+  onDownloadInvoice(id: string | number): void {
+    const invoice = this.invoices.find(inv => inv.id === id);
+    if (invoice && invoice.pdfUrl) {
+      window.open(invoice.pdfUrl, '_blank');
+    }
   }
 
-  onViewInvoice(id: number): void {
-    console.log(`View invoice ${id}`);
+  onViewInvoice(id: string | number): void {
+    const invoice = this.invoices.find(inv => inv.id === id);
+    if (invoice && invoice.pdfUrl) {
+      window.open(invoice.pdfUrl, '_blank');
+    }
   }
 }
+

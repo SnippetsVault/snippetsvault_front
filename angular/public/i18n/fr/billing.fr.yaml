@@ -21,4 +21,10 @@ billing:
     cancel: "Annuler l'abonnement"
     upgrade: "Mettre à niveau"
     usage: "Utilisation"
+  payment_methods:
+    title: "Moyens de paiement"
+  no_plan:
+    title: "Aucun plan actif"
+    description: "Vous n'avez pas de plan actif. Veuillez consulter notre page de tarifs pour choisir un plan."
+    button: "Voir les tarifs"
 

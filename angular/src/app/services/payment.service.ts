@@ -25,4 +25,8 @@ export class PaymentService {
     getPlans(): Observable<any[]> {
         return this.http.get<any[]>(`${environment.apiUrl}/public/plans`);
     }
+
+    getBilling(): Observable<any> {
+        return this.http.get<any>(`${environment.apiUrl}/payment/billing`);
+    }
 }

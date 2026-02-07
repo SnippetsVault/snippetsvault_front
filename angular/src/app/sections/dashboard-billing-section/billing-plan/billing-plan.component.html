@@ -1,38 +1,39 @@
-
 <div class="px-6 py-5">
   <h3 class="text-base font-medium text-gray-800 dark:text-white/90">
     {{ 'billing.plan.title' | translate }}
   </h3>
 </div>
-<div class="grid grid-cols-1 gap-6 border-t border-gray-200 p-4 sm:p-6 lg:grid-cols-1 xl:grid-cols-2 dark:border-gray-800">
+<div
+  class="grid grid-cols-1 gap-6 border-t border-gray-200 p-4 sm:p-6 lg:grid-cols-1 xl:grid-cols-2 dark:border-gray-800">
   <div>
-    <ul class="divide-y divide-gray-100 rounded-xl border border-gray-200 p-5 dark:divide-gray-800 dark:border-gray-800">
+    <ul
+      class="divide-y divide-gray-100 rounded-xl border border-gray-200 p-5 dark:divide-gray-800 dark:border-gray-800">
       <li class="py-3 first:pt-0">
-          <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
-            {{ 'billing.plan.current_plan' | translate }}
-          </span>
-        <span class="block text-sm font-medium text-gray-700 dark:text-gray-400">
-            Professional
-          </span>
+        <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+          {{ 'billing.plan.current_plan' | translate }}
+        </span>
+        <span class="block text-sm font-medium text-gray-700 dark:text-gray-400 capitalize">
+          {{ plan?.plan?.name || 'Unknown Plan' }}
+        </span>
       </li>
       <li class="py-3">
-          <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
-            {{ 'billing.plan.cost' | translate }}
-          </span>
+        <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+          {{ 'billing.plan.cost' | translate }}
+        </span>
         <span class="block text-sm font-medium text-gray-700 dark:text-gray-400">
-            $199.00
-            <span class="text-xs text-gray-500 dark:text-gray-400">
-              /month
-            </span>
+          {{ (plan?.plan?.amount / 100) | currency: (plan?.plan?.currency | uppercase) : 'symbol' }}
+          <span class="text-xs text-gray-500 dark:text-gray-400 lowercase">
+            / {{ plan?.plan?.interval }}
           </span>
+        </span>
       </li>
       <li class="pt-3">
-          <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
-            {{ 'billing.plan.renewal_date' | translate }}
-          </span>
+        <span class="block space-y-1.5 text-sm font-normal text-gray-500 dark:text-gray-400">
+          {{ 'billing.plan.renewal_date' | translate }}
+        </span>
         <span class="block text-sm font-medium text-gray-700 dark:text-gray-400">
-            Mar 22, 2028
-          </span>
+          {{ plan?.current_period_end * 1000 | date:'mediumDate' }}
+        </span>
       </li>
     </ul>
   </div>
@@ -42,144 +43,72 @@
     </h3>
     <ul class="space-y-3.5">
       <li class="flex items-center gap-2.5">
-        <svg
-          class="text-gray-700 dark:text-gray-500"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <path
-            d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="text-gray-700 dark:text-gray-500" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+          viewBox="0 0 16 16" fill="none">
+          <path d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
-            25,500 orders per month
-          </span>
+          25,500 orders per month
+        </span>
       </li>
       <li class="flex items-center gap-2.5">
-        <svg
-          class="text-gray-700 dark:text-gray-500"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <path
-            d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="text-gray-700 dark:text-gray-500" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+          viewBox="0 0 16 16" fill="none">
+          <path d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
-            Unlimited integrations
-          </span>
+          Unlimited integrations
+        </span>
       </li>
       <li class="flex items-center gap-2.5">
-        <svg
-          class="text-gray-700 dark:text-gray-500"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <path
-            d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="text-gray-700 dark:text-gray-500" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+          viewBox="0 0 16 16" fill="none">
+          <path d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
-            Exclusive AutoFile discount
-          </span>
+          Exclusive AutoFile discount
+        </span>
       </li>
       <li class="flex items-center gap-2.5">
-        <svg
-          class="text-gray-700 dark:text-gray-500"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <path
-            d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="text-gray-700 dark:text-gray-500" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+          viewBox="0 0 16 16" fill="none">
+          <path d="M12.5 4.86133L6.2221 11.1392L3.5 8.41713" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
-            10 GB Storage
-          </span>
+          10 GB Storage
+        </span>
       </li>
       <li class="flex items-center gap-2.5">
-        <svg
-          class="text-gray-400"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <path
-            d="M4.5 11.4992L11.4986 4.50058M4.5 4.50049L11.4986 11.4991"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+          fill="none">
+          <path d="M4.5 11.4992L11.4986 4.50058M4.5 4.50049L11.4986 11.4991" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="text-sm font-medium text-gray-400 line-through">
-            Custom Templates
-          </span>
+          Custom Templates
+        </span>
       </li>
       <li class="flex items-center gap-2.5">
-        <svg
-          class="text-gray-400"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <path
-            d="M4.5 11.4992L11.4986 4.50058M4.5 4.50049L11.4986 11.4991"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+        <svg class="text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+          fill="none">
+          <path d="M4.5 11.4992L11.4986 4.50058M4.5 4.50049L11.4986 11.4991" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span class="text-sm font-medium text-gray-400 line-through">
-            Advanced Marketing tool
-          </span>
+          Advanced Marketing tool
+        </span>
       </li>
     </ul>
     <div class="mt-24 w-full">
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <app-button
-          variant="outline"
-          className="w-full h-11"
-        >
+        <app-button variant="outline" className="w-full h-11">
           {{ 'billing.plan.cancel' | translate }}
         </app-button>
-        <app-button
-          variant="primary"
-          className="w-full h-11"
-        >
+        <app-button variant="primary" className="w-full h-11">
           {{ 'billing.plan.upgrade' | translate }}
         </app-button>
       </div>

@@ -21,4 +21,10 @@ billing:
     cancel: "Cancel Subscription"
     upgrade: "Upgrade"
     usage: "Usage"
+  payment_methods:
+    title: "Payment Methods"
+  no_plan:
+    title: "No Active Plan"
+    description: "You do not have an active plan. Please check our pricing page to choose a plan."
+    button: "See Pricing"
 
