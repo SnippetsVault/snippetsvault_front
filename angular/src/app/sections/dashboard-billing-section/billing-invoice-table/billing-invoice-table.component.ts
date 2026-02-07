@@ -72,7 +72,7 @@ export class BillingInvoiceTableComponent implements OnInit {
         type: 'text'
       },
       {
-        header: 'billing.invoice.status',
+        header: 'billing.invoice.status.title',
         field: 'status',
         type: 'badge',
         badgeConfig: {

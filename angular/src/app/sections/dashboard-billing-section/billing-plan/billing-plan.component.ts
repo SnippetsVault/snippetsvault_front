@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '../../../components/button/button.component';
 import { TranslatePipe } from '../../../pipe/translate.pipe';
+import { PRICING_PLANS, PricingFeature } from '../../../config/pricing.config';
 
 @Component({
   selector: 'app-billing-plan',
@@ -22,4 +23,20 @@ export class BillingPlanComponent implements OnInit {
   constructor() { }
 
   ngOnInit() { }
+
+  get dateLabelKey(): string {
+    if (this.plan?.status === 'trialing') {
+      return 'billing.plan.trial_end';
+    }
+    if (this.plan?.cancel_at_period_end) {
+      return 'billing.plan.expiry_date';
+    }
+    return 'billing.plan.renewal_date';
+  }
+
+  get currentPlanFeatures(): PricingFeature[] {
+    if (!this.plan?.plan?.name) return [];
+    const planConfig = PRICING_PLANS.find(p => p.id === this.plan.plan.name);
+    return planConfig ? planConfig.features : [];
+  }
 }
