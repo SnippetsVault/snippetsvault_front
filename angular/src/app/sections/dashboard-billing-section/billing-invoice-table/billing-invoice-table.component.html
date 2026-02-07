@@ -1,31 +1,50 @@
-<div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3">
-  <div class="px-6">
-    <div class="flex flex-col justify-between gap-5 py-4 sm:flex-row sm:items-center">
-      <div>
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-          Invoices
-        </h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400">
-          Access all your previous invoices.
-        </p>
+<app-card [title]="'Invoices'" [subtitle]="'Access all your previous invoices.'" class="lg:col-span-3">
+  <div card-actions>
+    <button (click)="onDownloadAll()" type="button"
+      class="shadow-theme-xs flex w-full justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/3 dark:hover:text-gray-200">
+      <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+        <path
+          d="M17.1661 13.333V15.4163C17.1661 16.1067 16.6064 16.6663 15.9161 16.6663H5.08203C4.39168 16.6663 3.83203 16.1067 3.83203 15.4163V13.333M10.5004 13.333L10.5005 3.33301M6.64456 9.47918L10.4986 13.3308L14.3529 9.47918"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      Download All
+    </button>
+  </div>
+
+  @if (loading) {
+  <div class="animate-pulse">
+    <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+      <div class="bg-gray-50 dark:bg-gray-800 px-6 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div class="flex gap-4">
+          <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+          <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+          <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+          <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+          <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+          <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+        </div>
       </div>
-      <div>
-        <button (click)="onDownloadAll()" type="button"
-          class="shadow-theme-xs flex w-full justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/3 dark:hover:text-gray-200">
-          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
-            <path
-              d="M17.1661 13.333V15.4163C17.1661 16.1067 16.6064 16.6663 15.9161 16.6663H5.08203C4.39168 16.6663 3.83203 16.1067 3.83203 15.4163V13.333M10.5004 13.333L10.5005 3.33301M6.64456 9.47918L10.4986 13.3308L14.3529 9.47918"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          Download All
-        </button>
+      <div class="divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-gray-900">
+        @for (row of [1,2,3,4,5]; track row) {
+        <div class="px-6 py-4">
+          <div class="flex gap-4">
+            <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+            <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+            <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+            <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+            <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+            <div class="h-4 w-1/6 bg-gray-200 rounded dark:bg-gray-700"></div>
+          </div>
+        </div>
+        }
       </div>
     </div>
   </div>
-
+  } @else {
   <app-data-table [data]="invoices" [columns]="columns" [totalItems]="totalInvoices" [itemsPerPage]="itemsPerPage"
     [currentPage]="currentPage" [showHeader]="false" [noBorder]="true" (pageChange)="onPageChange($event)"
     (itemsPerPageChange)="onItemsPerPageChange($event)" />
+  }
 
   <ng-template #invoiceActionsTemplate let-invoice>
     <div class="flex items-center justify-end gap-2">
@@ -41,4 +60,4 @@
       </button>
     </div>
   </ng-template>
-</div>
+</app-card>

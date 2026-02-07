@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '../../../components/button/button.component';
+import { CardComponent } from '../../../components/card/card.component';
 import { TranslatePipe } from '../../../pipe/translate.pipe';
 import { PRICING_PLANS, PricingFeature } from '../../../config/pricing.config';
 
@@ -11,6 +12,7 @@ import { PRICING_PLANS, PricingFeature } from '../../../config/pricing.config';
   imports: [
     CommonModule,
     ButtonComponent,
+    CardComponent,
     TranslatePipe,
     RouterLink
   ],
@@ -18,6 +20,7 @@ import { PRICING_PLANS, PricingFeature } from '../../../config/pricing.config';
 })
 export class BillingPlanComponent implements OnInit {
   @Input() plan: any;
+  @Input() loading: boolean = false;
   isLoading = true;
 
   constructor() { }

@@ -1,0 +1,19 @@
+<div class="p-5 bg-white border border-gray-200 rounded-2xl dark:bg-gray-900 dark:border-gray-700"
+  [ngClass]="className">
+  @if (title || subtitle) {
+  <div class="flex items-center justify-between mb-4" [ngClass]="headerClassName">
+    <div>
+      @if (title) {
+      <h2 class="text-lg font-semibold text-gray-800 dark:text-white">{{ title }}</h2>
+      }
+      @if (subtitle) {
+      <p class="text-xs text-gray-500 dark:text-gray-400">{{ subtitle }}</p>
+      }
+    </div>
+    <ng-content select="[card-actions]"></ng-content>
+  </div>
+  }
+  <div [ngClass]="bodyClassName">
+    <ng-content></ng-content>
+  </div>
+</div>

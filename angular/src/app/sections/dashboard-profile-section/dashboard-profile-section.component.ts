@@ -21,12 +21,13 @@ import {TranslationService} from '../../services/translation.service';
 import {UserService} from '../../services/user.service';
 import {CustomValidators} from '../../validators/custom-validators';
 import {environment} from '../../../environments/environment';
+import { CardComponent } from '../../components/card/card.component';
 
 @Component({
   selector: 'app-dashboard-profile-section',
   templateUrl: './dashboard-profile-section.component.html',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, FormLayoutComponent],
+  imports: [CommonModule, TranslatePipe, ReactiveFormsModule, ModalComponent, NgOtpInputModule, LabelComponent, FormLayoutComponent, CardComponent],
 })
 export class DashboardProfileSectionComponent {
   account$: Observable<UserAccount>;

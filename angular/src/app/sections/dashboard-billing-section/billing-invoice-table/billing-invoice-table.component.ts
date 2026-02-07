@@ -1,6 +1,7 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { DataTableComponent } from '../../../components/table/data-table/data-table.component';
 import { TableColumn } from '../../../components/table/table.model';
+import { CardComponent } from '../../../components/card/card.component';
 
 interface Invoice {
   id: string | number;
@@ -15,14 +16,17 @@ interface Invoice {
 @Component({
   selector: 'app-billing-invoice-table',
   imports: [
-    DataTableComponent
-],
+    DataTableComponent,
+    CardComponent
+  ],
   templateUrl: './billing-invoice-table.component.html',
 })
 export class BillingInvoiceTableComponent implements OnInit {
   @ViewChild('invoiceActionsTemplate', { static: true }) invoiceActionsTemplate!: TemplateRef<any>;
 
   _invoices: Invoice[] = [];
+
+  @Input() loading: boolean = false;
 
   @Input('invoices')
   set invoicesData(data: any[]) {
@@ -126,4 +130,3 @@ export class BillingInvoiceTableComponent implements OnInit {
     }
   }
 }
-
