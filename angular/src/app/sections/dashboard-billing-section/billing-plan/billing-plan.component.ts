@@ -1,4 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '../../../components/button/button.component';
 import { TranslatePipe } from '../../../pipe/translate.pipe';
@@ -9,7 +10,8 @@ import { TranslatePipe } from '../../../pipe/translate.pipe';
   imports: [
     CommonModule,
     ButtonComponent,
-    TranslatePipe
+    TranslatePipe,
+    RouterLink
   ],
   templateUrl: './billing-plan.component.html',
 })

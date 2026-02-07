@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ModalComponent } from '../../components/modal/modal.component';
@@ -19,13 +18,12 @@ import {CustomValidators} from '../../validators/custom-validators';
   selector: 'app-vault-create-modal',
   standalone: true,
   imports: [
-    CommonModule,
     ModalComponent,
     ReactiveFormsModule,
     FormLayoutComponent,
     TranslatePipe,
-    IconPickerComponent,
-  ],
+    IconPickerComponent
+],
   templateUrl: './vault-create-modal.component.html',
 })
 export class VaultCreateModalComponent implements OnChanges {

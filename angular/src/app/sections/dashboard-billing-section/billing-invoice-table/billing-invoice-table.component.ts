@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { DataTableComponent } from '../../../components/table/data-table/data-table.component';
 import { TableColumn } from '../../../components/table/table.model';
@@ -16,9 +15,8 @@ interface Invoice {
 @Component({
   selector: 'app-billing-invoice-table',
   imports: [
-    CommonModule,
-    DataTableComponent,
-  ],
+    DataTableComponent
+],
   templateUrl: './billing-invoice-table.component.html',
 })
 export class BillingInvoiceTableComponent implements OnInit {

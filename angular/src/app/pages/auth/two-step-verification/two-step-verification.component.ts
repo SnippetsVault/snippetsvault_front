@@ -8,7 +8,7 @@ import {LabelComponent} from '../../../components/label/label.component';
 import {InputFieldComponent} from '../../../components/input/input-field.component';
 import {ButtonComponent} from '../../../components/button/button.component';
 import {AuthService} from '../../../services/auth.service';
-import {CommonModule, NgClass} from '@angular/common';
+import { CommonModule, NgClass } from '@angular/common';
 import {OtpController, OtpMode, OtpService} from '../../../services/otp.service';
 import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
 import {FormObject} from '../../../models/form.model';

@@ -1,5 +1,4 @@
 import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {AuditLogService} from '../../../services/audit-log.service';
 import {AuditLog} from '../../../models/audit-log.model';
 import {DataTableComponent} from '../../../components/table/data-table/data-table.component';
@@ -9,7 +8,7 @@ import {TranslatePipe} from '../../../pipe/translate.pipe';
 @Component({
   selector: 'app-activity',
   standalone: true,
-  imports: [CommonModule, DataTableComponent, TranslatePipe],
+  imports: [DataTableComponent, TranslatePipe],
   templateUrl: './activity.component.html'
 })
 export class ActivityComponent implements OnInit {

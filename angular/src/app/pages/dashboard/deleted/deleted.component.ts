@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DataTableComponent } from '../../../components/table/data-table/data-table.component';
 import { ItemService } from '../../../services/item.service';
 import { ItemSummary } from '../../../models/item.model';
@@ -9,7 +8,7 @@ import { TranslatePipe } from '../../../pipe/translate.pipe';
 @Component({
   selector: 'app-deleted',
   standalone: true,
-  imports: [CommonModule, DataTableComponent, TranslatePipe],
+  imports: [DataTableComponent, TranslatePipe],
   templateUrl: './deleted.component.html',
   styles: ``
 })

@@ -1,5 +1,4 @@
 import {Component, ViewChild} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {
   DashboardVaultsSectionComponent
 } from '../../../../sections/dashboard-vaults-section/dashboard-vaults-section.component';
@@ -9,7 +8,7 @@ import {WorkspaceService} from '../../../../services/workspace.service';
 @Component({
   selector: 'app-vault-list',
   standalone: true,
-  imports: [CommonModule, DashboardVaultsSectionComponent, VaultCreateModalComponent],
+  imports: [DashboardVaultsSectionComponent, VaultCreateModalComponent],
   templateUrl: './vault-list.component.html'
 })
 export class VaultListComponent {

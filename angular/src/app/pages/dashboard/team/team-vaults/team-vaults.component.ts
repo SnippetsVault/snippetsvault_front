@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TeamService } from '../../../../services/team.service';
 import { TeamDetail } from '../../../../models/team.model';
@@ -11,10 +10,9 @@ import { VaultCreateModalComponent } from '../../../../modals/vault-create-modal
     selector: 'app-team-vaults',
     standalone: true,
     imports: [
-        CommonModule,
-        DashboardVaultsSectionComponent,
-        VaultCreateModalComponent
-    ],
+    DashboardVaultsSectionComponent,
+    VaultCreateModalComponent
+],
     templateUrl: './team-vaults.component.html'
 })
 export class TeamVaultsComponent implements OnInit {

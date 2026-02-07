@@ -1,5 +1,4 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { DataTableComponent } from '../../components/table/data-table/data-table.component';
 import { TableColumn } from '../../components/table/table.model';
 import { TranslatePipe } from '../../pipe/translate.pipe';
@@ -10,7 +9,7 @@ import { ButtonComponent } from '../../components/button/button.component';
 @Component({
     selector: 'app-dashboard-team-members-section',
     standalone: true,
-    imports: [CommonModule, DataTableComponent, TranslatePipe, ButtonComponent],
+    imports: [DataTableComponent, TranslatePipe, ButtonComponent],
     templateUrl: './dashboard-team-members-section.component.html'
 })
 export class DashboardTeamMembersSectionComponent implements OnInit {

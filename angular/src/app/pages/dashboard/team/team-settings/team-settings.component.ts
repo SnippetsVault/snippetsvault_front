@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { TeamService } from '../../../../services/team.service';
@@ -17,12 +16,11 @@ import {CustomValidators} from '../../../../validators/custom-validators';
     selector: 'app-team-settings',
     standalone: true,
     imports: [
-        CommonModule,
-        ReactiveFormsModule,
-        TranslatePipe,
-        IconPickerComponent,
-        FormLayoutComponent
-    ],
+    ReactiveFormsModule,
+    TranslatePipe,
+    IconPickerComponent,
+    FormLayoutComponent
+],
     templateUrl: './team-settings.component.html'
 })
 export class TeamSettingsComponent implements OnInit {

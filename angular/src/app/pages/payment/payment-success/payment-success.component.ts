@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
-import { CommonModule } from '@angular/common';
 import { PaymentService } from '../../../services/payment.service';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 
 @Component({
     selector: 'app-payment-success',
     standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
     templateUrl: './payment-success.component.html',
 })
 export class PaymentSuccessComponent implements OnInit {

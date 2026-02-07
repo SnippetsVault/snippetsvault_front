@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {ActivatedRoute} from '@angular/router';
 import {ItemService} from '../../../../services/item.service';
 import {ItemDetail} from '../../../../models/item.model';
@@ -7,7 +6,7 @@ import {ItemDetail} from '../../../../models/item.model';
 @Component({
   selector: 'app-item-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './item-detail.component.html'
 })
 export class ItemDetailComponent implements OnInit {

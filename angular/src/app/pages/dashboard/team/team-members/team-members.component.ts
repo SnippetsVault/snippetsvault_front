@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TeamService } from '../../../../services/team.service';
 import { TeamDetail } from '../../../../models/team.model';
@@ -9,9 +8,8 @@ import { DashboardTeamMembersSectionComponent } from '../../../../sections/dashb
     selector: 'app-team-members',
     standalone: true,
     imports: [
-        CommonModule,
-        DashboardTeamMembersSectionComponent
-    ],
+    DashboardTeamMembersSectionComponent
+],
     templateUrl: './team-members.component.html'
 })
 export class TeamMembersComponent implements OnInit {

@@ -2,7 +2,7 @@ import {AfterViewInit, ChangeDetectorRef, Component, TemplateRef, ViewChild} fro
 import {AuthLayoutComponent} from '../../../layouts/auth-layout/auth-layout.component';
 import {ActivatedRoute, RouterModule} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {AsyncPipe, CommonModule} from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
 import {TranslatePipe} from '../../../pipe/translate.pipe';
 import {FormLayoutComponent} from '../../../layouts/form-layout/form-layout.component';
 import {AuthService} from '../../../services/auth.service';

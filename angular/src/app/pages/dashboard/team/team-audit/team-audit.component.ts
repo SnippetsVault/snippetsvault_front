@@ -1,5 +1,4 @@
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { AuditLogService } from '../../../../services/audit-log.service';
 import { AuditLog } from '../../../../models/audit-log.model';
@@ -10,7 +9,7 @@ import { TranslatePipe } from '../../../../pipe/translate.pipe';
 @Component({
   selector: 'app-team-audit',
   standalone: true,
-  imports: [CommonModule, DataTableComponent, TranslatePipe],
+  imports: [DataTableComponent, TranslatePipe],
   templateUrl: './team-audit.component.html'
 })
 export class TeamAuditComponent implements OnInit {

@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { BillingPlanComponent } from './billing-plan/billing-plan.component';
 import { BillingInfoComponent } from './billing-info/billing-info.component';
 import { PaymentMethodComponent } from './payment-method/payment-method.component';
@@ -11,7 +10,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-dashboard-billing-section',
   standalone: true,
-  imports: [CommonModule, BillingPlanComponent, BillingInfoComponent, PaymentMethodComponent, BillingInvoiceTableComponent, TranslatePipe, RouterLink],
+  imports: [BillingPlanComponent, BillingInfoComponent, PaymentMethodComponent, BillingInvoiceTableComponent, TranslatePipe, RouterLink],
   templateUrl: './dashboard-billing-section.component.html',
 })
 export class DashboardBillingSectionComponent implements OnInit {
@@ -34,6 +33,10 @@ export class DashboardBillingSectionComponent implements OnInit {
   }
 
   get hasActivePlan(): boolean {
-    return !!this.billingData?.subscription;
+    return !!this.billingData && (
+      !!this.billingData.subscription ||
+      (this.billingData.paymentMethods && this.billingData.paymentMethods.length > 0) ||
+      (this.billingData.invoices && this.billingData.invoices.length > 0)
+    );
   }
 }
